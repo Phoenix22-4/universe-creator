@@ -255,8 +255,8 @@ namespace UniverseCreator.Nodes
                     // 513-sample chunk window (1 km span, ~1.95 m spacing) passed as covering a 512-sample
                     // world view (16 km span, ~31.3 m spacing). The river/drainage solve then ran on a
                     // 1 km patch, found every cell under the sea and traced no channel. Spacing must match.
-                    double candSpacingX = candidate.ScaleX;
-                    double candSpacingZ = candidate.ScaleZ;
+                    double candSpacingX = candidate.Size.x > 1 ? candidate.ScaleX * candidate.Size.x / (candidate.Size.x - 1) : candidate.ScaleX;
+                    double candSpacingZ = candidate.Size.z > 1 ? candidate.ScaleZ * candidate.Size.z / (candidate.Size.z - 1) : candidate.ScaleZ;
                     if (Math.Abs(candSpacingX - tileSpacingX) > 1e-3 * Math.Max(Math.Abs(tileSpacingX), 1e-6)) continue;
                     if (Math.Abs(candSpacingZ - tileSpacingZ) > 1e-3 * Math.Max(Math.Abs(tileSpacingZ), 1e-6)) continue;
                     if (candidate.WorldY != tile.worldPos.y) continue;
@@ -378,7 +378,7 @@ namespace UniverseCreator.Nodes
                 // are pure functions of world position, exactly like the already-admitted creators above.
                 if (type == typeof(ContinentalShapeMaskNode) || type == typeof(HybridMultifractalNode) ||
                     type == typeof(TectonicPlateSeedNode) || type == typeof(RidgedMultifractalNode) ||
-                    type == typeof(VoronoiNode) || type == typeof(SimplexNoiseNode) || type == typeof(PerlinNoiseNode) || type == typeof(RidgedNoiseNode))
+                    type == typeof(SimplexNoiseNode) || type == typeof(PerlinNoiseNode) || type == typeof(RidgedNoiseNode))
                     return shareable[node.id] = true;
 
                 int inputs;
@@ -386,8 +386,7 @@ namespace UniverseCreator.Nodes
                 else if (type == typeof(DropletErosionNode) || type == typeof(ThermalErosionNode) ||
                          type == typeof(GlacialCarveNode) || type == typeof(CoastalErosionNode) ||
                          type == typeof(CoastalShelfShaperNode) || type == typeof(InvertNode) || type == typeof(BlurNode) ||
-                         type == typeof(LevelsNode) || type == typeof(ClampNode) ||
-                         type == typeof(WorldEdgeFalloffNode)) inputs = 1;
+                         type == typeof(LevelsNode)) inputs = 1;
                 else if (type == typeof(SlopeSelectorNode)) inputs = 1;
                 else return shareable[node.id] = false;
 
