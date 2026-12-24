@@ -1,0 +1,204 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f647f590c3b6fc14d9265b0efb1788a7, type: 3}
+  m_Name: earth
+  m_EditorClassIdentifier: UniverseCreator::UniverseCreator.Nodes.Graph
+  nodes:
+  - rid: 2632345519799664642
+  - rid: 2632345519799664643
+  - rid: 2632345519799664645
+  - rid: 2632345519799664646
+  - rid: 2632345519799664647
+  - rid: 2632345519799664648
+  - rid: 2632345519799664649
+  - rid: 2632345519799664650
+  - rid: 2632345519799664651
+  - rid: 2632345519799664652
+  connections:
+  - sourceNodeId: 680c84a9-19f4-4970-accd-b35eb6dc7dce
+    sourcePortIndex: 0
+    targetNodeId: 7bf096e3-1422-470a-a06b-fc2e4a709736
+    targetPortIndex: 1
+  - sourceNodeId: f633902b-6797-4efb-ae41-c33c4d63fae6
+    sourcePortIndex: 0
+    targetNodeId: 7bf096e3-1422-470a-a06b-fc2e4a709736
+    targetPortIndex: 0
+  - sourceNodeId: bae3984e-909b-4da0-85cc-39ba8c88f0bd
+    sourcePortIndex: 0
+    targetNodeId: 408360d4-7bc2-4e99-827b-189d1fcd4269
+    targetPortIndex: 0
+  - sourceNodeId: 854bc8c2-4d5d-4353-9d44-a585c530c45d
+    sourcePortIndex: 0
+    targetNodeId: f046610f-0ec0-4c25-aa8f-a5aae8400ee6
+    targetPortIndex: 0
+  - sourceNodeId: 408360d4-7bc2-4e99-827b-189d1fcd4269
+    sourcePortIndex: 0
+    targetNodeId: 854bc8c2-4d5d-4353-9d44-a585c530c45d
+    targetPortIndex: 0
+  - sourceNodeId: 7bf096e3-1422-470a-a06b-fc2e4a709736
+    sourcePortIndex: 0
+    targetNodeId: b339d3a4-7bc7-4b26-bd47-3aca02688793
+    targetPortIndex: 0
+  - sourceNodeId: a7fa0c76-499c-43d0-8a66-3c74bc7f8306
+    sourcePortIndex: 0
+    targetNodeId: ed6b6e2e-58d5-408b-acb0-5f4c7267ed1d
+    targetPortIndex: 0
+  - sourceNodeId: b339d3a4-7bc7-4b26-bd47-3aca02688793
+    sourcePortIndex: 0
+    targetNodeId: a7fa0c76-499c-43d0-8a66-3c74bc7f8306
+    targetPortIndex: 0
+  references:
+    version: 2
+    RefIds:
+    - rid: 2632345519799664642
+      type: {class: HeightOutputNode, ns: UniverseCreator.Nodes.Outputs, asm: UniverseCreator}
+      data:
+        id: f046610f-0ec0-4c25-aa8f-a5aae8400ee6
+        editorPosition: {x: 649.6001, y: 655.7866}
+        displayName: 
+        version: 14
+        disabled: 0
+        heightScale: 1080
+        seaLevel: 0.28
+        coastGrade: 0.03
+        basinDepth: 0.01
+        seaFreeboardMetres: 20
+        floorStrength: 1
+        continentalRiseMetres: 120
+        continentalRiseDistanceMetres: 4000
+        continentalRiseStrength: 1
+        shoreGuardDeadzoneMetres: 80
+        coastalRange: 500
+        beachFlat: 10
+        coastalPlainMetres: 40
+        coastalRise: 0.03
+        cliffThreshold: 0.05
+        coastalVariety: 0.6
+        coastalShelfStrength: 1
+    - rid: 2632345519799664643
+      type: {class: PerlinNoiseNode, ns: UniverseCreator.Nodes.Creators, asm: UniverseCreator}
+      data:
+        id: f633902b-6797-4efb-ae41-c33c4d63fae6
+        editorPosition: {x: -322.40945, y: 11.285309}
+        displayName: 
+        version: 15
+        disabled: 0
+        seed: 12345
+        size: 600
+        octaves: 6
+        detail: 0.5
+        turbulence: 0
+        intensity: 1
+        offset: 0
+        worldOffset: {x: 0, y: 0}
+    - rid: 2632345519799664645
+      type: {class: ContinentalShapeMaskNode, ns: UniverseCreator.Nodes.Creators, asm: UniverseCreator}
+      data:
+        id: 680c84a9-19f4-4970-accd-b35eb6dc7dce
+        editorPosition: {x: -313.59988, y: 282.4}
+        displayName: 
+        version: 7
+        disabled: 0
+        seed: 777
+        size: 2000
+        landRadius: 0.55
+        falloff: 2.5
+        coastNoise: 0.45
+        seaLevel: 0.28
+    - rid: 2632345519799664646
+      type: {class: BlendNode, ns: UniverseCreator.Nodes.Combiners, asm: UniverseCreator}
+      data:
+        id: 7bf096e3-1422-470a-a06b-fc2e4a709736
+        editorPosition: {x: 139.19989, y: 200.80002}
+        displayName: 
+        version: 3
+        disabled: 0
+        mode: 2
+        opacity: 1
+        weight: 0.5
+    - rid: 2632345519799664647
+      type: {class: ThermalErosionNode, ns: UniverseCreator.Nodes.Modifiers, asm: UniverseCreator}
+      data:
+        id: b339d3a4-7bc7-4b26-bd47-3aca02688793
+        editorPosition: {x: 435.19998, y: 200.79999}
+        displayName: 
+        version: 0
+        disabled: 0
+        iterations: 8
+        talusAngle: 35
+        amount: 0.5
+        relax: 0.5
+    - rid: 2632345519799664648
+      type: {class: HydraulicErosionNode, ns: UniverseCreator.Nodes.Modifiers, asm: UniverseCreator}
+      data:
+        id: a7fa0c76-499c-43d0-8a66-3c74bc7f8306
+        editorPosition: {x: 744.045, y: 182.61034}
+        displayName: 
+        version: 8
+        disabled: 0
+        iterations: 3
+        durability: 0.9
+        erosionAmount: 1
+        sedimentAmount: 0.5
+        fluidityIterations: 3
+        relax: 0.5
+        respectSeaLevel: 1
+        nonDestructive: 0
+        seaLevel: 0.28
+        useDropletPass: 1
+        dropletCount: 20000
+        dropletBrushRadius: 2
+        dropletCoarseFactor: 2
+        dropletSeed: 0
+    - rid: 2632345519799664649
+      type: {class: CoastalErosionNode, ns: UniverseCreator.Nodes.Modifiers, asm: UniverseCreator}
+      data:
+        id: 408360d4-7bc2-4e99-827b-189d1fcd4269
+        editorPosition: {x: -22.399933, y: 656.5866}
+        displayName: 
+        version: 4
+        disabled: 0
+        seaLevel: 0.28
+        waveHeight: 0.02
+        strength: 0.5
+    - rid: 2632345519799664650
+      type: {class: PortalOutNode, ns: UniverseCreator.Nodes.Utilities, asm: UniverseCreator}
+      data:
+        id: ed6b6e2e-58d5-408b-acb0-5f4c7267ed1d
+        editorPosition: {x: 1112.8472, y: 200.8}
+        displayName: 
+        version: 0
+        disabled: 0
+        channel: Channel 1
+    - rid: 2632345519799664651
+      type: {class: PortalInNode, ns: UniverseCreator.Nodes.Utilities, asm: UniverseCreator}
+      data:
+        id: bae3984e-909b-4da0-85cc-39ba8c88f0bd
+        editorPosition: {x: -313.5999, y: 656.5866}
+        displayName: 
+        version: 0
+        disabled: 0
+        channel: Channel 1
+    - rid: 2632345519799664652
+      type: {class: CoastalShelfShaperNode, ns: UniverseCreator.Nodes.Modifiers, asm: UniverseCreator}
+      data:
+        id: 854bc8c2-4d5d-4353-9d44-a585c530c45d
+        editorPosition: {x: 319.40002, y: 655.2001}
+        displayName: 
+        version: 6
+        disabled: 0
+        seaLevel: 0.28
+        shelfDepth: 0.06
+        shelfExtent: 0.45
+        slopeSharpness: 3
+        abyssalDepth: 0.12
+        reliefRetention: 0.35

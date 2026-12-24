@@ -1,0 +1,52 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f647f590c3b6fc14d9265b0efb1788a7, type: 3}
+  m_Name: New Graph
+  m_EditorClassIdentifier: UniverseCreator::UniverseCreator.Nodes.Graph
+  graphDomain: 1
+  graphDomainSchemaVersion: 1
+  nodes:
+  - rid: 1193053154321367120
+  connections: []
+  unresolvedNodes: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 1193053154321367120
+      type: {class: HeightOutputNode, ns: UniverseCreator.Nodes.Outputs, asm: UniverseCreator}
+      data:
+        id: 778dd63c-d41f-4265-b662-d35b7538fc06
+        editorPosition: {x: 520, y: 200}
+        displayName: 
+        version: 0
+        disabled: 0
+        heightScale: 600
+        seaLevel: 0.35
+        coastGrade: 0.03
+        basinDepth: 0.01
+        seaFreeboardMetres: 20
+        floorStrength: 1
+        continentalRiseMetres: 120
+        continentalRiseDistanceMetres: 4000
+        continentalRiseStrength: 1
+        shoreGuardDeadzoneMetres: 80
+        coastalRange: 500
+        beachFlat: 10
+        coastalPlainMetres: 40
+        coastalRise: 0.03
+        cliffThreshold: 0.05
+        coastalVariety: 0.6
+        coastalShelfStrength: 1
+        scaleCoastToWorld: 1
+        coastalRangeFraction: 0.08
+        beachFlatFraction: 0.004
+        coastalPlainFraction: 0.015

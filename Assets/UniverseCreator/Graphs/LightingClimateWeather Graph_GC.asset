@@ -1,0 +1,240 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f647f590c3b6fc14d9265b0efb1788a7, type: 3}
+  m_Name: LightingClimateWeather Graph_GC
+  m_EditorClassIdentifier: UniverseCreator::UniverseCreator.Nodes.Graph
+  graphDomain: 3
+  graphDomainSchemaVersion: 1
+  nodes:
+  - rid: 1193053095848837120
+  - rid: 1193053095848837121
+  - rid: 1193053095848837122
+  - rid: 1193053095848837123
+  - rid: 1193053095848837124
+  - rid: 1193053095848837125
+  connections:
+  - sourceNodeId: 26446b26-f526-4b0c-a5a9-ed5b18dc06c6
+    sourcePortIndex: 0
+    targetNodeId: bab7d487-365e-4231-a4c8-fb07ffd9f5c0
+    targetPortIndex: 0
+  - sourceNodeId: 22b676e0-ec77-4f15-81ef-1d2ae48f02d9
+    sourcePortIndex: 0
+    targetNodeId: a5934be8-4a31-4d65-9de6-21203655101e
+    targetPortIndex: 9
+  - sourceNodeId: bab7d487-365e-4231-a4c8-fb07ffd9f5c0
+    sourcePortIndex: 0
+    targetNodeId: a5934be8-4a31-4d65-9de6-21203655101e
+    targetPortIndex: 8
+  - sourceNodeId: c7918e37-cc90-4d98-b12c-9361e12a1272
+    sourcePortIndex: 0
+    targetNodeId: 22b676e0-ec77-4f15-81ef-1d2ae48f02d9
+    targetPortIndex: 0
+  unresolvedNodes: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 1193053095848837120
+      type: {class: ClimateBaselineNode, ns: UniverseCreator.Nodes.Biome, asm: UniverseCreator}
+      data:
+        id: 26446b26-f526-4b0c-a5a9-ed5b18dc06c6
+        editorPosition: {x: 32.80001, y: -313.40826}
+        displayName: 
+        version: 9
+        disabled: 0
+        temperatureC: 32
+        moisture01: 0.4
+        windBearingDeg: 270
+        windSpeedMetresPerSecond: 3
+        seasonalTemperatureC:
+          serializedVersion: 2
+          m_Curve:
+          - serializedVersion: 3
+            time: 0
+            value: 0
+            inSlope: 0
+            outSlope: 0
+            tangentMode: 0
+            weightedMode: 0
+            inWeight: 0
+            outWeight: 0
+          - serializedVersion: 3
+            time: 1
+            value: 0
+            inSlope: 0
+            outSlope: 0
+            tangentMode: 0
+            weightedMode: 0
+            inWeight: 0
+            outWeight: 0
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+        seasonalMoistureScale:
+          serializedVersion: 2
+          m_Curve:
+          - serializedVersion: 3
+            time: 0
+            value: 1
+            inSlope: 0
+            outSlope: 0
+            tangentMode: 0
+            weightedMode: 0
+            inWeight: 0
+            outWeight: 0
+          - serializedVersion: 3
+            time: 1
+            value: 1
+            inSlope: 0
+            outSlope: 0
+            tangentMode: 0
+            weightedMode: 0
+            inWeight: 0
+            outWeight: 0
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+    - rid: 1193053095848837121
+      type: {class: WeatherRegionNode, ns: UniverseCreator.Nodes.Biome, asm: UniverseCreator}
+      data:
+        id: c7918e37-cc90-4d98-b12c-9361e12a1272
+        editorPosition: {x: 440.65, y: -313.60004}
+        displayName: 
+        version: 78
+        disabled: 0
+        boundsMetres:
+          serializedVersion: 2
+          x: -3000
+          y: -3000
+          width: 3000
+          height: 6000
+        blendDistanceMetres: 300
+        priority: 1
+        velocityMetresPerSecond: {x: 0, y: 0}
+        temperatureC: 30
+        humidity01: 0.8
+        cloudCover01: 0.7
+        precipitationMmPerHour: 4
+        windBearingDeg: 270
+        windSpeedMetresPerSecond: 5
+        fogDensity01: 0.12
+        wetness01: 0.45
+        visibilityMetres: 7000
+    - rid: 1193053095848837122
+      type: {class: ClimateRegionNode, ns: UniverseCreator.Nodes.Biome, asm: UniverseCreator}
+      data:
+        id: bab7d487-365e-4231-a4c8-fb07ffd9f5c0
+        editorPosition: {x: 332.5272, y: 93.60002}
+        displayName: 
+        version: 56
+        disabled: 0
+        temperatureC: 30
+        moisture01: 0.72
+        windBearingDeg: 270
+        windSpeedMetresPerSecond: 4
+        seasonalTemperatureC:
+          serializedVersion: 2
+          m_Curve:
+          - serializedVersion: 3
+            time: 0
+            value: 0
+            inSlope: 0
+            outSlope: 0
+            tangentMode: 0
+            weightedMode: 0
+            inWeight: 0
+            outWeight: 0
+          - serializedVersion: 3
+            time: 1
+            value: 0
+            inSlope: 0
+            outSlope: 0
+            tangentMode: 0
+            weightedMode: 0
+            inWeight: 0
+            outWeight: 0
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+        seasonalMoistureScale:
+          serializedVersion: 2
+          m_Curve:
+          - serializedVersion: 3
+            time: 0
+            value: 1
+            inSlope: 0
+            outSlope: 0
+            tangentMode: 0
+            weightedMode: 0
+            inWeight: 0
+            outWeight: 0
+          - serializedVersion: 3
+            time: 1
+            value: 1
+            inSlope: 0
+            outSlope: 0
+            tangentMode: 0
+            weightedMode: 0
+            inWeight: 0
+            outWeight: 0
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+        boundsMetres:
+          serializedVersion: 2
+          x: -3000
+          y: -3000
+          width: 3000
+          height: 6000
+        blendDistanceMetres: 250
+        priority: 1
+    - rid: 1193053095848837123
+      type: {class: WeatherRegionNode, ns: UniverseCreator.Nodes.Biome, asm: UniverseCreator}
+      data:
+        id: 22b676e0-ec77-4f15-81ef-1d2ae48f02d9
+        editorPosition: {x: 742.23987, y: 93.60002}
+        displayName: 
+        version: 111
+        disabled: 0
+        boundsMetres:
+          serializedVersion: 2
+          x: 0
+          y: -3000
+          width: 3000
+          height: 6000
+        blendDistanceMetres: 300
+        priority: 1
+        velocityMetresPerSecond: {x: 0, y: 0}
+        temperatureC: 32
+        humidity01: 0.8
+        cloudCover01: 0.8
+        precipitationMmPerHour: 5
+        windBearingDeg: 270
+        windSpeedMetresPerSecond: 3
+        fogDensity01: 0.01
+        wetness01: 0.1
+        visibilityMetres: 15000
+    - rid: 1193053095848837124
+      type: {class: LightingOutputNode, ns: UniverseCreator.Nodes.Outputs, asm: UniverseCreator}
+      data:
+        id: 2f4660c2-4c8d-41d6-8607-b7fa3ce840c9
+        editorPosition: {x: 828.8089, y: -355.5971}
+        displayName: 
+        version: 0
+        disabled: 0
+    - rid: 1193053095848837125
+      type: {class: WeatherOutputNode, ns: UniverseCreator.Nodes.Outputs, asm: UniverseCreator}
+      data:
+        id: a5934be8-4a31-4d65-9de6-21203655101e
+        editorPosition: {x: 1142.0474, y: 165.6}
+        displayName: 
+        version: 0
+        disabled: 0

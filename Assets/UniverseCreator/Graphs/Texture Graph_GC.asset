@@ -1,0 +1,436 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f647f590c3b6fc14d9265b0efb1788a7, type: 3}
+  m_Name: Texture Graph_GC
+  m_EditorClassIdentifier: UniverseCreator::UniverseCreator.Nodes.Graph
+  graphDomain: 4
+  graphDomainSchemaVersion: 1
+  nodes:
+  - rid: 1193053039638872151
+  - rid: 1193053267276595293
+  - rid: 1193053267276595296
+  - rid: 1193053267276595297
+  - rid: 1193053267276595298
+  - rid: 1193053267276595299
+  - rid: 1193053267276595301
+  - rid: 1193053267276595303
+  - rid: 1193053267276595304
+  - rid: 1193053267276595305
+  - rid: 1193053267276595306
+  - rid: 1193053267276595307
+  - rid: 1193053267276595308
+  - rid: 1193053267276595309
+  - rid: 1193053267276595310
+  - rid: 1193053267276595311
+  - rid: 1193053267276595312
+  - rid: 1193053267276595313
+  - rid: 1193053267276595314
+  - rid: 1193053267276595315
+  - rid: 1193053267276595316
+  connections:
+  - sourceNodeId: 7cfcfec0-21cf-4698-b79f-10538a796131
+    sourcePortIndex: 0
+    targetNodeId: 40c6ee4d-617a-4e9a-9b75-3bfe1099277e
+    targetPortIndex: 0
+  - sourceNodeId: 6bc89182-8999-40bb-8dad-6800a701f328
+    sourcePortIndex: 0
+    targetNodeId: c14ce31a-4b2d-4b21-89cf-92ce6439d208
+    targetPortIndex: 0
+  - sourceNodeId: 89bc545a-3f62-4b9f-859b-51eeaf547ff5
+    sourcePortIndex: 0
+    targetNodeId: 852a2af2-bdfc-4ce2-a995-d55602b5889a
+    targetPortIndex: 0
+  - sourceNodeId: 2eb11cff-48ca-4522-a48a-7837e41ae3ce
+    sourcePortIndex: 0
+    targetNodeId: 50645616-eb43-4ebe-9628-6267b1957363
+    targetPortIndex: 0
+  - sourceNodeId: f1ac3e48-7e78-4d8b-9718-4761787da89f
+    sourcePortIndex: 0
+    targetNodeId: 9fce1af7-d0f6-43e0-9ecb-3ff05781a8ac
+    targetPortIndex: 0
+  - sourceNodeId: 40c6ee4d-617a-4e9a-9b75-3bfe1099277e
+    sourcePortIndex: 0
+    targetNodeId: 3c734854-d82e-473a-b73d-0490ec744247
+    targetPortIndex: 0
+  - sourceNodeId: c14ce31a-4b2d-4b21-89cf-92ce6439d208
+    sourcePortIndex: 0
+    targetNodeId: 3c734854-d82e-473a-b73d-0490ec744247
+    targetPortIndex: 1
+  - sourceNodeId: 852a2af2-bdfc-4ce2-a995-d55602b5889a
+    sourcePortIndex: 0
+    targetNodeId: 3c734854-d82e-473a-b73d-0490ec744247
+    targetPortIndex: 2
+  - sourceNodeId: 50645616-eb43-4ebe-9628-6267b1957363
+    sourcePortIndex: 0
+    targetNodeId: 3c734854-d82e-473a-b73d-0490ec744247
+    targetPortIndex: 3
+  - sourceNodeId: 9fce1af7-d0f6-43e0-9ecb-3ff05781a8ac
+    sourcePortIndex: 0
+    targetNodeId: a04b3524-ba3f-4ea4-aaf3-0618b1704939
+    targetPortIndex: 0
+  - sourceNodeId: 6fde6ad1-4343-4ffc-8dce-c37f5751271d
+    sourcePortIndex: 0
+    targetNodeId: e2883a79-2c37-43d5-b625-7f9b20bf8304
+    targetPortIndex: 1
+  - sourceNodeId: a04b3524-ba3f-4ea4-aaf3-0618b1704939
+    sourcePortIndex: 0
+    targetNodeId: e2883a79-2c37-43d5-b625-7f9b20bf8304
+    targetPortIndex: 0
+  - sourceNodeId: e2883a79-2c37-43d5-b625-7f9b20bf8304
+    sourcePortIndex: 0
+    targetNodeId: f396d0db-fb49-4990-a30d-177fc5cbdc9b
+    targetPortIndex: 0
+  - sourceNodeId: f396d0db-fb49-4990-a30d-177fc5cbdc9b
+    sourcePortIndex: 0
+    targetNodeId: b05f853a-70d2-4a74-ae14-ad9a861147ab
+    targetPortIndex: 0
+  - sourceNodeId: 3c734854-d82e-473a-b73d-0490ec744247
+    sourcePortIndex: 0
+    targetNodeId: 2cda8ad1-e672-4b07-aa0a-84e478be50a2
+    targetPortIndex: 1
+  - sourceNodeId: b05f853a-70d2-4a74-ae14-ad9a861147ab
+    sourcePortIndex: 0
+    targetNodeId: 2cda8ad1-e672-4b07-aa0a-84e478be50a2
+    targetPortIndex: 0
+  - sourceNodeId: 8694d279-0620-4ff4-b2dc-56fb81ad9d5d
+    sourcePortIndex: 0
+    targetNodeId: 8cb54a85-0558-4ab3-bfea-0de18e7f4dbe
+    targetPortIndex: 0
+  - sourceNodeId: 8cb54a85-0558-4ab3-bfea-0de18e7f4dbe
+    sourcePortIndex: 0
+    targetNodeId: f946afdc-695e-4bf7-aa4f-e6131b18d8b2
+    targetPortIndex: 0
+  - sourceNodeId: f946afdc-695e-4bf7-aa4f-e6131b18d8b2
+    sourcePortIndex: 0
+    targetNodeId: 2cda8ad1-e672-4b07-aa0a-84e478be50a2
+    targetPortIndex: 2
+  - sourceNodeId: 2cda8ad1-e672-4b07-aa0a-84e478be50a2
+    sourcePortIndex: 0
+    targetNodeId: 18601d25-1b6a-4908-b0fb-e46283d0a6c8
+    targetPortIndex: 0
+  unresolvedNodes: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 1193053039638872151
+      type: {class: ShaderOutputNode, ns: UniverseCreator.Nodes.Texturing, asm: UniverseCreator}
+      data:
+        id: 18601d25-1b6a-4908-b0fb-e46283d0a6c8
+        editorPosition: {x: 1885.344, y: 407.20004}
+        displayName: 
+        version: 0
+        disabled: 0
+        target: 0
+        stage: 0
+        materialName: UC_TerrainMaterial
+        writeTerrainLayers: 1
+        outputFolder: Assets/UniverseCreator/Generated
+    - rid: 1193053267276595293
+      type: {class: AlbedoLayerNode, ns: UniverseCreator.Nodes.Texturing, asm: UniverseCreator}
+      data:
+        id: 89bc545a-3f62-4b9f-859b-51eeaf547ff5
+        editorPosition: {x: -323.1999, y: 636.1172}
+        displayName: 
+        version: 10
+        disabled: 0
+        layerName: Mud
+        albedoTexture: {fileID: 2800000, guid: 347668d7b5ff8794ab0486f77d565ee9, type: 3}
+        tint: {r: 1, g: 1, b: 1, a: 1}
+        tileSizeMetres: {x: 4, y: 4}
+        offsetMetres: {x: 0, y: 0}
+        rotationDegrees: 0
+        metallic: 0
+        smoothness: 0.25
+        heightOffset: 0
+    - rid: 1193053267276595296
+      type: {class: AlbedoLayerNode, ns: UniverseCreator.Nodes.Texturing, asm: UniverseCreator}
+      data:
+        id: 6bc89182-8999-40bb-8dad-6800a701f328
+        editorPosition: {x: -323.20007, y: 317.60007}
+        displayName: 
+        version: 19
+        disabled: 0
+        layerName: Cliff Rock
+        albedoTexture: {fileID: 2800000, guid: 3213816c5d6b44a418a06b19c8eb1fc3, type: 3}
+        tint: {r: 1, g: 1, b: 1, a: 1}
+        tileSizeMetres: {x: 9, y: 9}
+        offsetMetres: {x: 0, y: 0}
+        rotationDegrees: 0
+        metallic: 0
+        smoothness: 0.18
+        heightOffset: 0
+    - rid: 1193053267276595297
+      type: {class: AlbedoLayerNode, ns: UniverseCreator.Nodes.Texturing, asm: UniverseCreator}
+      data:
+        id: 2eb11cff-48ca-4522-a48a-7837e41ae3ce
+        editorPosition: {x: -323.20004, y: 959.7314}
+        displayName: 
+        version: 13
+        disabled: 0
+        layerName: Sand
+        albedoTexture: {fileID: 2800000, guid: 0e6e7cf8012c96d4aa67e144c5a5f162, type: 3}
+        tint: {r: 1, g: 1, b: 1, a: 1}
+        tileSizeMetres: {x: 7, y: 7}
+        offsetMetres: {x: 0, y: 0}
+        rotationDegrees: 0
+        metallic: 0
+        smoothness: 0.15
+        heightOffset: 0
+    - rid: 1193053267276595298
+      type: {class: AlbedoLayerNode, ns: UniverseCreator.Nodes.Texturing, asm: UniverseCreator}
+      data:
+        id: 7cfcfec0-21cf-4698-b79f-10538a796131
+        editorPosition: {x: -327.20007, y: -2.1852531}
+        displayName: 
+        version: 24
+        disabled: 0
+        layerName: Rock
+        albedoTexture: {fileID: 2800000, guid: 1ce66c34f4ea2864e811714a24e91ab5, type: 3}
+        tint: {r: 1, g: 1, b: 1, a: 1}
+        tileSizeMetres: {x: 6, y: 6}
+        offsetMetres: {x: 0, y: 0}
+        rotationDegrees: 0
+        metallic: 0
+        smoothness: 0.2
+        heightOffset: 0
+    - rid: 1193053267276595299
+      type: {class: NormalMapLayerNode, ns: UniverseCreator.Nodes.Texturing, asm: UniverseCreator}
+      data:
+        id: c14ce31a-4b2d-4b21-89cf-92ce6439d208
+        editorPosition: {x: -5.600021, y: 317.59995}
+        displayName: 
+        version: 22
+        disabled: 0
+        normalTexture: {fileID: 2800000, guid: e6e6262229b3d2846a0f356b33b4d25d, type: 3}
+        strength: 0.8
+        maskTexture: {fileID: 0}
+        metallicMap: {fileID: 0}
+        ambientOcclusionMap: {fileID: 2800000, guid: 6a438542fd0d62b4291247e28fcaf81b, type: 3}
+        heightDisplacementMap: {fileID: 2800000, guid: 03ce3adc6838d1441951cbc63fd8cd55, type: 3}
+        roughnessMap: {fileID: 2800000, guid: 2502a119a3f8a6c4d86103bf52094a42, type: 3}
+        roughnessIsSmoothness: 0
+        maskResolution: 512
+        tileSizeMetresOverride: {x: 0, y: 0}
+    - rid: 1193053267276595301
+      type: {class: NormalMapLayerNode, ns: UniverseCreator.Nodes.Texturing, asm: UniverseCreator}
+      data:
+        id: 40c6ee4d-617a-4e9a-9b75-3bfe1099277e
+        editorPosition: {x: -4.800027, y: -2.3999958}
+        displayName: 
+        version: 37
+        disabled: 0
+        normalTexture: {fileID: 2800000, guid: 989cbfa0f1383d045a9273ed05488d6c, type: 3}
+        strength: 0.8
+        maskTexture: {fileID: 0}
+        metallicMap: {fileID: 0}
+        ambientOcclusionMap: {fileID: 0}
+        heightDisplacementMap: {fileID: 2800000, guid: 8ebd57d4250d0e3438d196f3deb58bc3, type: 3}
+        roughnessMap: {fileID: 2800000, guid: 28e21e685b3a9b845a66674404ac00b1, type: 3}
+        roughnessIsSmoothness: 1
+        maskResolution: 512
+        tileSizeMetresOverride: {x: 0, y: 0}
+    - rid: 1193053267276595303
+      type: {class: NormalMapLayerNode, ns: UniverseCreator.Nodes.Texturing, asm: UniverseCreator}
+      data:
+        id: 50645616-eb43-4ebe-9628-6267b1957363
+        editorPosition: {x: -4.7999573, y: 959.2}
+        displayName: 
+        version: 31
+        disabled: 0
+        normalTexture: {fileID: 2800000, guid: 9d4150d48ec946e40b18465fb46d8ee2, type: 3}
+        strength: 0.8
+        maskTexture: {fileID: 0}
+        metallicMap: {fileID: 0}
+        ambientOcclusionMap: {fileID: 0}
+        heightDisplacementMap: {fileID: 2800000, guid: 62bf1d369bda4a84aab02d4e51883e89, type: 3}
+        roughnessMap: {fileID: 2800000, guid: 405a2f9dfd4b260408b49912facd532f, type: 3}
+        roughnessIsSmoothness: 0
+        maskResolution: 512
+        tileSizeMetresOverride: {x: 0, y: 0}
+    - rid: 1193053267276595304
+      type: {class: NormalMapLayerNode, ns: UniverseCreator.Nodes.Texturing, asm: UniverseCreator}
+      data:
+        id: 852a2af2-bdfc-4ce2-a995-d55602b5889a
+        editorPosition: {x: -4.800003, y: 636}
+        displayName: 
+        version: 21
+        disabled: 0
+        normalTexture: {fileID: 2800000, guid: 2925ff4423c57404dbbf07f265f1a038, type: 3}
+        strength: 0.8
+        maskTexture: {fileID: 0}
+        metallicMap: {fileID: 0}
+        ambientOcclusionMap: {fileID: 2800000, guid: 355cbe8eb00e8904a846548a20eeef26, type: 3}
+        heightDisplacementMap: {fileID: 2800000, guid: 87098f8deee264c438f528984ce58a7c, type: 3}
+        roughnessMap: {fileID: 2800000, guid: 49c26166651067047acef260f7d9bb42, type: 3}
+        roughnessIsSmoothness: 0
+        maskResolution: 512
+        tileSizeMetresOverride: {x: 0, y: 0}
+    - rid: 1193053267276595305
+      type: {class: CliffSurfaceNode, ns: UniverseCreator.Nodes.Texturing, asm: UniverseCreator}
+      data:
+        id: f1ac3e48-7e78-4d8b-9718-4761787da89f
+        editorPosition: {x: -322.40002, y: -319.90414}
+        displayName: 
+        version: 2
+        disabled: 0
+        rockTexture: {fileID: 2800000, guid: 5786e0ba75f015c41ab7182ac4cd4ace, type: 3}
+        rockNormal: {fileID: 2800000, guid: cb3e0256f502fb844ada5e440f8eafdd, type: 3}
+        rockColor: {r: 0.52, g: 0.5, b: 0.47, a: 1}
+        angleStartDegrees: 35
+        angleEndDegrees: 60
+        rockSmoothness: 0.25
+        normalStrength: 1
+        triplanarScaleMetres: 6
+    - rid: 1193053267276595306
+      type: {class: TextureScalarParameterNode, ns: UniverseCreator.Nodes.Texturing, asm: UniverseCreator}
+      data:
+        id: 6fde6ad1-4343-4ffc-8dce-c37f5751271d
+        editorPosition: {x: 353.5999, y: 150.56003}
+        displayName: 
+        version: 2
+        disabled: 0
+        value: 0.25
+    - rid: 1193053267276595307
+      type: {class: WaterSurfaceNode, ns: UniverseCreator.Nodes.Texturing, asm: UniverseCreator}
+      data:
+        id: 8694d279-0620-4ff4-b2dc-56fb81ad9d5d
+        editorPosition: {x: 353.6, y: 959.2}
+        displayName: 
+        version: 2
+        disabled: 0
+        shallowColor: {r: 0.29, g: 0.61, b: 0.66, a: 0.72}
+        deepColor: {r: 0.03, g: 0.13, b: 0.2, a: 0.95}
+        depthFadeMetres: 6
+        transparency: 0.75
+        refraction: 0.03
+        fresnelPower: 5
+        smoothness: 0.92
+        normalMap: {fileID: 0}
+        waveTileMetres: 12
+        normalScale: 1
+        flowMetresPerSecond: {x: 0.06, y: 0.03}
+    - rid: 1193053267276595308
+      type: {class: MacroVariationNode, ns: UniverseCreator.Nodes.Texturing, asm: UniverseCreator}
+      data:
+        id: 9fce1af7-d0f6-43e0-9ecb-3ff05781a8ac
+        editorPosition: {x: -4.800014, y: -319.99994}
+        displayName: 
+        version: 2
+        disabled: 0
+        scaleMetres: 220
+        amount: 0.12
+        variationColor: {r: 0.85, g: 0.82, b: 0.72, a: 1}
+    - rid: 1193053267276595309
+      type: {class: TextureSplatNode, ns: UniverseCreator.Nodes.Texturing, asm: UniverseCreator}
+      data:
+        id: 3c734854-d82e-473a-b73d-0490ec744247
+        editorPosition: {x: 353.60007, y: 439.19998}
+        displayName: 
+        version: 4
+        disabled: 0
+        heightBlend: 1
+        heightTransition: 0.15
+    - rid: 1193053267276595310
+      type: {class: SnowCoverNode, ns: UniverseCreator.Nodes.Texturing, asm: UniverseCreator}
+      data:
+        id: a04b3524-ba3f-4ea4-aaf3-0618b1704939
+        editorPosition: {x: 353.59998, y: -320}
+        displayName: 
+        version: 5
+        disabled: 0
+        snowTexture: {fileID: 2800000, guid: 5cf1acbeb49be4a48b01845460b2a740, type: 3}
+        snowNormal: {fileID: 2800000, guid: e597458188aa25e43b38785a17f56ce7, type: 3}
+        snowColor: {r: 0.92, g: 0.94, b: 0.98, a: 1}
+        snowLineAltitude: 2000
+        falloffMetres: 150
+        slopeLimitDegrees: 52
+        slopeFalloffDegrees: 8
+        coverage: 0
+        smoothness: 0.55
+        normalStrength: 0.6
+        occlusion: 0
+        triplanarScaleMetres: 6
+    - rid: 1193053267276595311
+      type: {class: WetnessNode, ns: UniverseCreator.Nodes.Texturing, asm: UniverseCreator}
+      data:
+        id: e2883a79-2c37-43d5-b625-7f9b20bf8304
+        editorPosition: {x: 672, y: -2.4000242}
+        displayName: 
+        version: 1
+        disabled: 0
+        wetnessAmount: 0.25
+        darkening: 0.35
+        wetSmoothness: 0.8
+        specularBoost: 0.15
+        puddleThreshold: 0.35
+        puddleLevel: 0
+        puddleFalloff: 2
+    - rid: 1193053267276595312
+      type: {class: DistanceFadeNode, ns: UniverseCreator.Nodes.Texturing, asm: UniverseCreator}
+      data:
+        id: f396d0db-fb49-4990-a30d-177fc5cbdc9b
+        editorPosition: {x: 961.16016, y: 54.40003}
+        displayName: 
+        version: 8
+        disabled: 0
+        fadeStartMetres: 180
+        fadeEndMetres: 600
+    - rid: 1193053267276595313
+      type: {class: ColorGradeNode, ns: UniverseCreator.Nodes.Texturing, asm: UniverseCreator}
+      data:
+        id: b05f853a-70d2-4a74-ae14-ad9a861147ab
+        editorPosition: {x: 1249.832, y: 94.994}
+        displayName: 
+        version: 3
+        disabled: 0
+        saturation: 0.95
+        brightness: 1
+        contrast: 1
+        tint: {r: 1, g: 1, b: 1, a: 1}
+    - rid: 1193053267276595314
+      type: {class: TerrainBlendFinalNode, ns: UniverseCreator.Nodes.Texturing, asm: UniverseCreator}
+      data:
+        id: 2cda8ad1-e672-4b07-aa0a-84e478be50a2
+        editorPosition: {x: 1600.5919, y: 407.97397}
+        displayName: 
+        version: 0
+        disabled: 0
+        maxLayers: 4
+        qualityLevel: 2
+    - rid: 1193053267276595315
+      type: {class: WaterFoamNode, ns: UniverseCreator.Nodes.Texturing, asm: UniverseCreator}
+      data:
+        id: 8cb54a85-0558-4ab3-bfea-0de18e7f4dbe
+        editorPosition: {x: 672, y: 709.5999}
+        displayName: 
+        version: 2
+        disabled: 0
+        foamTexture: {fileID: 0}
+        foamColor: {r: 0.95, g: 0.97, b: 0.98, a: 1}
+        intensity: 0.6
+        edgeWidthMetres: 1.2
+        scrollSpeed: 0.15
+        tileMetres: 4
+    - rid: 1193053267276595316
+      type: {class: CausticsNode, ns: UniverseCreator.Nodes.Texturing, asm: UniverseCreator}
+      data:
+        id: f946afdc-695e-4bf7-aa4f-e6131b18d8b2
+        editorPosition: {x: 960.7999, y: 572}
+        displayName: 
+        version: 3
+        disabled: 0
+        causticsTexture: {fileID: 0}
+        causticsColor: {r: 1, g: 0.98, b: 0.9, a: 1}
+        intensity: 0.35
+        tileMetres: 3
+        speed: 0.05
+        depthFadeMetres: 8
