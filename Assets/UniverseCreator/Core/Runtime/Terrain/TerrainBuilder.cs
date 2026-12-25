@@ -468,7 +468,9 @@ namespace UniverseCreator.TerrainSystem
             if (current == null || current.Length == 0)
             {
                 EnsureFallbackLayer();
-                data.terrainLayers = new TerrainLayer[] { fallbackLayer };
+                var standIn = new TerrainLayer[] { fallbackLayer };
+                UCGeneratedAssets.Persist(standIn);
+                data.terrainLayers = standIn;
                 return;
             }
 
@@ -494,6 +496,7 @@ namespace UniverseCreator.TerrainSystem
                 if (current[i] == null) current[i] = fallbackLayer;
 
             // Reassign so the property setter picks up the mutated slots.
+            UCGeneratedAssets.Persist(current);
             data.terrainLayers = current;
         }
 
@@ -911,6 +914,7 @@ namespace UniverseCreator.TerrainSystem
                     }
                     grown[i] = DescribedOrAutofillLayer(i, described);
                 }
+                UCGeneratedAssets.Persist(grown);
                 data.terrainLayers = grown;
 
                 if (want > loggedAutofillDepth)
@@ -1228,6 +1232,20 @@ namespace UniverseCreator.TerrainSystem
         public static void ApplyLayers(TerrainData data, UniverseCreatorObject settings)
             => ApplyLayers(data, settings, null);
 
+        /// <summary>Re-colours built terrain whose layers were lost. The painted weights are kept.</summary>
+        public static void RestoreLayers(TerrainData data, UniverseCreatorObject settings, IList<SplatLayerTexture> described,
+            int minimumLayers = 0)
+        {
+            var authored = settings.terrainLayers;
+            var layers = new TerrainLayer[Mathf.Max(Mathf.Max(data.alphamapLayers, minimumLayers), authored?.Length ?? 0)];
+            for (int i = 0; i < layers.Length; i++)
+                layers[i] = authored != null && i < authored.Length && authored[i] != null
+                    ? authored[i] : DescribedOrAutofillLayer(i, described);
+            if (layers.Length == 0) return;
+            UCGeneratedAssets.Persist(layers);
+            data.terrainLayers = layers;
+        }
+
         private static void ApplyLayers(TerrainData data, UniverseCreatorObject settings, OutputBag outputs)
         {
             if (data == null || settings == null) return;
@@ -1249,6 +1267,8 @@ namespace UniverseCreator.TerrainSystem
                 var layer = i < authoredCount ? authored[i] : null;
                 layers[i] = layer != null ? layer : DescribedOrAutofillLayer(i, outputs?.splatLayerTextures);
             }
+
+            UCGeneratedAssets.Persist(layers); // Saved to disk, so colours survive closing Unity.
 
             // Re-assigning identical layers reallocates the splatmaps and wipes what
             // the graph just painted, so only write when the set actually differs.
@@ -1310,10 +1330,7 @@ namespace UniverseCreator.TerrainSystem
             if (!d.HasContent) return null;
 #if UNITY_EDITOR
             string folder = "Assets/GWTS/World/GrandWorld/Generated/Layers";
-            if (!UnityEditor.AssetDatabase.IsValidFolder("Assets/GWTS/World/GrandWorld/Generated"))
-                UnityEditor.AssetDatabase.CreateFolder("Assets/GWTS/World", "Generated");
-            if (!UnityEditor.AssetDatabase.IsValidFolder(folder))
-                UnityEditor.AssetDatabase.CreateFolder("Assets/GWTS/World/GrandWorld/Generated", "Layers");
+            UCGeneratedAssets.EnsureFolder(folder);
             string label = string.IsNullOrEmpty(d.label) ? ("Layer " + d.layer) : d.label.Trim();
             string safe = label.Replace('/', '_').Replace('\\', '_').Replace(' ', '_');
             string path = folder + "/" + safe + ".terrainlayer";

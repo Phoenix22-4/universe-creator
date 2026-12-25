@@ -73,6 +73,16 @@ namespace UniverseCreator.Nodes.Modifiers
             Noise rng = new Noise(seed ^ posSeed);
 
             int drops = Mathf.Clamp(raindrops, 0, 500000);
+
+            // Build World First covers many chunks at once: keep the same raindrops per sample.
+            bool worldFirst = tile.rect.size.x > 1 &&
+                              WorldFirstContext.IsBuildWindow(tile.worldSize.x / (tile.rect.size.x - 1));
+            if (worldFirst && WorldFirstContext.ChunkSamples > 1)
+            {
+                double chunks = (double)resX * resZ /
+                                ((double)WorldFirstContext.ChunkSamples * WorldFirstContext.ChunkSamples);
+                drops = (int)System.Math.Min(50000000d, System.Math.Round(drops * chunks));
+            }
             int life = Mathf.Clamp(maxLifetime, 1, 256);
             float safeInertia = Mathf.Clamp01(inertia);
             float safeErode = Mathf.Clamp01(erodeRate);
@@ -93,8 +103,9 @@ namespace UniverseCreator.Nodes.Modifiers
             {
                 if (stop != null && (d & 511) == 0 && stop.StopRequested) return;
 
-                float px = 1f + rng.Random(d, 0) * (resX - 3f);
-                float pz = 1f + rng.Random(0, d) * (resZ - 3f);
+                // rng repeats after 16384 drops, which would pile a big world's rain on the same spots.
+                float px = 1f + (worldFirst ? Spread(d, seed ^ posSeed) : rng.Random(d, 0)) * (resX - 3f);
+                float pz = 1f + (worldFirst ? Spread(d, ~(seed ^ posSeed)) : rng.Random(0, d)) * (resZ - 3f);
 
                 float dirX = 0f, dirZ = 0f;
                 float speed = 1f;
@@ -162,6 +173,18 @@ namespace UniverseCreator.Nodes.Modifiers
             }
 
             m.Clamp01();
+        }
+
+        // A 0-1 hash that does not repeat within any realistic drop count.
+        private static float Spread(int index, int salt)
+        {
+            unchecked
+            {
+                uint h = (uint)index * 2654435761u ^ (uint)salt;
+                h = (h ^ (h >> 16)) * 2246822519u;
+                h = (h ^ (h >> 13)) * 3266489917u;
+                return ((h ^ (h >> 16)) & 0xffffff) / 16777216f;
+            }
         }
 
         private static void BuildBrush(int radius, out int[] dx, out int[] dz, out float[] w, out int count)

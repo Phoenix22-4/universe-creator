@@ -271,6 +271,24 @@ namespace UniverseCreator.Nodes
                 return windowProduct; // Known pure terrain branches have no publications to replay.
             }
 
+            // Optional: compute the widest window this node will need, then crop this request from it.
+            int extra = outputIndex == 0 && windowProducts != null ? windowProducts.ExtraMargin(graph, tile, node) : 0;
+            if (extra > 0)
+            {
+                TileData wide = TileWindows.Expand(tile, extra);
+                if (wide != null)
+                {
+                    try { wide.PullFunctionResult(node, stop); }
+                    finally { tile.RetireMemoryView(wide); }
+                    if (stop != null && stop.StopRequested) return null;
+                    if (windowProducts.TryGet(tile, node, out object cropped))
+                    {
+                        tile.SetCached(node.id, outputIndex, cropped);
+                        return cropped;
+                    }
+                }
+            }
+
             visiting.Add(node.id);
             var metrics = tile.metrics;
             long nodeStarted = 0, previousChildTicks = 0;

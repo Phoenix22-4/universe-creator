@@ -508,6 +508,10 @@ namespace UniverseCreator.Nodes.Selectors
         {
             internal WorldDrainage drainage;
             internal float[] cut, plain, strength, water;
+            internal float[] halfWidth, ground; // Per solve cell, for drawing continuous channels.
+            internal int[] downstream;
+            internal float originX, originZ, mppX, mppZ;
+            internal int resX;
             internal GraphPublication[] publications;
         }
 
@@ -1106,7 +1110,10 @@ namespace UniverseCreator.Nodes.Selectors
                 placedLakes != null ? placedLakes.Count : 0, net, carvedReaches, carvedCells,
                 maxCutM, maxHalfWM, deepestCutWorld, oceanCellCount, lakeCellCount, pubHalfW, pubDepth, cutNorm);
             return new WorldFields { drainage = readLattice, cut = cutNorm, plain = plainNorm, strength = strength,
-                water = waterCoarse, publications = publications.ToArray() };
+                water = waterCoarse, publications = publications.ToArray(),
+                halfWidth = pubHalfW, downstream = pubDownstream, ground = readLattice.height.arr,
+                originX = readLattice.height.worldPos.x, originZ = readLattice.height.worldPos.z,
+                mppX = mppX, mppZ = mppZ, resX = resX };
         }
 
         /// <summary>
@@ -1430,22 +1437,35 @@ namespace UniverseCreator.Nodes.Selectors
             return true;
         }
 
+        /// <summary>Narrowest half width drawn, so a channel always spans several height samples.</summary>
+        private const float MinimumHalfWidthMetres = 8f;
+
         private Matrix ReadWorldFields(int outputIndex, Matrix src, WorldFields fields, StopToken stop)
         {
             WorldDrainage wd = fields.drainage;
+            // Channels are drawn as continuous segments at chunk resolution. Stretching the coarse
+            // per-cell cut onto the chunk gave a row of pointed pits ("teeth") along diagonal runs.
+            int n = src.arr.Length;
+            float[] chunkCut = new float[n];
+            float[] channel = new float[n];
+            if (fields.halfWidth != null)
+            {
+                Vector2 step = src.PixelSize;
+                RiverChannelStamp.Stamp(fields.cut, fields.halfWidth, fields.downstream, fields.ground,
+                    fields.resX, fields.originX, fields.originZ, fields.mppX, fields.mppZ,
+                    src.arr, src.rect.size.x, src.rect.size.z, src.worldPos.x, src.worldPos.z, step.x, step.y,
+                    MinimumHalfWidthMetres, Mathf.Max(0f, naturalRuggedness), naturalSeed * 0.713f,
+                    chunkCut, channel, stop == null ? (System.Func<bool>)null : () => stop.StopRequested);
+            }
+            if (stop != null && stop.StopRequested) return null;
+
             if (outputIndex == 1)
             {
-                float[] chunkMask = wd.ReadAtChunk(fields.strength, src, WorldRead.Bilinear, stop); // UC-T03-04: cancel during chunk reads.
-                if (stop != null && stop.StopRequested) return null;
-
                 Matrix mask = src.Blank();
-                int mn = mask.arr.Length;
-                for (int i = 0; i < mn && i < chunkMask.Length; i++)
-                    mask.arr[i] = Mathf.Clamp01(chunkMask[i]);
+                System.Array.Copy(channel, mask.arr, n);
                 return mask;
             }
 
-            float[] chunkCut   = wd.ReadAtChunk(fields.cut,   src, WorldRead.Bilinear, stop);
             float[] chunkPlain = wd.ReadAtChunk(fields.plain, src, WorldRead.Bilinear, stop);
             if (stop != null && stop.StopRequested) return null;
 
@@ -1458,7 +1478,6 @@ namespace UniverseCreator.Nodes.Selectors
             Matrix dst = new Matrix(src);
             // UC-T03-02: retain pre-trench ground for terminal guards; published inputs stay immutable.
             dst.trenchReference = src.trenchReference ?? src;
-            int n = dst.arr.Length;
 
             // Natural variation is evaluated at CHUNK resolution from WORLD coordinates, so it is
             // identical on both sides of a chunk border (no seams) and far finer than the coarse grid
@@ -1490,20 +1509,18 @@ namespace UniverseCreator.Nodes.Selectors
                     float wx = ox + (i % sx) * px.x;
                     float wz = oz + (i / sx) * px.y;
 
-                    // Pools and riffles: long-wavelength deepening/shallowing along the channel.
+                    // Floodplain variation only; the channel's own is applied when it is drawn.
                     float pool   = Mathf.PerlinNoise(wx * 0.020f + sd, wz * 0.020f - sd) - 0.5f;
                     // Bank wander: medium scale, moves where the trench wall falls off.
                     float wander = Mathf.PerlinNoise(wx * 0.060f - sd, wz * 0.060f + sd + 17f) - 0.5f;
-                    // D45 (owner): the channel depth only breathes with long-wavelength pools - the
-                    // fine gravel / medium wander terms made a saw-tooth bed that spiked up to bank
-                    // and water level. Keep the bed flat and smooth like a real river.
-                    float chanScale  = 1f + rug * pool * 0.22f;
                     // The flood plain is looser: benches and low spots at a different scale.
                     float plainScale = 1f + rug * (wander * 0.90f + pool * 0.50f);
 
-                    chan  *= Mathf.Max(0.80f, chanScale);
                     plain *= Mathf.Max(0.20f, plainScale);
                 }
+
+                // The floodplain bench must not add a second dip inside the channel.
+                if (chan > 0f) plain *= 1f - channel[i];
 
                 // DEEPENING ONLY: the bed is a Min against the ground. Cutting below the
                 // existing surface can only remove material, so the trench cannot build a
@@ -1663,8 +1680,9 @@ namespace UniverseCreator.Nodes.Selectors
                 // Terrain: ease the BANK band down toward the channel so the trench lip is
                 // a slope instead of a wall. Strongest just outside the water, releasing
                 // across the floodplain. Lower-only.
-                if (zone == RiverBankZone.Bank || zone == RiverBankZone.Waterline ||
-                    zone == RiverBankZone.Floodplain)
+                // The channel is lowered with its banks; leaving it out made a ridge down the middle.
+                if (zone == RiverBankZone.Channel || zone == RiverBankZone.Bank ||
+                    zone == RiverBankZone.Waterline || zone == RiverBankZone.Floodplain)
                 {
                     float outside = Mathf.Max(0f, lateralM - half);
                     float span = Mathf.Max(1e-3f, bankM + plainM);
