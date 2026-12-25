@@ -1,0 +1,633 @@
+START unity=6000.5.2f1 project=C:\Users\Admin\Desktop\Universe Builder\.work\UC_window_v2_test_20261225 batch=True gfx=Direct3D12 data=C:\Users\Admin\Desktop\Universe Builder\.work\UC_window_v2_test_20261225\Logs\UC_WORLDFIRST_BENCH_20261225_195157_DATA.txt
+HOST cores=12 ramMiB=15681 globalWorkerLimit=4
+GRAPHS lightingNodes=8 terrainNodes=39 terrainWires=57 requiresTerrainClimate=True
+WATER pushed=8 waterLayer=4 seaLevel=0.26
+BUDGET recommendedMiB=1201 budgetMiB=4096 mem=managed=0 native=0 resident=0 pinned=0 peak=0 limit=4294967296 evictions=0
+GRID cells=0,0 size=10x10 anchor=-10000,0,-10000 cellSize=2000 chunkRes=513 chunkSize=2000 worldSize=20000,1800,20000 maxHeight=1800
+BUILD invoke tiles=2 tileSamples=513 UC_SEAM_FADE_METRES=(unset) memBefore=managed=0 native=0 resident=0 pinned=0 peak=0 limit=4294967296 evictions=0
+PROCESS before workingSet=0 privateBytes=0 peakWorkingSet=0 peakPaged=0 peakVirtual=0 managedHeap=659304448
+NATIVE before status=Managed until the next opted-in rebuild acceptedPasses=0 dllExists=True shaExists=True arch=X64
+PEAK t=0.654 peak=279477 status=Measuring borders... live:
+entries=2 pinned=141313 eligible=0
+  OutputBag key=outputs managed=139545 native=0 pins=1 retained=False
+  ClimateBaselineProduct key=captured-climate-baseline managed=1768 native=0 pins=1 retained=False
+PEAK t=1.265 peak=3663185 status=Measuring borders... live:
+entries=15 pinned=3003953 eligible=659232
+  Matrix key=6364638d-95a2-40e7-a2db-ae484fb227d5:0 managed=329616 native=0 pins=0 retained=False
+  Matrix key=6d33f5ea-b10d-4440-ac6a-35ccd4b7e99c:0 managed=329616 native=0 pins=0 retained=False
+  Matrix key=8b141524-acbc-462a-8fa1-ab15f3efa4b9:0 managed=260240 native=0 pins=1 retained=False
+  Matrix key=outputs managed=260240 native=0 pins=1 retained=False
+  Matrix key=4cc81b85-917b-48bc-8076-71700b021126:0 managed=260240 native=0 pins=1 retained=False
+  Matrix key=a6187edc-80a2-449d-8e00-da6c874dee05:0 managed=260240 native=0 pins=1 retained=False
+  Matrix key=b283d4df-8335-4042-9359-9f92c5fa5a78:0 managed=260240 native=0 pins=1 retained=False
+  Matrix key=0b6efedf-d63e-4973-a6d7-ccf6157d2667:0 managed=260240 native=0 pins=1 retained=False
+PEAK t=1.488 peak=3865825 status=Measuring borders... live:
+entries=9 pinned=343953 eligible=1700192
+  Matrix key=6364638d-95a2-40e7-a2db-ae484fb227d5:0 managed=329616 native=0 pins=0 retained=False
+  Matrix key=6d33f5ea-b10d-4440-ac6a-35ccd4b7e99c:0 managed=329616 native=0 pins=0 retained=False
+  Matrix key=8b141524-acbc-462a-8fa1-ab15f3efa4b9:0 managed=260240 native=0 pins=0 retained=False
+  Matrix key=outputs managed=260240 native=0 pins=0 retained=False
+  Matrix key=e936ca79-a166-45b8-af30-e4bb8ebf2a75:0 managed=260240 native=0 pins=0 retained=False
+  Matrix key=955f2203-8757-4f4f-9fef-713862153f6c:0 managed=260240 native=0 pins=0 retained=False
+  Matrix key=outputs managed=202640 native=0 pins=1 retained=False
+  OutputBag key=outputs managed=139545 native=0 pins=1 retained=False
+PEAK t=3.565 peak=8367741 status=Measuring borders... live:
+entries=17 pinned=5796653 eligible=2571088
+  Matrix key=6d33f5ea-b10d-4440-ac6a-35ccd4b7e99c:0 managed=5588636 native=0 pins=1 retained=False
+  Matrix key=6364638d-95a2-40e7-a2db-ae484fb227d5:0 managed=329616 native=0 pins=0 retained=False
+  Matrix key=6d33f5ea-b10d-4440-ac6a-35ccd4b7e99c:0 managed=329616 native=0 pins=0 retained=False
+  Matrix key=8b141524-acbc-462a-8fa1-ab15f3efa4b9:0 managed=260240 native=0 pins=0 retained=False
+  Matrix key=outputs managed=260240 native=0 pins=0 retained=False
+  Matrix key=e936ca79-a166-45b8-af30-e4bb8ebf2a75:0 managed=260240 native=0 pins=0 retained=False
+  Matrix key=955f2203-8757-4f4f-9fef-713862153f6c:0 managed=260240 native=0 pins=0 retained=False
+  Matrix key=outputs managed=202640 native=0 pins=0 retained=False
+PEAK t=3.815 peak=13657881 status=Measuring borders... live:
+entries=18 pinned=5498157 eligible=8159724
+  Matrix key=6d33f5ea-b10d-4440-ac6a-35ccd4b7e99c:0 managed=5588636 native=0 pins=0 retained=False
+  Matrix key=outputs managed=5290140 native=0 pins=1 retained=False
+  Matrix key=6364638d-95a2-40e7-a2db-ae484fb227d5:0 managed=329616 native=0 pins=0 retained=False
+  Matrix key=6d33f5ea-b10d-4440-ac6a-35ccd4b7e99c:0 managed=329616 native=0 pins=0 retained=False
+  Matrix key=8b141524-acbc-462a-8fa1-ab15f3efa4b9:0 managed=260240 native=0 pins=0 retained=False
+  Matrix key=outputs managed=260240 native=0 pins=0 retained=False
+  Matrix key=e936ca79-a166-45b8-af30-e4bb8ebf2a75:0 managed=260240 native=0 pins=0 retained=False
+  Matrix key=955f2203-8757-4f4f-9fef-713862153f6c:0 managed=260240 native=0 pins=0 retained=False
+PEAK t=4.066 peak=24238161 status=Measuring borders... live:
+entries=20 pinned=16078437 eligible=8159724
+  Matrix key=6d33f5ea-b10d-4440-ac6a-35ccd4b7e99c:0 managed=5588636 native=0 pins=0 retained=False
+  Matrix key=outputs managed=5290140 native=0 pins=1 retained=False
+  Matrix key=6d5e2626-6811-4bf8-8570-779a3a42183b:0 managed=5290140 native=0 pins=1 retained=False
+  Matrix key=760af26b-5e92-4ec6-87db-ed97827df0aa:0 managed=5290140 native=0 pins=1 retained=False
+  Matrix key=6364638d-95a2-40e7-a2db-ae484fb227d5:0 managed=329616 native=0 pins=0 retained=False
+  Matrix key=6d33f5ea-b10d-4440-ac6a-35ccd4b7e99c:0 managed=329616 native=0 pins=0 retained=False
+  Matrix key=8b141524-acbc-462a-8fa1-ab15f3efa4b9:0 managed=260240 native=0 pins=0 retained=False
+  Matrix key=outputs managed=260240 native=0 pins=0 retained=False
+PEAK t=5.519 peak=34818441 status=Measuring borders... live:
+entries=22 pinned=26658717 eligible=8159724
+  Matrix key=6d33f5ea-b10d-4440-ac6a-35ccd4b7e99c:0 managed=5588636 native=0 pins=0 retained=False
+  Matrix key=outputs managed=5290140 native=0 pins=1 retained=False
+  Matrix key=6d5e2626-6811-4bf8-8570-779a3a42183b:0 managed=5290140 native=0 pins=1 retained=False
+  Matrix key=760af26b-5e92-4ec6-87db-ed97827df0aa:0 managed=5290140 native=0 pins=1 retained=False
+  Matrix key=0b6efedf-d63e-4973-a6d7-ccf6157d2667:0 managed=5290140 native=0 pins=1 retained=False
+  Matrix key=b283d4df-8335-4042-9359-9f92c5fa5a78:0 managed=5290140 native=0 pins=1 retained=False
+  Matrix key=6364638d-95a2-40e7-a2db-ae484fb227d5:0 managed=329616 native=0 pins=0 retained=False
+  Matrix key=6d33f5ea-b10d-4440-ac6a-35ccd4b7e99c:0 managed=329616 native=0 pins=0 retained=False
+PEAK t=7.021 peak=45398721 status=Measuring borders... live:
+entries=24 pinned=37238997 eligible=8159724
+  Matrix key=6d33f5ea-b10d-4440-ac6a-35ccd4b7e99c:0 managed=5588636 native=0 pins=0 retained=False
+  Matrix key=outputs managed=5290140 native=0 pins=1 retained=False
+  Matrix key=6d5e2626-6811-4bf8-8570-779a3a42183b:0 managed=5290140 native=0 pins=1 retained=False
+  Matrix key=760af26b-5e92-4ec6-87db-ed97827df0aa:0 managed=5290140 native=0 pins=1 retained=False
+  Matrix key=0b6efedf-d63e-4973-a6d7-ccf6157d2667:0 managed=5290140 native=0 pins=1 retained=False
+  Matrix key=b283d4df-8335-4042-9359-9f92c5fa5a78:0 managed=5290140 native=0 pins=1 retained=False
+  Matrix key=a6187edc-80a2-449d-8e00-da6c874dee05:0 managed=5290140 native=0 pins=1 retained=False
+  Matrix key=4cc81b85-917b-48bc-8076-71700b021126:0 managed=5290140 native=0 pins=1 retained=False
+PEAK t=7.494 peak=61567637 status=Measuring borders... live:
+entries=27 pinned=47819277 eligible=13748360
+  Matrix key=6d33f5ea-b10d-4440-ac6a-35ccd4b7e99c:0 managed=5588636 native=0 pins=0 retained=False
+  Matrix key=6364638d-95a2-40e7-a2db-ae484fb227d5:0 managed=5588636 native=0 pins=0 retained=False
+  Matrix key=outputs managed=5290140 native=0 pins=1 retained=False
+  Matrix key=6d5e2626-6811-4bf8-8570-779a3a42183b:0 managed=5290140 native=0 pins=1 retained=False
+  Matrix key=760af26b-5e92-4ec6-87db-ed97827df0aa:0 managed=5290140 native=0 pins=1 retained=False
+  Matrix key=0b6efedf-d63e-4973-a6d7-ccf6157d2667:0 managed=5290140 native=0 pins=1 retained=False
+  Matrix key=b283d4df-8335-4042-9359-9f92c5fa5a78:0 managed=5290140 native=0 pins=1 retained=False
+  Matrix key=a6187edc-80a2-449d-8e00-da6c874dee05:0 managed=5290140 native=0 pins=1 retained=False
+PEAK t=7.996 peak=72147917 status=Measuring borders... live:
+entries=29 pinned=58399557 eligible=13748360
+  Matrix key=6d33f5ea-b10d-4440-ac6a-35ccd4b7e99c:0 managed=5588636 native=0 pins=0 retained=False
+  Matrix key=6364638d-95a2-40e7-a2db-ae484fb227d5:0 managed=5588636 native=0 pins=0 retained=False
+  Matrix key=outputs managed=5290140 native=0 pins=1 retained=False
+  Matrix key=6d5e2626-6811-4bf8-8570-779a3a42183b:0 managed=5290140 native=0 pins=1 retained=False
+  Matrix key=760af26b-5e92-4ec6-87db-ed97827df0aa:0 managed=5290140 native=0 pins=1 retained=False
+  Matrix key=0b6efedf-d63e-4973-a6d7-ccf6157d2667:0 managed=5290140 native=0 pins=1 retained=False
+  Matrix key=b283d4df-8335-4042-9359-9f92c5fa5a78:0 managed=5290140 native=0 pins=1 retained=False
+  Matrix key=a6187edc-80a2-449d-8e00-da6c874dee05:0 managed=5290140 native=0 pins=1 retained=False
+BUILD running elapsedS=12.638 status=Measuring borders... mem=managed=72147917 native=0 resident=72147917 pinned=58399557 peak=72147917 limit=4294967296 evictions=0 processWorkingSet=0 processPrivate=0
+PEAK t=13.294 peak=77165657 status=Measuring borders... live:
+entries=23 pinned=5225757 eligible=34908920
+  Matrix key=6d33f5ea-b10d-4440-ac6a-35ccd4b7e99c:0 managed=5588636 native=0 pins=0 retained=False
+  Matrix key=6364638d-95a2-40e7-a2db-ae484fb227d5:0 managed=5588636 native=0 pins=0 retained=False
+  Matrix key=outputs managed=5290140 native=0 pins=0 retained=False
+  Matrix key=8b141524-acbc-462a-8fa1-ab15f3efa4b9:0 managed=5290140 native=0 pins=0 retained=False
+  Matrix key=e936ca79-a166-45b8-af30-e4bb8ebf2a75:0 managed=5290140 native=0 pins=0 retained=False
+  Matrix key=955f2203-8757-4f4f-9fef-713862153f6c:0 managed=5290140 native=0 pins=0 retained=False
+  Matrix key=outputs managed=5017740 native=0 pins=1 retained=False
+  Matrix key=6364638d-95a2-40e7-a2db-ae484fb227d5:0 managed=329616 native=0 pins=0 retained=False
+PEAK t=22.081 peak=104922153 status=Measuring borders... live:
+entries=31 pinned=37956957 eligible=66965196
+  Object key= managed=33554496 native=0 pins=1 retained=False
+  Matrix key=6d33f5ea-b10d-4440-ac6a-35ccd4b7e99c:0 managed=5588636 native=0 pins=0 retained=False
+  Matrix key=6364638d-95a2-40e7-a2db-ae484fb227d5:0 managed=5588636 native=0 pins=0 retained=False
+  Matrix key=outputs managed=5290140 native=0 pins=0 retained=False
+  Matrix key=8b141524-acbc-462a-8fa1-ab15f3efa4b9:0 managed=5290140 native=0 pins=0 retained=False
+  Matrix key=e936ca79-a166-45b8-af30-e4bb8ebf2a75:0 managed=5290140 native=0 pins=0 retained=False
+  Matrix key=955f2203-8757-4f4f-9fef-713862153f6c:0 managed=5290140 native=0 pins=0 retained=False
+  Matrix key=outputs managed=5017740 native=0 pins=0 retained=False
+PEAK t=22.814 peak=113311033 status=Measuring borders... live:
+entries=35 pinned=38160373 eligible=66965196
+  Object key= managed=25169920 native=0 pins=1 retained=False
+  WorldDrainage key=drainage managed=8388880 native=0 pins=3 retained=False
+  Matrix key=6d33f5ea-b10d-4440-ac6a-35ccd4b7e99c:0 managed=5588636 native=0 pins=0 retained=False
+  Matrix key=6364638d-95a2-40e7-a2db-ae484fb227d5:0 managed=5588636 native=0 pins=0 retained=False
+  Matrix key=outputs managed=5290140 native=0 pins=0 retained=False
+  Matrix key=8b141524-acbc-462a-8fa1-ab15f3efa4b9:0 managed=5290140 native=0 pins=0 retained=False
+  Matrix key=e936ca79-a166-45b8-af30-e4bb8ebf2a75:0 managed=5290140 native=0 pins=0 retained=False
+  Matrix key=955f2203-8757-4f4f-9fef-713862153f6c:0 managed=5290140 native=0 pins=0 retained=False
+PEAK t=23.517 peak=118042069 status=Measuring borders... live:
+entries=44 pinned=51076873 eligible=66965196
+  Object key= managed=25169920 native=0 pins=1 retained=False
+  WorldDrainage key=drainage managed=8388880 native=0 pins=3 retained=False
+  Matrix key=6d33f5ea-b10d-4440-ac6a-35ccd4b7e99c:0 managed=5588636 native=0 pins=0 retained=False
+  Matrix key=6364638d-95a2-40e7-a2db-ae484fb227d5:0 managed=5588636 native=0 pins=0 retained=False
+  Matrix key=outputs managed=5290140 native=0 pins=0 retained=False
+  Matrix key=8b141524-acbc-462a-8fa1-ab15f3efa4b9:0 managed=5290140 native=0 pins=0 retained=False
+  Matrix key=e936ca79-a166-45b8-af30-e4bb8ebf2a75:0 managed=5290140 native=0 pins=0 retained=False
+  Matrix key=955f2203-8757-4f4f-9fef-713862153f6c:0 managed=5290140 native=0 pins=0 retained=False
+PEAK t=23.768 peak=118304941 status=Measuring borders... live:
+entries=45 pinned=30233157 eligible=66965196
+  WorldDrainage key=drainage managed=8388880 native=0 pins=3 retained=False
+  Matrix key=6d33f5ea-b10d-4440-ac6a-35ccd4b7e99c:0 managed=5588636 native=0 pins=0 retained=False
+  Matrix key=6364638d-95a2-40e7-a2db-ae484fb227d5:0 managed=5588636 native=0 pins=0 retained=False
+  Matrix key=outputs managed=5290140 native=0 pins=0 retained=False
+  Matrix key=8b141524-acbc-462a-8fa1-ab15f3efa4b9:0 managed=5290140 native=0 pins=0 retained=False
+  Matrix key=e936ca79-a166-45b8-af30-e4bb8ebf2a75:0 managed=5290140 native=0 pins=0 retained=False
+  Matrix key=955f2203-8757-4f4f-9fef-713862153f6c:0 managed=5290140 native=0 pins=0 retained=False
+  Matrix key=outputs managed=5017740 native=0 pins=0 retained=False
+PEAK t=24.018 peak=134947293 status=Measuring borders... live:
+entries=47 pinned=67982097 eligible=66965196
+  Object key= managed=33554496 native=0 pins=1 retained=False
+  WorldDrainage key=drainage managed=8388880 native=0 pins=3 retained=False
+  Matrix key=6d33f5ea-b10d-4440-ac6a-35ccd4b7e99c:0 managed=5588636 native=0 pins=0 retained=False
+  Matrix key=6364638d-95a2-40e7-a2db-ae484fb227d5:0 managed=5588636 native=0 pins=0 retained=False
+  Matrix key=outputs managed=5290140 native=0 pins=0 retained=False
+  Matrix key=8b141524-acbc-462a-8fa1-ab15f3efa4b9:0 managed=5290140 native=0 pins=0 retained=False
+  Matrix key=e936ca79-a166-45b8-af30-e4bb8ebf2a75:0 managed=5290140 native=0 pins=0 retained=False
+  Matrix key=955f2203-8757-4f4f-9fef-713862153f6c:0 managed=5290140 native=0 pins=0 retained=False
+BUILD running elapsedS=24.269 status=Measuring borders... mem=managed=134947293 native=0 resident=134947293 pinned=67982097 peak=134947293 limit=4294967296 evictions=0 processWorkingSet=0 processPrivate=0
+PEAK t=24.97 peak=268777661 status=Measuring borders... live:
+entries=42 pinned=201812465 eligible=66965196
+  Object key= managed=142610432 native=0 pins=1 retained=False
+  Object key= managed=25169920 native=0 pins=1 retained=False
+  WorldDrainage key=drainage managed=16777568 native=0 pins=2 retained=False
+  WorldDrainage key=drainage managed=8388880 native=0 pins=3 retained=False
+  Matrix key=6d33f5ea-b10d-4440-ac6a-35ccd4b7e99c:0 managed=5588636 native=0 pins=0 retained=False
+  Matrix key=6364638d-95a2-40e7-a2db-ae484fb227d5:0 managed=5588636 native=0 pins=0 retained=False
+  Matrix key=outputs managed=5290140 native=0 pins=0 retained=False
+  Matrix key=8b141524-acbc-462a-8fa1-ab15f3efa4b9:0 managed=5290140 native=0 pins=0 retained=False
+PEAK t=25.221 peak=273103865 status=Measuring borders... live:
+entries=44 pinned=206138669 eligible=66965196
+  Object key= managed=142610432 native=0 pins=1 retained=False
+  Object key= managed=25169920 native=0 pins=1 retained=False
+  WorldDrainage key=drainage managed=16777568 native=0 pins=2 retained=False
+  WorldDrainage key=drainage managed=8388880 native=0 pins=3 retained=False
+  Matrix key=6d33f5ea-b10d-4440-ac6a-35ccd4b7e99c:0 managed=5588636 native=0 pins=0 retained=False
+  Matrix key=6364638d-95a2-40e7-a2db-ae484fb227d5:0 managed=5588636 native=0 pins=0 retained=False
+  Matrix key=outputs managed=5290140 native=0 pins=0 retained=False
+  Matrix key=8b141524-acbc-462a-8fa1-ab15f3efa4b9:0 managed=5290140 native=0 pins=0 retained=False
+PEAK t=25.471 peak=277692941 status=Measuring borders... live:
+entries=47 pinned=210596633 eligible=66965196
+  Object key= managed=142610432 native=0 pins=1 retained=False
+  Object key= managed=25169920 native=0 pins=1 retained=False
+  WorldDrainage key=drainage managed=16777568 native=0 pins=2 retained=False
+  WorldDrainage key=drainage managed=8388880 native=0 pins=3 retained=False
+  Matrix key=6d33f5ea-b10d-4440-ac6a-35ccd4b7e99c:0 managed=5588636 native=0 pins=0 retained=False
+  Matrix key=6364638d-95a2-40e7-a2db-ae484fb227d5:0 managed=5588636 native=0 pins=0 retained=False
+  Matrix key=outputs managed=5290140 native=0 pins=0 retained=False
+  Matrix key=8b141524-acbc-462a-8fa1-ab15f3efa4b9:0 managed=5290140 native=0 pins=0 retained=False
+PEAK t=25.922 peak=294335293 status=Measuring borders... live:
+entries=49 pinned=227370097 eligible=66965196
+  Object key= managed=142610432 native=0 pins=1 retained=False
+  Object key= managed=33554496 native=0 pins=1 retained=False
+  WorldDrainage key=drainage managed=16777568 native=0 pins=2 retained=False
+  WorldDrainage key=drainage managed=8388880 native=0 pins=3 retained=False
+  Matrix key=6d33f5ea-b10d-4440-ac6a-35ccd4b7e99c:0 managed=5588636 native=0 pins=0 retained=False
+  Matrix key=6364638d-95a2-40e7-a2db-ae484fb227d5:0 managed=5588636 native=0 pins=0 retained=False
+  Matrix key=outputs managed=5290140 native=0 pins=0 retained=False
+  Matrix key=8b141524-acbc-462a-8fa1-ab15f3efa4b9:0 managed=5290140 native=0 pins=0 retained=False
+PEAK t=26.673 peak=302724173 status=Measuring borders... live:
+entries=42 pinned=180836981 eligible=71159640
+  Object key= managed=142610432 native=0 pins=1 retained=False
+  WorldDrainage key=drainage managed=16777568 native=0 pins=2 retained=False
+  WorldDrainage key=drainage managed=8388880 native=0 pins=2 retained=False
+  WorldDrainage key=drainage managed=8388880 native=0 pins=2 retained=False
+  Matrix key=6d33f5ea-b10d-4440-ac6a-35ccd4b7e99c:0 managed=5588636 native=0 pins=0 retained=False
+  Matrix key=6364638d-95a2-40e7-a2db-ae484fb227d5:0 managed=5588636 native=0 pins=0 retained=False
+  Matrix key=outputs managed=5290140 native=0 pins=0 retained=False
+  Matrix key=8b141524-acbc-462a-8fa1-ab15f3efa4b9:0 managed=5290140 native=0 pins=0 retained=False
+BUILD running elapsedS=36.332 status=Measuring borders... mem=managed=168650576 native=0 resident=168650576 pinned=97490936 peak=302724173 limit=4294967296 evictions=0 processWorkingSet=0 processPrivate=0
+BUILD running elapsedS=48.418 status=Measuring borders... mem=managed=229300007 native=0 resident=229300007 pinned=136796671 peak=302724173 limit=4294967296 evictions=0 processWorkingSet=0 processPrivate=0
+BUILD running elapsedS=60.358 status=Measuring borders... mem=managed=229949291 native=0 resident=229949291 pinned=131753331 peak=302724173 limit=4294967296 evictions=0 processWorkingSet=0 processPrivate=0
+[UC World First] PROBE node id=582fd5f2-0c7c-47dd-a608-e5fb5eeb2b38 name=Water Bank Seat type=WaterBankSeatNode computes=8 localHits=2 retainedHits=0 inclusiveMs=65568.3 exclusiveMs=846.4
+[UC World First] PROBE node id=51aef1e6-16e0-4195-859a-4e7468b604a4 name=River Banks type=RiverBanksNode computes=19 localHits=8 retainedHits=0 inclusiveMs=64335.4 exclusiveMs=233.9
+[UC World First] PROBE node id=ac0acb8d-8762-44b9-ab23-5a101631cf81 name=River Network type=RiverNetworkNode computes=38 localHits=18 retainedHits=0 inclusiveMs=64101.5 exclusiveMs=14939.1
+[UC World First] PROBE node id=bd31b2e0-282f-4563-a7e4-df553854ebc5 name=Height Output type=HeightOutputNode computes=1 localHits=0 retainedHits=0 inclusiveMs=54350.8 exclusiveMs=117.2
+[UC World First] PROBE node id=126f4ef6-f654-4eaf-bb90-7277a12ef2d3 name=Water Bank Seat type=WaterBankSeatNode computes=8 localHits=0 retainedHits=0 inclusiveMs=50779.3 exclusiveMs=950.7
+[UC World First] PROBE node id=55eb3d8e-149d-4811-b604-5f0977124007 name=Lake Basin type=LakeBasinNode computes=21 localHits=19 retainedHits=0 inclusiveMs=49162.3 exclusiveMs=1010.5
+[UC World First] PROBE node id=3a1e8425-f87d-4e42-83f9-6876b80c0feb name=World Edge Falloff type=WorldEdgeFalloffNode computes=6 localHits=80 retainedHits=0 inclusiveMs=41135.4 exclusiveMs=406.6
+[UC World First] PROBE node id=545cd4ba-d933-4f81-983b-c6025026a5df name=Coastal Shelf Shaper type=CoastalShelfShaperNode computes=6 localHits=0 retainedHits=0 inclusiveMs=40728.8 exclusiveMs=167.6
+[UC World First] PROBE node id=c4658053-149d-46cc-a70e-c7664ae4b73e name=Blend type=BlendNode computes=6 localHits=0 retainedHits=0 inclusiveMs=40561.2 exclusiveMs=86.9
+[UC World First] PROBE node id=d3d349a5-c472-42e3-a2eb-d87b8110404e name=Thermal Erosion type=ThermalErosionNode computes=6 localHits=12 retainedHits=0 inclusiveMs=39841.6 exclusiveMs=3232.9
+[UC World First] PROBE node id=a98348fe-a88d-46bf-af4e-6cfb36cd6c8f name=Droplet Erosion type=DropletErosionNode computes=6 localHits=0 retainedHits=0 inclusiveMs=36608.7 exclusiveMs=19120.2
+[UC World First] PROBE node id=2ceb3d01-6adc-4e1d-8a32-ad5867968dc0 name=Lake Fill type=LakeFillNode computes=42 localHits=18 retainedHits=0 inclusiveMs=26879.6 exclusiveMs=3982.4
+[UC World First] PROBE node id=ffb0ef56-577f-4779-9729-cacd7be69fb2 name=Hydrology Spawner type=HydrologyNode computes=22 localHits=21 retainedHits=0 inclusiveMs=22897.2 exclusiveMs=3034.0
+[UC World First] PROBE node id=0da9542c-4c32-434b-b845-805334ad1eaa name=Glacial Carve type=GlacialCarveNode computes=6 localHits=0 retainedHits=0 inclusiveMs=17488.5 exclusiveMs=7780.7
+[UC World First] PROBE node id=ffd9dea7-ebfa-49c4-9b2d-5c479451a25e name=River Fill type=RiverFillNode computes=18 localHits=0 retainedHits=0 inclusiveMs=14730.5 exclusiveMs=223.7
+[UC World First] PROBE node id=3365f826-f15d-493d-89d3-d5c182d563c5 name=Biome Splat Output type=BiomeSplatOutputNode computes=1 localHits=0 retainedHits=0 inclusiveMs=12394.1 exclusiveMs=109.4
+[UC World First] PROBE node id=0282dba2-2603-4af9-802f-9aea46348276 name=Biome Classifier type=BiomeClassifierNode computes=4 localHits=0 retainedHits=0 inclusiveMs=10959.4 exclusiveMs=6.9
+[UC World First] PROBE node id=955f2203-8757-4f4f-9fef-713862153f6c name=Blend type=BlendNode computes=6 localHits=0 retainedHits=0 inclusiveMs=9707.8 exclusiveMs=80.2
+[UC World First] PROBE node id=8b141524-acbc-462a-8fa1-ab15f3efa4b9 name=Blend type=BlendNode computes=6 localHits=0 retainedHits=0 inclusiveMs=8875.8 exclusiveMs=48.1
+[UC World First] PROBE node id=4cc81b85-917b-48bc-8076-71700b021126 name=Blend type=BlendNode computes=6 localHits=0 retainedHits=0 inclusiveMs=8044.8 exclusiveMs=50.4
+[UC World First] PROBE node id=d8c269d1-265c-4b97-ab77-7957aff02f42 name=Blend type=BlendNode computes=2 localHits=2 retainedHits=0 inclusiveMs=6994.5 exclusiveMs=1.3
+[UC World First] PROBE node id=369eae69-f624-43ad-b868-db95bf160121 name=Temperature Map type=TemperatureMapNode computes=2 localHits=0 retainedHits=0 inclusiveMs=6985.2 exclusiveMs=125.3
+[UC World First] PROBE node id=b283d4df-8335-4042-9359-9f92c5fa5a78 name=Blend type=BlendNode computes=6 localHits=0 retainedHits=0 inclusiveMs=5609.3 exclusiveMs=56.5
+[UC World First] PROBE node id=760af26b-5e92-4ec6-87db-ed97827df0aa name=Blend type=BlendNode computes=6 localHits=0 retainedHits=0 inclusiveMs=3100.6 exclusiveMs=49.5
+[UC World First] PROBE node id=a803300b-7a93-43c5-a9b2-0032dacaefc5 name=Levels type=LevelsNode computes=6 localHits=0 retainedHits=0 inclusiveMs=2564.6 exclusiveMs=226.5
+[UC World First] PROBE node id=0b6efedf-d63e-4973-a6d7-ccf6157d2667 name=Simplex Noise type=SimplexNoiseNode computes=6 localHits=0 retainedHits=0 inclusiveMs=2452.1 exclusiveMs=2452.1
+[UC World First] PROBE node id=a6187edc-80a2-449d-8e00-da6c874dee05 name=Simplex Noise type=SimplexNoiseNode computes=6 localHits=0 retainedHits=0 inclusiveMs=2385.1 exclusiveMs=2385.1
+[UC World First] PROBE node id=6d33f5ea-b10d-4440-ac6a-35ccd4b7e99c name=Tectonic Plate Seed type=TectonicPlateSeedNode computes=6 localHits=0 retainedHits=0 inclusiveMs=2338.1 exclusiveMs=2338.1
+[UC World First] PROBE node id=fb0a0cdb-a8e1-42d3-9788-dcc9c5fed02a name=Blend type=BlendNode computes=2 localHits=2 retainedHits=0 inclusiveMs=2224.5 exclusiveMs=1.1
+[UC World First] PROBE node id=b2f00b24-ad71-4dbb-b87e-c335357605bd name=Moisture Map type=MoistureMapNode computes=2 localHits=0 retainedHits=0 inclusiveMs=2221.1 exclusiveMs=14.2
+[UC World First] PROBE node id=0988d43f-bc9b-41eb-acff-3f253221563e name=Water Mask type=WaterMaskNode computes=2 localHits=3 retainedHits=0 inclusiveMs=1733.5 exclusiveMs=1.7
+[UC World First] PROBE node id=75321028-b0c5-4721-96e9-3206d116585d name=Ocean Level type=OceanLevelNode computes=2 localHits=0 retainedHits=0 inclusiveMs=943.9 exclusiveMs=1.4
+[UC World First] PROBE node id=ac513f57-7697-4a55-97d5-40120ef2efce name=Clamp type=ClampNode computes=6 localHits=0 retainedHits=0 inclusiveMs=783.0 exclusiveMs=62.0
+[UC World First] PROBE node id=e936ca79-a166-45b8-af30-e4bb8ebf2a75 name=Continental Shape Mask type=ContinentalShapeMaskNode computes=6 localHits=0 retainedHits=0 inclusiveMs=751.8 exclusiveMs=751.8
+[UC World First] PROBE node id=6364638d-95a2-40e7-a2db-ae484fb227d5 name=Voronoi type=VoronoiNode computes=6 localHits=0 retainedHits=0 inclusiveMs=721.0 exclusiveMs=721.0
+[UC World First] PROBE node id=f66fa6e3-64d9-456e-bb0b-f264645e52ee name=Slope type=SlopeSelectorNode computes=6 localHits=0 retainedHits=0 inclusiveMs=614.5 exclusiveMs=614.5
+[UC World First] PROBE node id=6d5e2626-6811-4bf8-8570-779a3a42183b name=Ridged Multifractal type=RidgedMultifractalNode computes=6 localHits=0 retainedHits=0 inclusiveMs=486.6 exclusiveMs=486.6
+[UC World First] PROBE node id=264269b9-34c9-4c2f-8025-30fa6a38bedd name=Coastal Erosion type=CoastalErosionNode computes=6 localHits=0 retainedHits=0 inclusiveMs=18.3 exclusiveMs=18.3
+[UC World First] PROBE node id=24b4730d-f082-4b46-960a-48db32793c80 name=Climate Baseline Input type=ClimateBaselineInputNode computes=4 localHits=0 retainedHits=0 inclusiveMs=10.2 exclusiveMs=10.2
+[UC World First] PROBE TOTAL nodes=39 computes=324 localHits=185 retainedHits=0 exclusiveMs=66744.9 probeWallMs=66884.6
+[UC World First] HEAP afterEvaluate managedNoCollect=833187840 managedForced=634040320 monoUsed=634040320 monoHeap=1112817664 productMemory=101613016 peak=302724173
+BUILD running elapsedS=72.781 status=Building one 1025 x 1025 grid. This can take minutes. mem=managed=142824632 native=0 resident=142824632 pinned=135674216 peak=302724173 limit=4294967296 evictions=0 processWorkingSet=0 processPrivate=0
+BUILD running elapsedS=84.781 status=Building one 1025 x 1025 grid. This can take minutes. mem=managed=149665448 native=0 resident=149665448 pinned=108115656 peak=302724173 limit=4294967296 evictions=0 processWorkingSet=0 processPrivate=0
+BUILD running elapsedS=96.707 status=Building one 1025 x 1025 grid. This can take minutes. mem=managed=230140544 native=0 resident=230140544 pinned=146576656 peak=302724173 limit=4294967296 evictions=0 processWorkingSet=0 processPrivate=0
+PEAK t=107.68 peak=308602495 status=Building one 1025 x 1025 grid. This can take minutes. live:
+entries=42 pinned=225038607 eligible=83563888
+  WorldFields key=ced8c4f579184e9aa21a3758cbeb5c08:2|g1|s4|p0|h16200383995497987205|r1024|e1E-05|fTrue|x-10000|y0|z-10000|sx20000|sy1800|sz20000|height1800|river:ac0acb8d-8762-44b9-ab23-5a101631cf81|h11170395281606505213 managed=59264387 native=0 pins=2 retained=False
+  ChannelGraphPublication key=ac0acb8d-8762-44b9-ab23-5a101631cf81:channels managed=29903615 native=0 pins=2 retained=False
+  WorldDrainage key=drainage managed=16777568 native=0 pins=1 retained=False
+  Matrix key=ac0acb8d-8762-44b9-ab23-5a101631cf81:0 managed=9487648 native=0 pins=1 retained=False
+  Matrix key=51aef1e6-16e0-4195-859a-4e7468b604a4:0 managed=9487648 native=0 pins=1 retained=False
+  Matrix key=outputs managed=9487648 native=0 pins=1 retained=False
+  Matrix key=outputs managed=8938272 native=0 pins=1 retained=False
+  Matrix key=outputs managed=8405280 native=0 pins=1 retained=False
+BUILD running elapsedS=108.936 status=Building one 1025 x 1025 grid. This can take minutes. mem=managed=274370703 native=0 resident=274370703 pinned=190806815 peak=308602495 limit=4294967296 evictions=0 processWorkingSet=0 processPrivate=0
+PEAK t=110.39 peak=314018575 status=Building one 1025 x 1025 grid. This can take minutes. live:
+entries=33 pinned=210099447 eligible=83563888
+  WorldFields key=ced8c4f579184e9aa21a3758cbeb5c08:2|g1|s4|p0|h16200383995497987205|r1024|e1E-05|fTrue|x-10000|y0|z-10000|sx20000|sy1800|sz20000|height1800|river:ac0acb8d-8762-44b9-ab23-5a101631cf81|h11170395281606505213 managed=59264387 native=0 pins=1 retained=False
+  ChannelGraphPublication key=ac0acb8d-8762-44b9-ab23-5a101631cf81:channels managed=29903615 native=0 pins=2 retained=False
+  Object key= managed=25169920 native=0 pins=1 retained=False
+  WorldDrainage key=drainage managed=16777568 native=0 pins=1 retained=False
+  Matrix key=outputs managed=9487648 native=0 pins=1 retained=False
+  Matrix key=d8c269d1-265c-4b97-ab77-7957aff02f42:0 managed=8405280 native=0 pins=1 retained=False
+  Matrix key=outputs managed=8405280 native=0 pins=1 retained=False
+  Matrix key=outputs managed=8405280 native=0 pins=1 retained=False
+PEAK t=112.381 peak=315933599 status=Building one 1025 x 1025 grid. This can take minutes. live:
+entries=43 pinned=232369711 eligible=83563888
+  WorldFields key=ced8c4f579184e9aa21a3758cbeb5c08:2|g1|s4|p0|h16200383995497987205|r1024|e1E-05|fTrue|x-10000|y0|z-10000|sx20000|sy1800|sz20000|height1800|river:ac0acb8d-8762-44b9-ab23-5a101631cf81|h11170395281606505213 managed=59264387 native=0 pins=2 retained=False
+  ChannelGraphPublication key=ac0acb8d-8762-44b9-ab23-5a101631cf81:channels managed=29903615 native=0 pins=2 retained=False
+  WorldDrainage key=drainage managed=16777568 native=0 pins=1 retained=False
+  Matrix key=51aef1e6-16e0-4195-859a-4e7468b604a4:0 managed=9487648 native=0 pins=1 retained=False
+  Matrix key=ac0acb8d-8762-44b9-ab23-5a101631cf81:0 managed=9487648 native=0 pins=1 retained=False
+  Matrix key=outputs managed=9487648 native=0 pins=1 retained=False
+  Matrix key=d8c269d1-265c-4b97-ab77-7957aff02f42:0 managed=8405280 native=0 pins=1 retained=False
+  Matrix key=outputs managed=8405280 native=0 pins=1 retained=False
+PEAK t=112.593 peak=320677423 status=Building one 1025 x 1025 grid. This can take minutes. live:
+entries=44 pinned=237113535 eligible=83563888
+  WorldFields key=ced8c4f579184e9aa21a3758cbeb5c08:2|g1|s4|p0|h16200383995497987205|r1024|e1E-05|fTrue|x-10000|y0|z-10000|sx20000|sy1800|sz20000|height1800|river:ac0acb8d-8762-44b9-ab23-5a101631cf81|h11170395281606505213 managed=59264387 native=0 pins=2 retained=False
+  ChannelGraphPublication key=ac0acb8d-8762-44b9-ab23-5a101631cf81:channels managed=29903615 native=0 pins=2 retained=False
+  WorldDrainage key=drainage managed=16777568 native=0 pins=1 retained=False
+  Matrix key=51aef1e6-16e0-4195-859a-4e7468b604a4:0 managed=9487648 native=0 pins=1 retained=False
+  Matrix key=ac0acb8d-8762-44b9-ab23-5a101631cf81:0 managed=9487648 native=0 pins=1 retained=False
+  Matrix key=outputs managed=9487648 native=0 pins=1 retained=False
+  Matrix key=d8c269d1-265c-4b97-ab77-7957aff02f42:0 managed=8405280 native=0 pins=1 retained=False
+  Matrix key=outputs managed=8405280 native=0 pins=1 retained=False
+PEAK t=112.843 peak=329615695 status=Building one 1025 x 1025 grid. This can take minutes. live:
+entries=31 pinned=174076023 eligible=89124192
+  WorldFields key=ced8c4f579184e9aa21a3758cbeb5c08:2|g1|s4|p0|h16200383995497987205|r1024|e1E-05|fTrue|x-10000|y0|z-10000|sx20000|sy1800|sz20000|height1800|river:ac0acb8d-8762-44b9-ab23-5a101631cf81|h11170395281606505213 managed=59264387 native=0 pins=1 retained=False
+  ChannelGraphPublication key=ac0acb8d-8762-44b9-ab23-5a101631cf81:channels managed=29903615 native=0 pins=2 retained=False
+  WorldDrainage key=drainage managed=16777568 native=0 pins=1 retained=False
+  Matrix key=outputs managed=8938272 native=0 pins=1 retained=False
+  Matrix key=d8c269d1-265c-4b97-ab77-7957aff02f42:0 managed=8405280 native=0 pins=1 retained=False
+  Matrix key=outputs managed=8405280 native=0 pins=1 retained=False
+  Matrix key=outputs managed=8405280 native=0 pins=1 retained=False
+  WorldDrainage key=drainage managed=8388880 native=0 pins=1 retained=False
+PEAK t=115.578 peak=334114047 status=Building one 1025 x 1025 grid. This can take minutes. live:
+entries=48 pinned=250550159 eligible=83563888
+  WorldFields key=ced8c4f579184e9aa21a3758cbeb5c08:2|g1|s4|p0|h16200383995497987205|r1024|e1E-05|fTrue|x-10000|y0|z-10000|sx20000|sy1800|sz20000|height1800|river:ac0acb8d-8762-44b9-ab23-5a101631cf81|h11170395281606505213 managed=59264387 native=0 pins=2 retained=False
+  ChannelGraphPublication key=ac0acb8d-8762-44b9-ab23-5a101631cf81:channels managed=29903615 native=0 pins=1 retained=False
+  WorldDrainage key=drainage managed=16777568 native=0 pins=1 retained=False
+  Matrix key=d8c269d1-265c-4b97-ab77-7957aff02f42:0 managed=8405280 native=0 pins=1 retained=False
+  Matrix key=outputs managed=8405280 native=0 pins=1 retained=False
+  Matrix key=outputs managed=8405280 native=0 pins=1 retained=False
+  Matrix key=fb0a0cdb-a8e1-42d3-9788-dcc9c5fed02a:0 managed=8405280 native=0 pins=1 retained=False
+  Matrix key=outputs managed=8405280 native=0 pins=1 retained=False
+PEAK t=115.828 peak=369536615 status=Building one 1025 x 1025 grid. This can take minutes. live:
+entries=52 pinned=285972727 eligible=83563888
+  WorldFields key=ced8c4f579184e9aa21a3758cbeb5c08:2|g1|s4|p0|h16200383995497987205|r1024|e1E-05|fTrue|x-10000|y0|z-10000|sx20000|sy1800|sz20000|height1800|river:ac0acb8d-8762-44b9-ab23-5a101631cf81|h11170395281606505213 managed=59264387 native=0 pins=2 retained=False
+  ChannelGraphPublication key=ac0acb8d-8762-44b9-ab23-5a101631cf81:channels managed=29903615 native=0 pins=1 retained=False
+  Object key= managed=25169920 native=0 pins=1 retained=False
+  WorldDrainage key=drainage managed=16777568 native=0 pins=1 retained=False
+  Matrix key=d8c269d1-265c-4b97-ab77-7957aff02f42:0 managed=8405280 native=0 pins=1 retained=False
+  Matrix key=outputs managed=8405280 native=0 pins=1 retained=False
+  Matrix key=outputs managed=8405280 native=0 pins=1 retained=False
+  Matrix key=fb0a0cdb-a8e1-42d3-9788-dcc9c5fed02a:0 managed=8405280 native=0 pins=1 retained=False
+PEAK t=116.078 peak=375097567 status=Building one 1025 x 1025 grid. This can take minutes. live:
+entries=54 pinned=291533679 eligible=83563888
+  WorldFields key=ced8c4f579184e9aa21a3758cbeb5c08:2|g1|s4|p0|h16200383995497987205|r1024|e1E-05|fTrue|x-10000|y0|z-10000|sx20000|sy1800|sz20000|height1800|river:ac0acb8d-8762-44b9-ab23-5a101631cf81|h11170395281606505213 managed=59264387 native=0 pins=2 retained=False
+  ChannelGraphPublication key=ac0acb8d-8762-44b9-ab23-5a101631cf81:channels managed=29903615 native=0 pins=1 retained=False
+  Object key= managed=25169920 native=0 pins=1 retained=False
+  WorldDrainage key=drainage managed=16777568 native=0 pins=1 retained=False
+  Matrix key=d8c269d1-265c-4b97-ab77-7957aff02f42:0 managed=8405280 native=0 pins=1 retained=False
+  Matrix key=outputs managed=8405280 native=0 pins=1 retained=False
+  Matrix key=outputs managed=8405280 native=0 pins=1 retained=False
+  Matrix key=fb0a0cdb-a8e1-42d3-9788-dcc9c5fed02a:0 managed=8405280 native=0 pins=1 retained=False
+PEAK t=116.329 peak=375272011 status=Building one 1025 x 1025 grid. This can take minutes. live:
+entries=55 pinned=271924711 eligible=83563888
+  WorldFields key=ced8c4f579184e9aa21a3758cbeb5c08:2|g1|s4|p0|h16200383995497987205|r1024|e1E-05|fTrue|x-10000|y0|z-10000|sx20000|sy1800|sz20000|height1800|river:ac0acb8d-8762-44b9-ab23-5a101631cf81|h11170395281606505213 managed=59264387 native=0 pins=2 retained=False
+  ChannelGraphPublication key=ac0acb8d-8762-44b9-ab23-5a101631cf81:channels managed=29903615 native=0 pins=1 retained=False
+  WorldDrainage key=drainage managed=16777568 native=0 pins=1 retained=False
+  Matrix key=d8c269d1-265c-4b97-ab77-7957aff02f42:0 managed=8405280 native=0 pins=1 retained=False
+  Matrix key=outputs managed=8405280 native=0 pins=1 retained=False
+  Matrix key=outputs managed=8405280 native=0 pins=1 retained=False
+  Matrix key=fb0a0cdb-a8e1-42d3-9788-dcc9c5fed02a:0 managed=8405280 native=0 pins=1 retained=False
+  Matrix key=outputs managed=8405280 native=0 pins=1 retained=False
+PEAK t=117.28 peak=377729815 status=Building one 1025 x 1025 grid. This can take minutes. live:
+entries=58 pinned=294165927 eligible=83563888
+  WorldFields key=ced8c4f579184e9aa21a3758cbeb5c08:2|g1|s4|p0|h16200383995497987205|r1024|e1E-05|fTrue|x-10000|y0|z-10000|sx20000|sy1800|sz20000|height1800|river:ac0acb8d-8762-44b9-ab23-5a101631cf81|h11170395281606505213 managed=59264387 native=0 pins=3 retained=False
+  ChannelGraphPublication key=ac0acb8d-8762-44b9-ab23-5a101631cf81:channels managed=29903615 native=0 pins=1 retained=False
+  WorldDrainage key=drainage managed=16777568 native=0 pins=1 retained=False
+  Matrix key=ac0acb8d-8762-44b9-ab23-5a101631cf81:0 managed=11120608 native=0 pins=1 retained=False
+  Matrix key=d8c269d1-265c-4b97-ab77-7957aff02f42:0 managed=8405280 native=0 pins=1 retained=False
+  Matrix key=outputs managed=8405280 native=0 pins=1 retained=False
+  Matrix key=outputs managed=8405280 native=0 pins=1 retained=False
+  Matrix key=fb0a0cdb-a8e1-42d3-9788-dcc9c5fed02a:0 managed=8405280 native=0 pins=1 retained=False
+PEAK t=117.786 peak=388850423 status=Building one 1025 x 1025 grid. This can take minutes. live:
+entries=59 pinned=305286535 eligible=83563888
+  WorldFields key=ced8c4f579184e9aa21a3758cbeb5c08:2|g1|s4|p0|h16200383995497987205|r1024|e1E-05|fTrue|x-10000|y0|z-10000|sx20000|sy1800|sz20000|height1800|river:ac0acb8d-8762-44b9-ab23-5a101631cf81|h11170395281606505213 managed=59264387 native=0 pins=3 retained=False
+  ChannelGraphPublication key=ac0acb8d-8762-44b9-ab23-5a101631cf81:channels managed=29903615 native=0 pins=1 retained=False
+  WorldDrainage key=drainage managed=16777568 native=0 pins=1 retained=False
+  Matrix key=ac0acb8d-8762-44b9-ab23-5a101631cf81:0 managed=11120608 native=0 pins=1 retained=False
+  Matrix key=51aef1e6-16e0-4195-859a-4e7468b604a4:0 managed=11120608 native=0 pins=1 retained=False
+  Matrix key=d8c269d1-265c-4b97-ab77-7957aff02f42:0 managed=8405280 native=0 pins=1 retained=False
+  Matrix key=outputs managed=8405280 native=0 pins=1 retained=False
+  Matrix key=outputs managed=8405280 native=0 pins=1 retained=False
+PEAK t=118.289 peak=399375575 status=Building one 1025 x 1025 grid. This can take minutes. live:
+entries=53 pinned=296200151 eligible=83563888
+  WorldFields key=ced8c4f579184e9aa21a3758cbeb5c08:2|g1|s4|p0|h16200383995497987205|r1024|e1E-05|fTrue|x-10000|y0|z-10000|sx20000|sy1800|sz20000|height1800|river:ac0acb8d-8762-44b9-ab23-5a101631cf81|h11170395281606505213 managed=59264387 native=0 pins=2 retained=False
+  ChannelGraphPublication key=ac0acb8d-8762-44b9-ab23-5a101631cf81:channels managed=29903615 native=0 pins=2 retained=False
+  Object key= managed=25169920 native=0 pins=1 retained=False
+  WorldDrainage key=drainage managed=16777568 native=0 pins=1 retained=False
+  Matrix key=outputs managed=10525152 native=0 pins=1 retained=False
+  Matrix key=d8c269d1-265c-4b97-ab77-7957aff02f42:0 managed=8405280 native=0 pins=1 retained=False
+  Matrix key=outputs managed=8405280 native=0 pins=1 retained=False
+  Matrix key=outputs managed=8405280 native=0 pins=1 retained=False
+PEAK t=120.481 peak=401958599 status=Building one 1025 x 1025 grid. This can take minutes. live:
+entries=61 pinned=318394711 eligible=83563888
+  WorldFields key=ced8c4f579184e9aa21a3758cbeb5c08:2|g1|s4|p0|h16200383995497987205|r1024|e1E-05|fTrue|x-10000|y0|z-10000|sx20000|sy1800|sz20000|height1800|river:ac0acb8d-8762-44b9-ab23-5a101631cf81|h11170395281606505213 managed=59264387 native=0 pins=3 retained=False
+  ChannelGraphPublication key=ac0acb8d-8762-44b9-ab23-5a101631cf81:channels managed=29903615 native=0 pins=2 retained=False
+  WorldDrainage key=drainage managed=16777568 native=0 pins=1 retained=False
+  Matrix key=ac0acb8d-8762-44b9-ab23-5a101631cf81:0 managed=10525152 native=0 pins=1 retained=False
+  Matrix key=51aef1e6-16e0-4195-859a-4e7468b604a4:0 managed=10525152 native=0 pins=1 retained=False
+  Matrix key=outputs managed=10525152 native=0 pins=1 retained=False
+  Matrix key=d8c269d1-265c-4b97-ab77-7957aff02f42:0 managed=8405280 native=0 pins=1 retained=False
+  Matrix key=outputs managed=8405280 native=0 pins=1 retained=False
+PEAK t=120.712 peak=407221175 status=Building one 1025 x 1025 grid. This can take minutes. live:
+entries=62 pinned=323657287 eligible=83563888
+  WorldFields key=ced8c4f579184e9aa21a3758cbeb5c08:2|g1|s4|p0|h16200383995497987205|r1024|e1E-05|fTrue|x-10000|y0|z-10000|sx20000|sy1800|sz20000|height1800|river:ac0acb8d-8762-44b9-ab23-5a101631cf81|h11170395281606505213 managed=59264387 native=0 pins=3 retained=False
+  ChannelGraphPublication key=ac0acb8d-8762-44b9-ab23-5a101631cf81:channels managed=29903615 native=0 pins=2 retained=False
+  WorldDrainage key=drainage managed=16777568 native=0 pins=1 retained=False
+  Matrix key=ac0acb8d-8762-44b9-ab23-5a101631cf81:0 managed=10525152 native=0 pins=1 retained=False
+  Matrix key=51aef1e6-16e0-4195-859a-4e7468b604a4:0 managed=10525152 native=0 pins=1 retained=False
+  Matrix key=outputs managed=10525152 native=0 pins=1 retained=False
+  Matrix key=d8c269d1-265c-4b97-ab77-7957aff02f42:0 managed=8405280 native=0 pins=1 retained=False
+  Matrix key=outputs managed=8405280 native=0 pins=1 retained=False
+PEAK t=120.963 peak=412483751 status=Building one 1025 x 1025 grid. This can take minutes. live:
+entries=63 pinned=328919863 eligible=83563888
+  WorldFields key=ced8c4f579184e9aa21a3758cbeb5c08:2|g1|s4|p0|h16200383995497987205|r1024|e1E-05|fTrue|x-10000|y0|z-10000|sx20000|sy1800|sz20000|height1800|river:ac0acb8d-8762-44b9-ab23-5a101631cf81|h11170395281606505213 managed=59264387 native=0 pins=3 retained=False
+  ChannelGraphPublication key=ac0acb8d-8762-44b9-ab23-5a101631cf81:channels managed=29903615 native=0 pins=2 retained=False
+  WorldDrainage key=drainage managed=16777568 native=0 pins=1 retained=False
+  Matrix key=ac0acb8d-8762-44b9-ab23-5a101631cf81:0 managed=10525152 native=0 pins=1 retained=False
+  Matrix key=51aef1e6-16e0-4195-859a-4e7468b604a4:0 managed=10525152 native=0 pins=1 retained=False
+  Matrix key=outputs managed=10525152 native=0 pins=1 retained=False
+  Matrix key=d8c269d1-265c-4b97-ab77-7957aff02f42:0 managed=8405280 native=0 pins=1 retained=False
+  Matrix key=outputs managed=8405280 native=0 pins=1 retained=False
+PEAK t=121.213 peak=422429831 status=Building one 1025 x 1025 grid. This can take minutes. live:
+entries=64 pinned=338865943 eligible=83563888
+  WorldFields key=ced8c4f579184e9aa21a3758cbeb5c08:2|g1|s4|p0|h16200383995497987205|r1024|e1E-05|fTrue|x-10000|y0|z-10000|sx20000|sy1800|sz20000|height1800|river:ac0acb8d-8762-44b9-ab23-5a101631cf81|h11170395281606505213 managed=59264387 native=0 pins=3 retained=False
+  ChannelGraphPublication key=ac0acb8d-8762-44b9-ab23-5a101631cf81:channels managed=29903615 native=0 pins=2 retained=False
+  WorldDrainage key=drainage managed=16777568 native=0 pins=1 retained=False
+  Matrix key=ac0acb8d-8762-44b9-ab23-5a101631cf81:0 managed=10525152 native=0 pins=1 retained=False
+  Matrix key=51aef1e6-16e0-4195-859a-4e7468b604a4:0 managed=10525152 native=0 pins=1 retained=False
+  Matrix key=outputs managed=10525152 native=0 pins=1 retained=False
+  Matrix key=outputs managed=9946080 native=0 pins=1 retained=False
+  Matrix key=d8c269d1-265c-4b97-ab77-7957aff02f42:0 managed=8405280 native=0 pins=1 retained=False
+BUILD running elapsedS=121.213 status=Building one 1025 x 1025 grid. This can take minutes. mem=managed=422429831 native=0 resident=422429831 pinned=338865943 peak=422429831 limit=4294967296 evictions=0 processWorkingSet=0 processPrivate=0
+PEAK t=124.801 peak=422834055 status=Building one 1025 x 1025 grid. This can take minutes. live:
+entries=55 pinned=319657983 eligible=83563888
+  WorldFields key=ced8c4f579184e9aa21a3758cbeb5c08:2|g1|s4|p0|h16200383995497987205|r1024|e1E-05|fTrue|x-10000|y0|z-10000|sx20000|sy1800|sz20000|height1800|river:ac0acb8d-8762-44b9-ab23-5a101631cf81|h11170395281606505213 managed=59264387 native=0 pins=2 retained=False
+  ChannelGraphPublication key=ac0acb8d-8762-44b9-ab23-5a101631cf81:channels managed=29903615 native=0 pins=3 retained=False
+  Object key= managed=25169920 native=0 pins=1 retained=False
+  WorldDrainage key=drainage managed=16777568 native=0 pins=1 retained=False
+  Matrix key=outputs managed=10525152 native=0 pins=1 retained=False
+  Matrix key=d8c269d1-265c-4b97-ab77-7957aff02f42:0 managed=9383392 native=0 pins=1 retained=False
+  Matrix key=outputs managed=9383392 native=0 pins=1 retained=False
+  Matrix key=d8c269d1-265c-4b97-ab77-7957aff02f42:0 managed=8405280 native=0 pins=1 retained=False
+PEAK t=126.704 peak=425417079 status=Building one 1025 x 1025 grid. This can take minutes. live:
+entries=64 pinned=341853191 eligible=83563888
+  WorldFields key=ced8c4f579184e9aa21a3758cbeb5c08:2|g1|s4|p0|h16200383995497987205|r1024|e1E-05|fTrue|x-10000|y0|z-10000|sx20000|sy1800|sz20000|height1800|river:ac0acb8d-8762-44b9-ab23-5a101631cf81|h11170395281606505213 managed=59264387 native=0 pins=3 retained=False
+  ChannelGraphPublication key=ac0acb8d-8762-44b9-ab23-5a101631cf81:channels managed=29903615 native=0 pins=3 retained=False
+  WorldDrainage key=drainage managed=16777568 native=0 pins=1 retained=False
+  Matrix key=outputs managed=10525152 native=0 pins=1 retained=False
+  Matrix key=ac0acb8d-8762-44b9-ab23-5a101631cf81:0 managed=10525152 native=0 pins=1 retained=False
+  Matrix key=51aef1e6-16e0-4195-859a-4e7468b604a4:0 managed=10525152 native=0 pins=1 retained=False
+  Matrix key=d8c269d1-265c-4b97-ab77-7957aff02f42:0 managed=9383392 native=0 pins=1 retained=False
+  Matrix key=outputs managed=9383392 native=0 pins=1 retained=False
+PEAK t=126.955 peak=435942231 status=Building one 1025 x 1025 grid. This can take minutes. live:
+entries=66 pinned=352378343 eligible=83563888
+  WorldFields key=ced8c4f579184e9aa21a3758cbeb5c08:2|g1|s4|p0|h16200383995497987205|r1024|e1E-05|fTrue|x-10000|y0|z-10000|sx20000|sy1800|sz20000|height1800|river:ac0acb8d-8762-44b9-ab23-5a101631cf81|h11170395281606505213 managed=59264387 native=0 pins=3 retained=False
+  ChannelGraphPublication key=ac0acb8d-8762-44b9-ab23-5a101631cf81:channels managed=29903615 native=0 pins=3 retained=False
+  WorldDrainage key=drainage managed=16777568 native=0 pins=1 retained=False
+  Matrix key=outputs managed=10525152 native=0 pins=1 retained=False
+  Matrix key=ac0acb8d-8762-44b9-ab23-5a101631cf81:0 managed=10525152 native=0 pins=1 retained=False
+  Matrix key=51aef1e6-16e0-4195-859a-4e7468b604a4:0 managed=10525152 native=0 pins=1 retained=False
+  Matrix key=d8c269d1-265c-4b97-ab77-7957aff02f42:0 managed=9383392 native=0 pins=1 retained=False
+  Matrix key=outputs managed=9383392 native=0 pins=1 retained=False
+PEAK t=127.458 peak=445888311 status=Building one 1025 x 1025 grid. This can take minutes. live:
+entries=67 pinned=362324423 eligible=83563888
+  WorldFields key=ced8c4f579184e9aa21a3758cbeb5c08:2|g1|s4|p0|h16200383995497987205|r1024|e1E-05|fTrue|x-10000|y0|z-10000|sx20000|sy1800|sz20000|height1800|river:ac0acb8d-8762-44b9-ab23-5a101631cf81|h11170395281606505213 managed=59264387 native=0 pins=3 retained=False
+  ChannelGraphPublication key=ac0acb8d-8762-44b9-ab23-5a101631cf81:channels managed=29903615 native=0 pins=3 retained=False
+  WorldDrainage key=drainage managed=16777568 native=0 pins=1 retained=False
+  Matrix key=outputs managed=10525152 native=0 pins=1 retained=False
+  Matrix key=ac0acb8d-8762-44b9-ab23-5a101631cf81:0 managed=10525152 native=0 pins=1 retained=False
+  Matrix key=51aef1e6-16e0-4195-859a-4e7468b604a4:0 managed=10525152 native=0 pins=1 retained=False
+  Matrix key=outputs managed=9946080 native=0 pins=1 retained=False
+  Matrix key=d8c269d1-265c-4b97-ab77-7957aff02f42:0 managed=9383392 native=0 pins=1 retained=False
+PEAK t=129.927 peak=463239243 status=Building one 1025 x 1025 grid. This can take minutes. live:
+entries=69 pinned=359603519 eligible=83563888
+  WorldFields key=ced8c4f579184e9aa21a3758cbeb5c08:2|g1|s4|p0|h16200383995497987205|r1024|e1E-05|fTrue|x-10000|y0|z-10000|sx20000|sy1800|sz20000|height1800|river:ac0acb8d-8762-44b9-ab23-5a101631cf81|h11170395281606505213 managed=59264387 native=0 pins=3 retained=False
+  ChannelGraphPublication key=ac0acb8d-8762-44b9-ab23-5a101631cf81:channels managed=29903615 native=0 pins=2 retained=False
+  WorldDrainage key=drainage managed=16777568 native=0 pins=1 retained=False
+  Matrix key=fb0a0cdb-a8e1-42d3-9788-dcc9c5fed02a:0 managed=9383392 native=0 pins=1 retained=False
+  Matrix key=outputs managed=9383392 native=0 pins=1 retained=False
+  Matrix key=51aef1e6-16e0-4195-859a-4e7468b604a4:0 managed=9383392 native=0 pins=1 retained=False
+  Matrix key=ac0acb8d-8762-44b9-ab23-5a101631cf81:0 managed=9383392 native=0 pins=1 retained=False
+  Matrix key=d8c269d1-265c-4b97-ab77-7957aff02f42:0 managed=9383392 native=0 pins=1 retained=False
+PEAK t=130.286 peak=468337327 status=Building one 1025 x 1025 grid. This can take minutes. live:
+entries=70 pinned=384773439 eligible=83563888
+  WorldFields key=ced8c4f579184e9aa21a3758cbeb5c08:2|g1|s4|p0|h16200383995497987205|r1024|e1E-05|fTrue|x-10000|y0|z-10000|sx20000|sy1800|sz20000|height1800|river:ac0acb8d-8762-44b9-ab23-5a101631cf81|h11170395281606505213 managed=59264387 native=0 pins=3 retained=False
+  ChannelGraphPublication key=ac0acb8d-8762-44b9-ab23-5a101631cf81:channels managed=29903615 native=0 pins=2 retained=False
+  Object key= managed=25169920 native=0 pins=1 retained=False
+  WorldDrainage key=drainage managed=16777568 native=0 pins=1 retained=False
+  Matrix key=fb0a0cdb-a8e1-42d3-9788-dcc9c5fed02a:0 managed=9383392 native=0 pins=1 retained=False
+  Matrix key=outputs managed=9383392 native=0 pins=1 retained=False
+  Matrix key=51aef1e6-16e0-4195-859a-4e7468b604a4:0 managed=9383392 native=0 pins=1 retained=False
+  Matrix key=ac0acb8d-8762-44b9-ab23-5a101631cf81:0 managed=9383392 native=0 pins=1 retained=False
+PEAK t=130.543 peak=473600551 status=Building one 1025 x 1025 grid. This can take minutes. live:
+entries=72 pinned=390036663 eligible=83563888
+  WorldFields key=ced8c4f579184e9aa21a3758cbeb5c08:2|g1|s4|p0|h16200383995497987205|r1024|e1E-05|fTrue|x-10000|y0|z-10000|sx20000|sy1800|sz20000|height1800|river:ac0acb8d-8762-44b9-ab23-5a101631cf81|h11170395281606505213 managed=59264387 native=0 pins=3 retained=False
+  ChannelGraphPublication key=ac0acb8d-8762-44b9-ab23-5a101631cf81:channels managed=29903615 native=0 pins=2 retained=False
+  Object key= managed=25169920 native=0 pins=1 retained=False
+  WorldDrainage key=drainage managed=16777568 native=0 pins=1 retained=False
+  Matrix key=fb0a0cdb-a8e1-42d3-9788-dcc9c5fed02a:0 managed=9383392 native=0 pins=1 retained=False
+  Matrix key=outputs managed=9383392 native=0 pins=1 retained=False
+  Matrix key=51aef1e6-16e0-4195-859a-4e7468b604a4:0 managed=9383392 native=0 pins=1 retained=False
+  Matrix key=ac0acb8d-8762-44b9-ab23-5a101631cf81:0 managed=9383392 native=0 pins=1 retained=False
+PEAK t=130.793 peak=473765691 status=Building one 1025 x 1025 grid. This can take minutes. live:
+entries=73 pinned=370129967 eligible=83563888
+  WorldFields key=ced8c4f579184e9aa21a3758cbeb5c08:2|g1|s4|p0|h16200383995497987205|r1024|e1E-05|fTrue|x-10000|y0|z-10000|sx20000|sy1800|sz20000|height1800|river:ac0acb8d-8762-44b9-ab23-5a101631cf81|h11170395281606505213 managed=59264387 native=0 pins=3 retained=False
+  ChannelGraphPublication key=ac0acb8d-8762-44b9-ab23-5a101631cf81:channels managed=29903615 native=0 pins=2 retained=False
+  WorldDrainage key=drainage managed=16777568 native=0 pins=1 retained=False
+  Matrix key=fb0a0cdb-a8e1-42d3-9788-dcc9c5fed02a:0 managed=9383392 native=0 pins=1 retained=False
+  Matrix key=outputs managed=9383392 native=0 pins=1 retained=False
+  Matrix key=51aef1e6-16e0-4195-859a-4e7468b604a4:0 managed=9383392 native=0 pins=1 retained=False
+  Matrix key=ac0acb8d-8762-44b9-ab23-5a101631cf81:0 managed=9383392 native=0 pins=1 retained=False
+  Matrix key=d8c269d1-265c-4b97-ab77-7957aff02f42:0 managed=9383392 native=0 pins=1 retained=False
+PEAK t=131.745 peak=474744159 status=Building one 1025 x 1025 grid. This can take minutes. live:
+entries=76 pinned=391180271 eligible=83563888
+  WorldFields key=ced8c4f579184e9aa21a3758cbeb5c08:2|g1|s4|p0|h16200383995497987205|r1024|e1E-05|fTrue|x-10000|y0|z-10000|sx20000|sy1800|sz20000|height1800|river:ac0acb8d-8762-44b9-ab23-5a101631cf81|h11170395281606505213 managed=59264387 native=0 pins=4 retained=False
+  ChannelGraphPublication key=ac0acb8d-8762-44b9-ab23-5a101631cf81:channels managed=29903615 native=0 pins=2 retained=False
+  WorldDrainage key=drainage managed=16777568 native=0 pins=1 retained=False
+  Matrix key=ac0acb8d-8762-44b9-ab23-5a101631cf81:0 managed=10525152 native=0 pins=1 retained=False
+  Matrix key=fb0a0cdb-a8e1-42d3-9788-dcc9c5fed02a:0 managed=9383392 native=0 pins=1 retained=False
+  Matrix key=outputs managed=9383392 native=0 pins=1 retained=False
+  Matrix key=51aef1e6-16e0-4195-859a-4e7468b604a4:0 managed=9383392 native=0 pins=1 retained=False
+  Matrix key=ac0acb8d-8762-44b9-ab23-5a101631cf81:0 managed=9383392 native=0 pins=1 retained=False
+PEAK t=131.995 peak=485269311 status=Building one 1025 x 1025 grid. This can take minutes. live:
+entries=77 pinned=401705423 eligible=83563888
+  WorldFields key=ced8c4f579184e9aa21a3758cbeb5c08:2|g1|s4|p0|h16200383995497987205|r1024|e1E-05|fTrue|x-10000|y0|z-10000|sx20000|sy1800|sz20000|height1800|river:ac0acb8d-8762-44b9-ab23-5a101631cf81|h11170395281606505213 managed=59264387 native=0 pins=4 retained=False
+  ChannelGraphPublication key=ac0acb8d-8762-44b9-ab23-5a101631cf81:channels managed=29903615 native=0 pins=2 retained=False
+  WorldDrainage key=drainage managed=16777568 native=0 pins=1 retained=False
+  Matrix key=51aef1e6-16e0-4195-859a-4e7468b604a4:0 managed=10525152 native=0 pins=1 retained=False
+  Matrix key=ac0acb8d-8762-44b9-ab23-5a101631cf81:0 managed=10525152 native=0 pins=1 retained=False
+  Matrix key=fb0a0cdb-a8e1-42d3-9788-dcc9c5fed02a:0 managed=9383392 native=0 pins=1 retained=False
+  Matrix key=outputs managed=9383392 native=0 pins=1 retained=False
+  Matrix key=51aef1e6-16e0-4195-859a-4e7468b604a4:0 managed=9383392 native=0 pins=1 retained=False
+PEAK t=132.481 peak=495215391 status=Building one 1025 x 1025 grid. This can take minutes. live:
+entries=78 pinned=411651503 eligible=83563888
+  WorldFields key=ced8c4f579184e9aa21a3758cbeb5c08:2|g1|s4|p0|h16200383995497987205|r1024|e1E-05|fTrue|x-10000|y0|z-10000|sx20000|sy1800|sz20000|height1800|river:ac0acb8d-8762-44b9-ab23-5a101631cf81|h11170395281606505213 managed=59264387 native=0 pins=4 retained=False
+  ChannelGraphPublication key=ac0acb8d-8762-44b9-ab23-5a101631cf81:channels managed=29903615 native=0 pins=2 retained=False
+  WorldDrainage key=drainage managed=16777568 native=0 pins=1 retained=False
+  Matrix key=51aef1e6-16e0-4195-859a-4e7468b604a4:0 managed=10525152 native=0 pins=1 retained=False
+  Matrix key=ac0acb8d-8762-44b9-ab23-5a101631cf81:0 managed=10525152 native=0 pins=1 retained=False
+  Matrix key=outputs managed=9946080 native=0 pins=1 retained=False
+  Matrix key=fb0a0cdb-a8e1-42d3-9788-dcc9c5fed02a:0 managed=9383392 native=0 pins=1 retained=False
+  Matrix key=outputs managed=9383392 native=0 pins=1 retained=False
+BUILD running elapsedS=133.448 status=Building one 1025 x 1025 grid. This can take minutes. mem=managed=462481791 native=0 resident=462481791 pinned=378917903 peak=495215391 limit=4294967296 evictions=0 processWorkingSet=0 processPrivate=0
+PEAK t=134.653 peak=502266111 status=Building one 1025 x 1025 grid. This can take minutes. live:
+entries=80 pinned=418702223 eligible=83563888
+  WorldFields key=ced8c4f579184e9aa21a3758cbeb5c08:2|g1|s4|p0|h16200383995497987205|r1024|e1E-05|fTrue|x-10000|y0|z-10000|sx20000|sy1800|sz20000|height1800|river:ac0acb8d-8762-44b9-ab23-5a101631cf81|h11170395281606505213 managed=59264387 native=0 pins=4 retained=False
+  ChannelGraphPublication key=ac0acb8d-8762-44b9-ab23-5a101631cf81:channels managed=29903615 native=0 pins=3 retained=False
+  WorldDrainage key=drainage managed=16777568 native=0 pins=1 retained=False
+  Matrix key=ac0acb8d-8762-44b9-ab23-5a101631cf81:0 managed=9946080 native=0 pins=1 retained=False
+  Matrix key=outputs managed=9946080 native=0 pins=1 retained=False
+  Matrix key=51aef1e6-16e0-4195-859a-4e7468b604a4:0 managed=9946080 native=0 pins=1 retained=False
+  Matrix key=fb0a0cdb-a8e1-42d3-9788-dcc9c5fed02a:0 managed=9383392 native=0 pins=1 retained=False
+  Matrix key=outputs managed=9383392 native=0 pins=1 retained=False
+PEAK t=135.11 peak=511649503 status=Building one 1025 x 1025 grid. This can take minutes. live:
+entries=69 pinned=367844503 eligible=83563888
+  WorldFields key=ced8c4f579184e9aa21a3758cbeb5c08:2|g1|s4|p0|h16200383995497987205|r1024|e1E-05|fTrue|x-10000|y0|z-10000|sx20000|sy1800|sz20000|height1800|river:ac0acb8d-8762-44b9-ab23-5a101631cf81|h11170395281606505213 managed=59264387 native=0 pins=3 retained=False
+  ChannelGraphPublication key=ac0acb8d-8762-44b9-ab23-5a101631cf81:channels managed=29903615 native=0 pins=2 retained=False
+  WorldDrainage key=drainage managed=16777568 native=0 pins=1 retained=False
+  Matrix key=fb0a0cdb-a8e1-42d3-9788-dcc9c5fed02a:0 managed=9383392 native=0 pins=1 retained=False
+  Matrix key=outputs managed=9383392 native=0 pins=1 retained=False
+  Matrix key=51aef1e6-16e0-4195-859a-4e7468b604a4:0 managed=9383392 native=0 pins=1 retained=False
+  Matrix key=ac0acb8d-8762-44b9-ab23-5a101631cf81:0 managed=9383392 native=0 pins=1 retained=False
+  Matrix key=d8c269d1-265c-4b97-ab77-7957aff02f42:0 managed=9383392 native=0 pins=1 retained=False
+[UC World First] MARGINS learned=21 key=UC.WorldFirst.Margins.DAA9CFCEF38A8A4B.3906 probeRan=True tileEvalS=69.3
+[UC World First] HEAP beforeSave managedNoCollect=1172172800 tileEvalS=69.3
+[UC World First] Done: 4 tiles. Graph 136.5 s (probe 66.9 s, tile 69.6 s), total 145.3 s. Saved in Assets/UniverseCreatorGenerated/WorldFirst/20261225_195414. Hide the old chunk terrains to compare.
+[UC World First] TIMING probeMs=66884.6 tileMs=69590.2 saveMs=8829.7 probeSkipped=False tileEvalMs=69251.4 heapAfterSave=834502656
+[UC World First] HEAP afterRelease managedNoCollect=834510848 managedForced=549015552 monoUsed=549015552 monoHeap=1768853504 unityAllocated=533137365 unityReserved=948424704
+BUILD done=True wallMs=146370.515 status=Done: 4 tiles. Graph 136.5 s (probe 66.9 s, tile 69.6 s), total 145.3 s. Saved in Assets/UniverseCreatorGenerated/WorldFirst/20261225_195414. Hide the old chunk terrains to compare.
+MEM after=managed=139545 native=0 resident=139545 pinned=139545 peak=511649503 limit=4294967296 evictions=0
+HEAP afterBuild managedForced=549003264 managedNoCollect=549003264 monoUsed=549003264 monoHeap=1768853504 unityAllocated=545326270 unityReserved=950521856
+PROCESS observedMax workingSet=0 privateBytes=0
+PROCESS after workingSet=0 privateBytes=0 peakWorkingSet=0 peakPaged=0 peakVirtual=0 managedHeap=549003264
+NATIVE after status=Active for opted-in Editor builds acceptedPasses=252 passesThisBuild=252
+NODES WF_2x2_513 run=ced8c4f579184e9aa21a3758cbeb5c08:2 recorded=39 notPulledOrUnrecorded=0 graphNodes=39
+NODE WF_2x2_513 id=582fd5f2-0c7c-47dd-a608-e5fb5eeb2b38 name=Water Bank Seat type=WaterBankSeatNode computes=6 localHits=2 retainedHits=0 inclusiveMs=60173.321 exclusiveMs=2815.053
+NODE WF_2x2_513 id=51aef1e6-16e0-4195-859a-4e7468b604a4 name=River Banks type=RiverBanksNode computes=14 localHits=6 retainedHits=0 inclusiveMs=55988.828 exclusiveMs=4384.518
+NODE WF_2x2_513 id=ac0acb8d-8762-44b9-ab23-5a101631cf81 name=River Network type=RiverNetworkNode computes=28 localHits=14 retainedHits=0 inclusiveMs=51604.31 exclusiveMs=8064.501
+NODE WF_2x2_513 id=126f4ef6-f654-4eaf-bb90-7277a12ef2d3 name=Water Bank Seat type=WaterBankSeatNode computes=6 localHits=0 retainedHits=0 inclusiveMs=43689.245 exclusiveMs=3650.769
+NODE WF_2x2_513 id=55eb3d8e-149d-4811-b604-5f0977124007 name=Lake Basin type=LakeBasinNode computes=14 localHits=14 retainedHits=0 inclusiveMs=43539.809 exclusiveMs=5088.139
+NODE WF_2x2_513 id=3365f826-f15d-493d-89d3-d5c182d563c5 name=Biome Splat Output type=BiomeSplatOutputNode computes=1 localHits=0 retainedHits=0 inclusiveMs=34658.483 exclusiveMs=1640.971
+NODE WF_2x2_513 id=bd31b2e0-282f-4563-a7e4-df553854ebc5 name=Height Output type=HeightOutputNode computes=1 localHits=0 retainedHits=0 inclusiveMs=34445.078 exclusiveMs=1164.814
+NODE WF_2x2_513 id=0282dba2-2603-4af9-802f-9aea46348276 name=Biome Classifier type=BiomeClassifierNode computes=4 localHits=0 retainedHits=0 inclusiveMs=33017.512 exclusiveMs=493.936
+NODE WF_2x2_513 id=3a1e8425-f87d-4e42-83f9-6876b80c0feb name=World Edge Falloff type=WorldEdgeFalloffNode computes=1 localHits=55 retainedHits=0 inclusiveMs=28256.06 exclusiveMs=217.148
+NODE WF_2x2_513 id=545cd4ba-d933-4f81-983b-c6025026a5df name=Coastal Shelf Shaper type=CoastalShelfShaperNode computes=1 localHits=0 retainedHits=0 inclusiveMs=28038.912 exclusiveMs=24.026
+NODE WF_2x2_513 id=c4658053-149d-46cc-a70e-c7664ae4b73e name=Blend type=BlendNode computes=1 localHits=0 retainedHits=0 inclusiveMs=28014.886 exclusiveMs=51.654
+NODE WF_2x2_513 id=d3d349a5-c472-42e3-a2eb-d87b8110404e name=Thermal Erosion type=ThermalErosionNode computes=1 localHits=2 retainedHits=0 inclusiveMs=27437.263 exclusiveMs=3015.673
+NODE WF_2x2_513 id=a98348fe-a88d-46bf-af4e-6cfb36cd6c8f name=Droplet Erosion type=DropletErosionNode computes=1 localHits=0 retainedHits=0 inclusiveMs=24421.59 exclusiveMs=11304.507
+NODE WF_2x2_513 id=ffd9dea7-ebfa-49c4-9b2d-5c479451a25e name=River Fill type=RiverFillNode computes=14 localHits=0 retainedHits=0 inclusiveMs=17680.128 exclusiveMs=1729.775
+NODE WF_2x2_513 id=0da9542c-4c32-434b-b845-805334ad1eaa name=Glacial Carve type=GlacialCarveNode computes=1 localHits=0 retainedHits=0 inclusiveMs=13117.083 exclusiveMs=6296.61
+NODE WF_2x2_513 id=d8c269d1-265c-4b97-ab77-7957aff02f42 name=Blend type=BlendNode computes=2 localHits=2 retainedHits=0 inclusiveMs=11676.997 exclusiveMs=99.335
+NODE WF_2x2_513 id=369eae69-f624-43ad-b868-db95bf160121 name=Temperature Map type=TemperatureMapNode computes=2 localHits=0 retainedHits=0 inclusiveMs=11383.17 exclusiveMs=473.224
+NODE WF_2x2_513 id=fb0a0cdb-a8e1-42d3-9788-dcc9c5fed02a name=Blend type=BlendNode computes=2 localHits=2 retainedHits=0 inclusiveMs=11360.963 exclusiveMs=99.445
+NODE WF_2x2_513 id=b2f00b24-ad71-4dbb-b87e-c335357605bd name=Moisture Map type=MoistureMapNode computes=2 localHits=0 retainedHits=0 inclusiveMs=11081.386 exclusiveMs=462.918
+NODE WF_2x2_513 id=2ceb3d01-6adc-4e1d-8a32-ad5867968dc0 name=Lake Fill type=LakeFillNode computes=28 localHits=14 retainedHits=0 inclusiveMs=10195.609 exclusiveMs=6520.328
+NODE WF_2x2_513 id=0988d43f-bc9b-41eb-acff-3f253221563e name=Water Mask type=WaterMaskNode computes=2 localHits=3 retainedHits=0 inclusiveMs=9485.618 exclusiveMs=59.673
+NODE WF_2x2_513 id=955f2203-8757-4f4f-9fef-713862153f6c name=Blend type=BlendNode computes=1 localHits=0 retainedHits=0 inclusiveMs=6820.474 exclusiveMs=41.984
+NODE WF_2x2_513 id=8b141524-acbc-462a-8fa1-ab15f3efa4b9 name=Blend type=BlendNode computes=1 localHits=0 retainedHits=0 inclusiveMs=6242.339 exclusiveMs=38.15
+NODE WF_2x2_513 id=4cc81b85-917b-48bc-8076-71700b021126 name=Blend type=BlendNode computes=1 localHits=0 retainedHits=0 inclusiveMs=5629.906 exclusiveMs=38.433
+NODE WF_2x2_513 id=75321028-b0c5-4721-96e9-3206d116585d name=Ocean Level type=OceanLevelNode computes=2 localHits=0 retainedHits=0 inclusiveMs=5414.84 exclusiveMs=50.198
+NODE WF_2x2_513 id=b283d4df-8335-4042-9359-9f92c5fa5a78 name=Blend type=BlendNode computes=1 localHits=0 retainedHits=0 inclusiveMs=3679.271 exclusiveMs=37.763
+NODE WF_2x2_513 id=ffb0ef56-577f-4779-9729-cacd7be69fb2 name=Hydrology Spawner type=HydrologyNode computes=14 localHits=14 retainedHits=0 inclusiveMs=3675.281 exclusiveMs=3675.281
+NODE WF_2x2_513 id=a6187edc-80a2-449d-8e00-da6c874dee05 name=Simplex Noise type=SimplexNoiseNode computes=1 localHits=0 retainedHits=0 inclusiveMs=1912.202 exclusiveMs=1912.202
+NODE WF_2x2_513 id=0b6efedf-d63e-4973-a6d7-ccf6157d2667 name=Simplex Noise type=SimplexNoiseNode computes=1 localHits=0 retainedHits=0 inclusiveMs=1866.097 exclusiveMs=1866.097
+NODE WF_2x2_513 id=760af26b-5e92-4ec6-87db-ed97827df0aa name=Blend type=BlendNode computes=1 localHits=0 retainedHits=0 inclusiveMs=1775.41 exclusiveMs=39.125
+NODE WF_2x2_513 id=a803300b-7a93-43c5-a9b2-0032dacaefc5 name=Levels type=LevelsNode computes=1 localHits=0 retainedHits=0 inclusiveMs=1393.6 exclusiveMs=156.782
+NODE WF_2x2_513 id=6d33f5ea-b10d-4440-ac6a-35ccd4b7e99c name=Tectonic Plate Seed type=TectonicPlateSeedNode computes=1 localHits=0 retainedHits=0 inclusiveMs=1236.818 exclusiveMs=1236.818
+NODE WF_2x2_513 id=ac513f57-7697-4a55-97d5-40120ef2efce name=Clamp type=ClampNode computes=1 localHits=0 retainedHits=0 inclusiveMs=574.283 exclusiveMs=42.712
+NODE WF_2x2_513 id=e936ca79-a166-45b8-af30-e4bb8ebf2a75 name=Continental Shape Mask type=ContinentalShapeMaskNode computes=1 localHits=0 retainedHits=0 inclusiveMs=536.151 exclusiveMs=536.151
+NODE WF_2x2_513 id=6364638d-95a2-40e7-a2db-ae484fb227d5 name=Voronoi type=VoronoiNode computes=1 localHits=0 retainedHits=0 inclusiveMs=531.571 exclusiveMs=531.571
+NODE WF_2x2_513 id=f66fa6e3-64d9-456e-bb0b-f264645e52ee name=Slope type=SlopeSelectorNode computes=1 localHits=0 retainedHits=0 inclusiveMs=510.35 exclusiveMs=510.35
+NODE WF_2x2_513 id=24b4730d-f082-4b46-960a-48db32793c80 name=Climate Baseline Input type=ClimateBaselineInputNode computes=4 localHits=0 retainedHits=0 inclusiveMs=374.623 exclusiveMs=374.623
+NODE WF_2x2_513 id=6d5e2626-6811-4bf8-8570-779a3a42183b name=Ridged Multifractal type=RidgedMultifractalNode computes=1 localHits=0 retainedHits=0 inclusiveMs=342.685 exclusiveMs=342.685
+NODE WF_2x2_513 id=264269b9-34c9-4c2f-8025-30fa6a38bedd name=Coastal Erosion type=CoastalErosionNode computes=1 localHits=0 retainedHits=0 inclusiveMs=15.62 exclusiveMs=15.62
+NODES WF_2x2_513 TOTAL computes=167 localHits=128 retainedHits=0 inclusiveMs=631797.773 exclusiveMs=69103.561
+RUNREPORT WF_2x2_513 run=ced8c4f579184e9aa21a3758cbeb5c08:2 profile=graph=DAA9CFCEF38A8A4B;seed=55117;worldRes=513;origin=-10000,-10000;size=20000,20000;height=1800 workers=2 cancelled=0 failed=0 computes=167 localHits=128 retainedHits=0 drainageSolves=0 workerAllocBytes=0 observedResidentBytes=419633229 worldPeakBytes=511649503 elapsedMs=136431.268 genP50=66845.142 genMax=69206.411 queueP50=0.076
+FOLDER C:\Users\Admin\Desktop\Universe Builder\.work\UC_window_v2_test_20261225\Assets\UniverseCreatorGenerated\WorldFirst\20261225_195414
+TILE 0,0 res=513 size=2000,1800,2000 layers=8 alphamapRes=512 minM=909.779 maxM=1315.144 meanM=1132.634 hash=4D922261C0325D25
+TILE 1,0 res=513 size=2000,1800,2000 layers=8 alphamapRes=512 minM=1005.86 maxM=1531.588 meanM=1189.731 hash=464C52EFC56CB081
+TILE 0,1 res=513 size=2000,1800,2000 layers=8 alphamapRes=512 minM=981.084 maxM=1359.366 meanM=1165.918 hash=627913311D47B99D
+TILE 1,1 res=513 size=2000,1800,2000 layers=8 alphamapRes=512 minM=1011.463 maxM=1480.608 meanM=1215.39 hash=05AD94C514FEF059
+SEAM EW (0,0)|(1,0) maxDiffNorm=0 maxDiffM=0 nonzero=0 samples=513
+SEAM NS (0,0)|(0,1) maxDiffNorm=0 maxDiffM=0 nonzero=0 samples=513
+SEAM NS (1,0)|(1,1) maxDiffNorm=0 maxDiffM=0 nonzero=0 samples=513
+SEAM EW (0,1)|(1,1) maxDiffNorm=0 maxDiffM=0 nonzero=0 samples=513
+ROOT name=UC World First 2x2 children=4 pos=0,0,0
+ROOT child Tile 0,0 pos=-2000,0,-2000 size=2000,1800,2000 material=UC_DefaultTerrain(asset) groupingID=57981524 autoConnect=True neighbors L=False R=True B=False T=True
+ROOT child Tile 1,0 pos=0,0,-2000 size=2000,1800,2000 material=UC_DefaultTerrain(asset) groupingID=57981524 autoConnect=True neighbors L=True R=False B=False T=True
+ROOT child Tile 0,1 pos=-2000,0,0 size=2000,1800,2000 material=UC_DefaultTerrain(asset) groupingID=57981524 autoConnect=True neighbors L=False R=True B=True T=False
+ROOT child Tile 1,1 pos=0,0,0 size=2000,1800,2000 material=UC_DefaultTerrain(asset) groupingID=57981524 autoConnect=True neighbors L=True R=False B=True T=False
+ADJ EW (0,0)|(1,0) xGapM=0 zDeltaM=0
+ADJ NS (0,0)|(0,1) zGapM=0 xDeltaM=0
+ADJ NS (1,0)|(1,1) zGapM=0 xDeltaM=0
+ADJ EW (0,1)|(1,1) xGapM=0 zDeltaM=0
+SCENE saved=True path=Assets/UniverseCreatorGenerated/WorldFirst/WorldFirstScene.unity
+SHOTS gfx=Direct3D12 shader=UniverseCreator/TerrainLit terrains=4
+SHOTS cornerGroundY=1230.818
+SHOT top rendered=True file=C:\Users\Admin\Desktop\Universe Builder\.work\UC_window_v2_test_20261225\Logs\worldfirst_build_top.png pos=0,8030.818,0 lookAt=0,1230.818,0 fov=38
+SHOT tilt rendered=True file=C:\Users\Admin\Desktop\Universe Builder\.work\UC_window_v2_test_20261225\Logs\worldfirst_build_tilt.png pos=-2600,3530.818,-3400 lookAt=0,1530.818,0 fov=45
+SHOT corner rendered=True file=C:\Users\Admin\Desktop\Universe Builder\.work\UC_window_v2_test_20261225\Logs\worldfirst_build_corner.png pos=-420,1490.818,-420 lookAt=0,1230.818,0 fov=55
+SHOT edge rendered=True file=C:\Users\Admin\Desktop\Universe Builder\.work\UC_window_v2_test_20261225\Logs\worldfirst_build_edge.png pos=0,1410.818,-700 lookAt=0,1230.818,0 fov=55

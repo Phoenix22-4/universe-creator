@@ -1,0 +1,55 @@
+# World First v11 — test report (Universe Creator, 2 x 2 tiles, 513 samples, 20 km world)
+
+Date: 2026-12-25. Unity 6000.5.2f1, batch mode on an isolated snapshot project (no Editor open).
+Fixture: 20 km, 10 x 10, resolution 513, seed 55117, max height 1800 m, 39 nodes / 57 wires, sea level 0.26.
+Code: Universe Creator core after the Phase 3.2 reservation fix, Phase 3.1/3.3 heap + release
+instrumentation, Phase 4.1 probe per-node metrics, Phase 4.2 EditorPrefs margin cache, Phase 4.3 timing split.
+
+## Compile
+- UC_WORLDFIRST_V11_COMPILE.log: exit 0, 0 errors, 0 warnings.
+
+## Build (cold, v11)
+- UC_WORLDFIRST_V11_BUILD.log: exit 0, 0 errors/warnings, RESULT ok=True, SCENE saved=True.
+- Graph 136.5 s (probe 66.9 s, tile 69.6 s), total 145.3 s, save 8.8 s.
+- Tile hashes identical to v10: 4D922261C0325D25, 464C52EFC56CB081, 627913311D47B99D, 05AD94C514FEF059.
+- Seams: 4 x maxDiffM=0, nonzero=0.
+- ProductMemory peak 511,649,503 B (v10: 579,682,829 B, -68.0 MB, -11.7 %).
+  Probe-phase peak 302,724,173 B (v10: 579,682,829 B, -47.8 %).
+  After build: 139,545 B; limit 4 GiB; evictions 0.
+- Heap: afterEvaluate managedForced 634,040,320; beforeSave managedNoCollect 1,172,172,800;
+  afterRelease managedForced 549,015,552, monoHeap 1,768,853,504, unityAllocated 533,137,365,
+  unityReserved 948,424,704; afterBuild managedForced 549,003,264.
+- Sampler (1 Hz): max WS 3,134,570,496 B; max private 3,703,083,008 B;
+  CPU 478.5 s / wall 178.4 s = 2.68 cores average (v10: 1.77).
+- Native thermal erosion: status Active, acceptedPasses 252 (this build 252).
+- Probe per-node exclusive ms (top): Droplet 19,120; River Network 14,939; Glacial Carve 7,781;
+  Lake Fill 3,982; Thermal 3,233; Hydrology Spawner 3,034; Simplex 2,452 + 2,385; Tectonic 2,338;
+  Lake Basin 1,011; Water Bank Seat 951 + 846.
+  PROBE TOTAL nodes=39 computes=324 localHits=185 exclusiveMs=66,744.9 probeWallMs=66,884.6.
+- Tile per-node exclusive ms (top): Droplet 11,305; River Network 8,065; Lake Fill 6,520;
+  Glacial Carve 6,297; Lake Basin 5,088; River Banks 4,385; Hydrology Spawner 3,675;
+  Water Bank Seat 3,651 + 2,815; Thermal 3,016; Simplex 1,912 + 1,866; River Fill 1,730;
+  Biome Splat 1,641; Tectonic 1,237; Height Output 1,165.
+  NODES TOTAL computes=167 localHits=128 retainedHits=0 inclusiveMs=631,797.8 exclusiveMs=69,103.6.
+- Tile-phase peak live set: WorldFields 59,264,387; ChannelGraphPublication 29,903,615;
+  WorldDrainage 16,777,568; matrices 9,383,392 each; 69 entries, pinned 367,844,503, eligible 83,563,888.
+- Margins learned: 21 nodes, key UC.WorldFirst.Margins.DAA9CFCEF38A8A4B.3906.
+
+## Build (warm, v11b)
+- UC_WORLDFIRST_V11B_BUILD.log: exit 0, 0 errors/warnings, RESULT ok=True.
+- Graph 116.8 s (probe 58.3 s, tile 58.5 s), total 119.8 s.
+- Tile hashes identical to v10; seams 0 m; ProductMemory peak 511,649,503 B, evictions 0.
+- Probe was NOT skipped: the batch fixture regenerates node GUIDs every run, so the graph content
+  hash (and the cache key) changes between runs. Fix in progress: the driver now assigns stable
+  node ids to the in-memory fixture (StabilizeNodeIds) so a repeat build reuses the cached margins.
+
+## Files
+- worldfirst_v11_20261225/: UC_WORLDFIRST_V11_BUILD.log, UC_WORLDFIRST_V11_DATA.txt, worldfirst_v11_process_memory.csv
+- worldfirst_v11b_20261225/: UC_WORLDFIRST_V11B_BUILD.log, UC_WORLDFIRST_V11B_DATA.txt, worldfirst_v11b_process_memory.csv
+
+## Open items (see README.md and PERFORMANCE_NOTES.md)
+- Probe peak 302.7 MB is above the ~150 MB target; River Network still reserves 136 B/cell vs ~120 B/cell actual.
+- Tile-phase peak 511.6 MB.
+- CPU/wall 2.68 cores, target >= 4 (hydrology nodes still sequential).
+- Warm-build margin cache skip pending the stable-id driver run.
+- Water surfaces (ocean/lake), trees, grass not created by Build World First yet.

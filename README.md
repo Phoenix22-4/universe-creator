@@ -76,3 +76,8 @@ builds in minutes instead of hours (see `PERFORMANCE_NOTES.md`).
 
 ## License
 © Phoenix22-4. All rights reserved. Published for review and development collaboration.
+
+## Test logs and reports
+`Reports/` holds the World First batch results for review: `worldfirst_v11_report.txt` (summary)
+and the raw `UC_WORLDFIRST_V11*_BUILD.log`, `UC_WORLDFIRST_V11*_DATA.txt` (per-node timings,
+ProductMemory live sets, heap before/after, tile and seam hashes) and the 1 Hz process-memory CSVs.
