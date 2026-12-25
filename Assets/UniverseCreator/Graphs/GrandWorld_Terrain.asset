@@ -1,0 +1,1000 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f647f590c3b6fc14d9265b0efb1788a7, type: 3}
+  m_Name: GrandWorld_Terrain
+  m_EditorClassIdentifier: UniverseCreator::UniverseCreator.Nodes.Graph
+  graphDomain: 1
+  graphDomainSchemaVersion: 1
+  nodes:
+  - rid: 7662603702078537736
+  - rid: 7662603702078537737
+  - rid: 7662603702078537738
+  - rid: 7662603702078537739
+  - rid: 7662603702078537740
+  - rid: 7662603702078537741
+  - rid: 7662603702078537742
+  - rid: 7662603702078537743
+  - rid: 7662603702078537744
+  - rid: 7662603702078537745
+  - rid: 7662603702078537746
+  - rid: 7662603702078537747
+  - rid: 7662603702078537748
+  - rid: 7662603702078537749
+  - rid: 7662603702078537750
+  - rid: 7662603702078537751
+  - rid: 7662603702078537752
+  - rid: 7662603702078537753
+  - rid: 7662603702078537754
+  - rid: 7662603702078537755
+  - rid: 7662603702078537756
+  - rid: 7662603702078537757
+  - rid: 7662603702078537758
+  - rid: 7662603702078537759
+  - rid: 7662603702078537760
+  - rid: 7662603702078537761
+  - rid: 7662603702078537762
+  - rid: 7662603702078537763
+  - rid: 7662603702078537764
+  - rid: 7662603702078537765
+  - rid: 7662603702078537766
+  - rid: 7662603702078537767
+  - rid: 7662603702078537768
+  - rid: 7662603702078537769
+  - rid: 7662603702078537770
+  - rid: 7662603702078537771
+  - rid: 7662603702078537772
+  - rid: 7662603702078537773
+  - rid: 7662603702078537774
+  connections:
+  - sourceNodeId: 7aaf25f2-407a-4ee2-bb41-5c8853548c09
+    sourcePortIndex: 0
+    targetNodeId: f5746557-bc99-4e40-b17b-89c67fb6ba2d
+    targetPortIndex: 0
+  - sourceNodeId: f5746557-bc99-4e40-b17b-89c67fb6ba2d
+    sourcePortIndex: 0
+    targetNodeId: 1658737c-e571-4a89-94f6-595d700325de
+    targetPortIndex: 0
+  - sourceNodeId: 05bf6ef1-0186-49fe-80f6-e1832ecd99ea
+    sourcePortIndex: 0
+    targetNodeId: 1658737c-e571-4a89-94f6-595d700325de
+    targetPortIndex: 1
+  - sourceNodeId: 1658737c-e571-4a89-94f6-595d700325de
+    sourcePortIndex: 0
+    targetNodeId: d210997e-2c72-48ee-b014-f510e19c8347
+    targetPortIndex: 0
+  - sourceNodeId: 4aff49f9-4f31-442c-997d-99207dfa1bc9
+    sourcePortIndex: 0
+    targetNodeId: d210997e-2c72-48ee-b014-f510e19c8347
+    targetPortIndex: 1
+  - sourceNodeId: d210997e-2c72-48ee-b014-f510e19c8347
+    sourcePortIndex: 0
+    targetNodeId: 6f087341-69f5-4a66-aa2a-92d9c27b6a04
+    targetPortIndex: 0
+  - sourceNodeId: d9d28644-5249-42b0-aed5-fa14b4f37473
+    sourcePortIndex: 0
+    targetNodeId: 6f087341-69f5-4a66-aa2a-92d9c27b6a04
+    targetPortIndex: 1
+  - sourceNodeId: a53406a4-4789-4a22-8f88-1eac69090fd7
+    sourcePortIndex: 0
+    targetNodeId: 09a47d64-d824-4a7f-bb9e-099aa38def7a
+    targetPortIndex: 0
+  - sourceNodeId: 6f087341-69f5-4a66-aa2a-92d9c27b6a04
+    sourcePortIndex: 0
+    targetNodeId: 8d626962-9fdd-4599-be48-2c631647c907
+    targetPortIndex: 0
+  - sourceNodeId: 09a47d64-d824-4a7f-bb9e-099aa38def7a
+    sourcePortIndex: 0
+    targetNodeId: 8d626962-9fdd-4599-be48-2c631647c907
+    targetPortIndex: 1
+  - sourceNodeId: 8d626962-9fdd-4599-be48-2c631647c907
+    sourcePortIndex: 0
+    targetNodeId: 4a46ba79-14ef-404c-8b4d-2ab7c72bdc0e
+    targetPortIndex: 0
+  - sourceNodeId: 2741078a-0401-444c-92d5-64a595d08cab
+    sourcePortIndex: 0
+    targetNodeId: 4a46ba79-14ef-404c-8b4d-2ab7c72bdc0e
+    targetPortIndex: 1
+  - sourceNodeId: 4a46ba79-14ef-404c-8b4d-2ab7c72bdc0e
+    sourcePortIndex: 0
+    targetNodeId: 53269af5-b482-42f0-bd23-3ff1ba2084c8
+    targetPortIndex: 0
+  - sourceNodeId: 53269af5-b482-42f0-bd23-3ff1ba2084c8
+    sourcePortIndex: 0
+    targetNodeId: 0ed1a989-ed48-415e-b60f-9e93b80ae3f4
+    targetPortIndex: 0
+  - sourceNodeId: 0ed1a989-ed48-415e-b60f-9e93b80ae3f4
+    sourcePortIndex: 0
+    targetNodeId: 7bed647b-4702-4d3f-ad7e-53321158aa79
+    targetPortIndex: 0
+  - sourceNodeId: 7bed647b-4702-4d3f-ad7e-53321158aa79
+    sourcePortIndex: 0
+    targetNodeId: 542642fd-5592-45a3-9550-ee024d3b2374
+    targetPortIndex: 0
+  - sourceNodeId: 7bed647b-4702-4d3f-ad7e-53321158aa79
+    sourcePortIndex: 0
+    targetNodeId: b9235683-0aba-4076-b345-6050f97677f3
+    targetPortIndex: 0
+  - sourceNodeId: 7bed647b-4702-4d3f-ad7e-53321158aa79
+    sourcePortIndex: 0
+    targetNodeId: 295906f8-c905-47d2-8419-2b9e5d7caf74
+    targetPortIndex: 0
+  - sourceNodeId: b9235683-0aba-4076-b345-6050f97677f3
+    sourcePortIndex: 0
+    targetNodeId: 295906f8-c905-47d2-8419-2b9e5d7caf74
+    targetPortIndex: 1
+  - sourceNodeId: 542642fd-5592-45a3-9550-ee024d3b2374
+    sourcePortIndex: 0
+    targetNodeId: 295906f8-c905-47d2-8419-2b9e5d7caf74
+    targetPortIndex: 2
+  - sourceNodeId: 295906f8-c905-47d2-8419-2b9e5d7caf74
+    sourcePortIndex: 0
+    targetNodeId: 0628b968-fa4b-4ec7-8547-c5511b7a1b6c
+    targetPortIndex: 0
+  - sourceNodeId: 0628b968-fa4b-4ec7-8547-c5511b7a1b6c
+    sourcePortIndex: 0
+    targetNodeId: 0b743e74-f821-475b-b2a6-c20d1e761dc4
+    targetPortIndex: 0
+  - sourceNodeId: 0b743e74-f821-475b-b2a6-c20d1e761dc4
+    sourcePortIndex: 0
+    targetNodeId: af1d59ee-0639-4551-907d-6a99b62af31c
+    targetPortIndex: 0
+  - sourceNodeId: 0b743e74-f821-475b-b2a6-c20d1e761dc4
+    sourcePortIndex: 0
+    targetNodeId: b1b9b6d3-db69-44be-8077-4119dd804ba2
+    targetPortIndex: 0
+  - sourceNodeId: af1d59ee-0639-4551-907d-6a99b62af31c
+    sourcePortIndex: 0
+    targetNodeId: b1b9b6d3-db69-44be-8077-4119dd804ba2
+    targetPortIndex: 1
+  - sourceNodeId: 0b743e74-f821-475b-b2a6-c20d1e761dc4
+    sourcePortIndex: 0
+    targetNodeId: b35b2993-be38-4be3-acf3-23cf0dbdcc0c
+    targetPortIndex: 0
+  - sourceNodeId: b1b9b6d3-db69-44be-8077-4119dd804ba2
+    sourcePortIndex: 0
+    targetNodeId: b35b2993-be38-4be3-acf3-23cf0dbdcc0c
+    targetPortIndex: 1
+  - sourceNodeId: b1b9b6d3-db69-44be-8077-4119dd804ba2
+    sourcePortIndex: 2
+    targetNodeId: b35b2993-be38-4be3-acf3-23cf0dbdcc0c
+    targetPortIndex: 2
+  - sourceNodeId: b35b2993-be38-4be3-acf3-23cf0dbdcc0c
+    sourcePortIndex: 0
+    targetNodeId: 703e8160-3276-462b-861c-eee74403bcc7
+    targetPortIndex: 0
+  - sourceNodeId: 703e8160-3276-462b-861c-eee74403bcc7
+    sourcePortIndex: 0
+    targetNodeId: 46cdc957-1295-4840-8698-bcbfcde8565f
+    targetPortIndex: 0
+  - sourceNodeId: 703e8160-3276-462b-861c-eee74403bcc7
+    sourcePortIndex: 1
+    targetNodeId: 46cdc957-1295-4840-8698-bcbfcde8565f
+    targetPortIndex: 1
+  - sourceNodeId: 46cdc957-1295-4840-8698-bcbfcde8565f
+    sourcePortIndex: 0
+    targetNodeId: 56b6f486-37f9-451c-b061-08c53a11efdc
+    targetPortIndex: 0
+  - sourceNodeId: 703e8160-3276-462b-861c-eee74403bcc7
+    sourcePortIndex: 1
+    targetNodeId: 56b6f486-37f9-451c-b061-08c53a11efdc
+    targetPortIndex: 1
+  - sourceNodeId: 46cdc957-1295-4840-8698-bcbfcde8565f
+    sourcePortIndex: 0
+    targetNodeId: 3232bf9a-c399-434a-8273-2e1c04092e15
+    targetPortIndex: 0
+  - sourceNodeId: b1b9b6d3-db69-44be-8077-4119dd804ba2
+    sourcePortIndex: 2
+    targetNodeId: 3232bf9a-c399-434a-8273-2e1c04092e15
+    targetPortIndex: 1
+  - sourceNodeId: b1b9b6d3-db69-44be-8077-4119dd804ba2
+    sourcePortIndex: 0
+    targetNodeId: 3232bf9a-c399-434a-8273-2e1c04092e15
+    targetPortIndex: 2
+  - sourceNodeId: 3232bf9a-c399-434a-8273-2e1c04092e15
+    sourcePortIndex: 0
+    targetNodeId: 399e797b-f880-41c3-b421-929b9d82abc3
+    targetPortIndex: 0
+  - sourceNodeId: 56b6f486-37f9-451c-b061-08c53a11efdc
+    sourcePortIndex: 2
+    targetNodeId: 399e797b-f880-41c3-b421-929b9d82abc3
+    targetPortIndex: 1
+  - sourceNodeId: 56b6f486-37f9-451c-b061-08c53a11efdc
+    sourcePortIndex: 0
+    targetNodeId: 399e797b-f880-41c3-b421-929b9d82abc3
+    targetPortIndex: 2
+  - sourceNodeId: 399e797b-f880-41c3-b421-929b9d82abc3
+    sourcePortIndex: 0
+    targetNodeId: 5e68f0c2-065a-48e0-a7fe-5d4413f4a3c1
+    targetPortIndex: 0
+  - sourceNodeId: 399e797b-f880-41c3-b421-929b9d82abc3
+    sourcePortIndex: 0
+    targetNodeId: b0ad8a32-0446-4a49-bb21-95a36fbb95bc
+    targetPortIndex: 0
+  - sourceNodeId: b0ad8a32-0446-4a49-bb21-95a36fbb95bc
+    sourcePortIndex: 0
+    targetNodeId: 85be21ac-9c65-4e5e-808a-b98c49f9b848
+    targetPortIndex: 2
+  - sourceNodeId: 56b6f486-37f9-451c-b061-08c53a11efdc
+    sourcePortIndex: 0
+    targetNodeId: 85be21ac-9c65-4e5e-808a-b98c49f9b848
+    targetPortIndex: 0
+  - sourceNodeId: b1b9b6d3-db69-44be-8077-4119dd804ba2
+    sourcePortIndex: 0
+    targetNodeId: 85be21ac-9c65-4e5e-808a-b98c49f9b848
+    targetPortIndex: 1
+  - sourceNodeId: 399e797b-f880-41c3-b421-929b9d82abc3
+    sourcePortIndex: 0
+    targetNodeId: bd0ae61a-8cfc-4caa-b7fe-2eda359aa2a4
+    targetPortIndex: 0
+  - sourceNodeId: 6a454597-8b33-426f-8180-0600b1604263
+    sourcePortIndex: 0
+    targetNodeId: 09c4de91-ef9d-432a-b600-f33b441bbf6f
+    targetPortIndex: 0
+  - sourceNodeId: bd0ae61a-8cfc-4caa-b7fe-2eda359aa2a4
+    sourcePortIndex: 0
+    targetNodeId: 09c4de91-ef9d-432a-b600-f33b441bbf6f
+    targetPortIndex: 1
+  - sourceNodeId: 399e797b-f880-41c3-b421-929b9d82abc3
+    sourcePortIndex: 0
+    targetNodeId: 08b28009-0833-4489-b023-822b586ee70d
+    targetPortIndex: 0
+  - sourceNodeId: 6a454597-8b33-426f-8180-0600b1604263
+    sourcePortIndex: 1
+    targetNodeId: a936baa7-91f2-439d-8e33-e47112ee6a59
+    targetPortIndex: 0
+  - sourceNodeId: 08b28009-0833-4489-b023-822b586ee70d
+    sourcePortIndex: 0
+    targetNodeId: a936baa7-91f2-439d-8e33-e47112ee6a59
+    targetPortIndex: 1
+  - sourceNodeId: 09c4de91-ef9d-432a-b600-f33b441bbf6f
+    sourcePortIndex: 0
+    targetNodeId: 7111816a-47a4-48f3-9902-96417a585ee4
+    targetPortIndex: 0
+  - sourceNodeId: a936baa7-91f2-439d-8e33-e47112ee6a59
+    sourcePortIndex: 0
+    targetNodeId: 7111816a-47a4-48f3-9902-96417a585ee4
+    targetPortIndex: 1
+  - sourceNodeId: 85be21ac-9c65-4e5e-808a-b98c49f9b848
+    sourcePortIndex: 0
+    targetNodeId: 7111816a-47a4-48f3-9902-96417a585ee4
+    targetPortIndex: 2
+  - sourceNodeId: 399e797b-f880-41c3-b421-929b9d82abc3
+    sourcePortIndex: 0
+    targetNodeId: ca834837-05cc-4ef0-9668-a2ddc9ee3203
+    targetPortIndex: 0
+  - sourceNodeId: 7111816a-47a4-48f3-9902-96417a585ee4
+    sourcePortIndex: 0
+    targetNodeId: ca834837-05cc-4ef0-9668-a2ddc9ee3203
+    targetPortIndex: 1
+  - sourceNodeId: 7111816a-47a4-48f3-9902-96417a585ee4
+    sourcePortIndex: 1
+    targetNodeId: ca834837-05cc-4ef0-9668-a2ddc9ee3203
+    targetPortIndex: 4
+  - sourceNodeId: 85be21ac-9c65-4e5e-808a-b98c49f9b848
+    sourcePortIndex: 0
+    targetNodeId: ca834837-05cc-4ef0-9668-a2ddc9ee3203
+    targetPortIndex: 2
+  unresolvedNodes: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 7662603702078537736
+      type: {class: ContinentalShapeMaskNode, ns: UniverseCreator.Nodes.Creators, asm: UniverseCreator}
+      data:
+        id: 2741078a-0401-444c-92d5-64a595d08cab
+        editorPosition: {x: 40, y: 120}
+        displayName: 
+        version: 0
+        disabled: 0
+        seed: 64139
+        size: 3600
+        landRadius: 0.8
+        falloff: 1.8
+        coastNoise: 0.2
+        seaLevel: 0.26
+    - rid: 7662603702078537737
+      type: {class: RidgedMultifractalNode, ns: UniverseCreator.Nodes.Creators, asm: UniverseCreator}
+      data:
+        id: 05bf6ef1-0186-49fe-80f6-e1832ecd99ea
+        editorPosition: {x: 40, y: 300}
+        displayName: 
+        version: 0
+        disabled: 0
+        seed: 64229
+        size: 1400
+        octaves: 6
+        roughness: 0.45
+        sharpness: 1.15
+        weightFalloff: 0.8
+        amplitude: 0.38
+        offset: 0
+    - rid: 7662603702078537738
+      type: {class: TectonicPlateSeedNode, ns: UniverseCreator.Nodes.Creators, asm: UniverseCreator}
+      data:
+        id: 7aaf25f2-407a-4ee2-bb41-5c8853548c09
+        editorPosition: {x: 40, y: 440}
+        displayName: 
+        version: 0
+        disabled: 0
+        seed: 64117
+        plateSize: 5200
+        oceanFraction: 0.25
+        plateRelief: 0.16
+        convergentUplift: 0.2
+        divergentRift: 0.07
+        marginWidth: 0.34
+        trenchDepth: 0.06
+        borderWarp: 0.85
+        interiorRelief: 0.1
+    - rid: 7662603702078537739
+      type: {class: LevelsNode, ns: UniverseCreator.Nodes.Modifiers, asm: UniverseCreator}
+      data:
+        id: f5746557-bc99-4e40-b17b-89c67fb6ba2d
+        editorPosition: {x: 180, y: 440}
+        displayName: 
+        version: 0
+        disabled: 0
+        inputBlack: 0
+        inputWhite: 1
+        gamma: 1
+        outputBlack: 0
+        outputWhite: 0.53
+    - rid: 7662603702078537740
+      type: {class: SimplexNoiseNode, ns: UniverseCreator.Nodes.Creators, asm: UniverseCreator}
+      data:
+        id: 4aff49f9-4f31-442c-997d-99207dfa1bc9
+        editorPosition: {x: 40, y: 580}
+        displayName: 
+        version: 0
+        disabled: 0
+        seed: 64343
+        size: 3200
+        octaves: 4
+        detail: 0.5
+        turbulence: 0
+        intensity: 1
+        offset: 0
+        worldOffset: {x: 0, y: 0}
+    - rid: 7662603702078537741
+      type: {class: SimplexNoiseNode, ns: UniverseCreator.Nodes.Creators, asm: UniverseCreator}
+      data:
+        id: d9d28644-5249-42b0-aed5-fa14b4f37473
+        editorPosition: {x: 40, y: 720}
+        displayName: 
+        version: 0
+        disabled: 0
+        seed: 64344
+        size: 850
+        octaves: 4
+        detail: 0.55
+        turbulence: 0
+        intensity: 1
+        offset: 0
+        worldOffset: {x: 0, y: 0}
+    - rid: 7662603702078537742
+      type: {class: ClimateBaselineInputNode, ns: UniverseCreator.Nodes.Biome, asm: UniverseCreator}
+      data:
+        id: 6a454597-8b33-426f-8180-0600b1604263
+        editorPosition: {x: 40, y: 980}
+        displayName: 
+        version: 0
+        disabled: 0
+        yearFraction: 0.25
+        allowMissingBaseline: 0
+    - rid: 7662603702078537743
+      type: {class: BlendNode, ns: UniverseCreator.Nodes.Combiners, asm: UniverseCreator}
+      data:
+        id: 1658737c-e571-4a89-94f6-595d700325de
+        editorPosition: {x: 320, y: 180}
+        displayName: 
+        version: 0
+        disabled: 0
+        mode: 0
+        opacity: 0.45
+        weight: 0.5
+    - rid: 7662603702078537744
+      type: {class: BlendNode, ns: UniverseCreator.Nodes.Combiners, asm: UniverseCreator}
+      data:
+        id: d210997e-2c72-48ee-b014-f510e19c8347
+        editorPosition: {x: 380, y: 420}
+        displayName: 
+        version: 0
+        disabled: 0
+        mode: 0
+        opacity: 0.26
+        weight: 0.5
+    - rid: 7662603702078537745
+      type: {class: BlendNode, ns: UniverseCreator.Nodes.Combiners, asm: UniverseCreator}
+      data:
+        id: 6f087341-69f5-4a66-aa2a-92d9c27b6a04
+        editorPosition: {x: 440, y: 560}
+        displayName: 
+        version: 0
+        disabled: 0
+        mode: 0
+        opacity: 0.06
+        weight: 0.5
+    - rid: 7662603702078537746
+      type: {class: VoronoiNode, ns: UniverseCreator.Nodes.Creators, asm: UniverseCreator}
+      data:
+        id: a53406a4-4789-4a22-8f88-1eac69090fd7
+        editorPosition: {x: 40, y: 860}
+        displayName: 
+        version: 0
+        disabled: 0
+        seed: 64481
+        cellSize: 4200
+        uniformity: 0.25
+        blend: 3
+        octaves: 3
+        detail: 0.5
+        intensity: 1
+        offset: 0
+        worldOffset: {x: 0, y: 0}
+    - rid: 7662603702078537747
+      type: {class: ClampNode, ns: UniverseCreator.Nodes.Modifiers, asm: UniverseCreator}
+      data:
+        id: 09a47d64-d824-4a7f-bb9e-099aa38def7a
+        editorPosition: {x: 200, y: 860}
+        displayName: 
+        version: 0
+        disabled: 0
+        min: 0
+        max: 0.62
+    - rid: 7662603702078537748
+      type: {class: BlendNode, ns: UniverseCreator.Nodes.Combiners, asm: UniverseCreator}
+      data:
+        id: 8d626962-9fdd-4599-be48-2c631647c907
+        editorPosition: {x: 360, y: 860}
+        displayName: 
+        version: 0
+        disabled: 0
+        mode: 0
+        opacity: 0.22
+        weight: 0.5
+    - rid: 7662603702078537749
+      type: {class: BlendNode, ns: UniverseCreator.Nodes.Combiners, asm: UniverseCreator}
+      data:
+        id: 4a46ba79-14ef-404c-8b4d-2ab7c72bdc0e
+        editorPosition: {x: 500, y: 180}
+        displayName: 
+        version: 0
+        disabled: 0
+        mode: 2
+        opacity: 1
+        weight: 0.5
+    - rid: 7662603702078537750
+      type: {class: GlacialCarveNode, ns: UniverseCreator.Nodes.Modifiers, asm: UniverseCreator}
+      data:
+        id: 53269af5-b482-42f0-bd23-3ff1ba2084c8
+        editorPosition: {x: 600, y: 180}
+        displayName: 
+        version: 0
+        disabled: 0
+        snowline: 0.68
+        snowlineFalloff: 0.1
+        carveDepth: 0.025
+        valleyWidth: 10
+        uShape: 0.7
+        flowThreshold: 0.15
+        iterations: 3
+    - rid: 7662603702078537751
+      type: {class: DropletErosionNode, ns: UniverseCreator.Nodes.Modifiers, asm: UniverseCreator}
+      data:
+        id: 0ed1a989-ed48-415e-b60f-9e93b80ae3f4
+        editorPosition: {x: 740, y: 180}
+        displayName: 
+        version: 0
+        disabled: 0
+        raindrops: 96000
+        seed: 64331
+        maxLifetime: 160
+        inertia: 0.05
+        capacity: 6
+        erodeRate: 0.35
+        depositRate: 0.35
+        evaporation: 0.02
+        gravity: 4
+        erosionRadius: 2
+        minSlope: 0.01
+    - rid: 7662603702078537752
+      type: {class: ThermalErosionNode, ns: UniverseCreator.Nodes.Modifiers, asm: UniverseCreator}
+      data:
+        id: 7bed647b-4702-4d3f-ad7e-53321158aa79
+        editorPosition: {x: 860, y: 180}
+        displayName: 
+        version: 0
+        disabled: 0
+        iterations: 36
+        talusAngle: 30
+        amount: 0.55
+        relax: 0.5
+    - rid: 7662603702078537753
+      type: {class: SlopeSelectorNode, ns: UniverseCreator.Nodes.Selectors, asm: UniverseCreator}
+      data:
+        id: 542642fd-5592-45a3-9550-ee024d3b2374
+        editorPosition: {x: 1040, y: 60}
+        displayName: 
+        version: 0
+        disabled: 0
+        minAngle: 0
+        maxAngle: 14
+        falloff: 3
+    - rid: 7662603702078537754
+      type: {class: CoastalErosionNode, ns: UniverseCreator.Nodes.Modifiers, asm: UniverseCreator}
+      data:
+        id: b9235683-0aba-4076-b345-6050f97677f3
+        editorPosition: {x: 1040, y: 260}
+        displayName: 
+        version: 1
+        disabled: 0
+        seaLevel: 0.26
+        waveHeight: 0.002
+        strength: 0.22
+    - rid: 7662603702078537755
+      type: {class: BlendNode, ns: UniverseCreator.Nodes.Combiners, asm: UniverseCreator}
+      data:
+        id: 295906f8-c905-47d2-8419-2b9e5d7caf74
+        editorPosition: {x: 1300, y: 160}
+        displayName: 
+        version: 0
+        disabled: 0
+        mode: 18
+        opacity: 1
+        weight: 0.5
+    - rid: 7662603702078537756
+      type: {class: CoastalShelfShaperNode, ns: UniverseCreator.Nodes.Modifiers, asm: UniverseCreator}
+      data:
+        id: 0628b968-fa4b-4ec7-8547-c5511b7a1b6c
+        editorPosition: {x: 1540, y: 160}
+        displayName: 
+        version: 1
+        disabled: 0
+        seaLevel: 0.26
+        shelfDepth: 0.03
+        shelfExtent: 0.45
+        slopeSharpness: 3
+        abyssalDepth: 0.06
+        reliefRetention: 0.35
+    - rid: 7662603702078537757
+      type: {class: HydrologyNode, ns: UniverseCreator.Nodes.Creators, asm: UniverseCreator}
+      data:
+        id: af1d59ee-0639-4551-907d-6a99b62af31c
+        editorPosition: {x: 1540, y: 420}
+        displayName: 
+        version: 1
+        disabled: 0
+        targetLakeCount: 10
+        lakeChunkPercentage: 0.24
+        lakeDistribution:
+          scaleToWorld: 0
+          referenceWorldAreaM2: 4000000
+          referenceLakeCount: 4
+          absoluteAreas: 1
+          maximumAreaSquareMetres: 900000
+        minimumAreaSquareMetres: 150000
+        lakeOutletChunkPercentage: 0.08
+        generateOcean: 1
+        drainageResolution: 256
+        seaLevel: 0.26
+        minLakeDepth: 0.05
+        depthNormalise: 0.05
+        shoreSoftness: 0.15
+    - rid: 7662603702078537758
+      type: {class: LakeFillNode, ns: UniverseCreator.Nodes.Selectors, asm: UniverseCreator}
+      data:
+        id: b1b9b6d3-db69-44be-8077-4119dd804ba2
+        editorPosition: {x: 1800, y: 420}
+        displayName: 
+        version: 1
+        disabled: 0
+        drainageResolution: 256
+        minAreaSquareMetres: 150000
+        lakeDistribution:
+          scaleToWorld: 1
+          referenceWorldAreaM2: 400000000
+          referenceLakeCount: 10
+          absoluteAreas: 1
+          maximumAreaSquareMetres: 900000
+        minDepth: 0.05
+        depthNormalise: 0.05
+        seaLevel: 0.26
+        shoreSoftness: 0.15
+    - rid: 7662603702078537759
+      type: {class: LakeBasinNode, ns: UniverseCreator.Nodes.Selectors, asm: UniverseCreator}
+      data:
+        id: b35b2993-be38-4be3-acf3-23cf0dbdcc0c
+        editorPosition: {x: 2060, y: 420}
+        displayName: 
+        version: 0
+        disabled: 0
+        maxDepth: 0.06
+        shoreRunMetres: 40
+        shelfFraction: 0.25
+        ruggedness: 0.0015
+        ruggednessFeatureMetres: 40
+        ruggednessOctaves: 3
+        ruggednessPersistence: 0.5
+        seed: 64443
+    - rid: 7662603702078537760
+      type: {class: RiverNetworkNode, ns: UniverseCreator.Nodes.Selectors, asm: UniverseCreator}
+      data:
+        id: 703e8160-3276-462b-861c-eee74403bcc7
+        editorPosition: {x: 2320, y: 420}
+        displayName: 
+        version: 1
+        disabled: 0
+        solveResolution: 1024
+        seaLevel: 0.26
+        lakeBasinDepth: 0.05
+        lakeBodyLimit: 10
+        lakeMinimumAreaSquareMetres: 150000
+        lakeMaximumAreaSquareMetres: 900000
+        generateLakeOutlets: 1
+        maximumLakeOutletSources: -1
+        scaleToWorld: 1
+        hierarchyTargets:
+          enabled: 0
+          trunks: 2
+          rivers: 4
+          streamsPerRiver: 4
+          referenceAreaM2: 4000000
+          minimumSeparationMetres: 50
+          tolerance: 0.25
+        selectRiverFamilies: 1
+        trunkReferenceAreaKm2: 2.7777777
+        maxTrunkRivers: 512
+        sideRiversPerTrunk: 4
+        streamsPerRiver: 3
+        quotaByMouthType: 1
+        lakeFamilyFraction: 0.33333334
+        strayFamilyFraction: 0.11111111
+        strayMaxLengthMetres: 2200
+        longTrunkRivers: 1
+        longRiverReferenceSpanKm: 5
+        longRiverMaxLengthFraction: 0.6
+        longRiverMinLengthFraction: 0.667
+        longRiverSideRivers: 6
+        longRiverStreamsPerSide: 4
+        maxEnforcedCutMetres: 54
+        distributariesPerTrunk: 3
+        deltaFraction: 0.14
+        trunkChannelWidthMetres: 18
+        channelInitiationFraction: 0.00005
+        minDrainageAreaM2: 1000000
+        slopeExponent: 0
+        slopeAreaThreshold: 100000
+        minReachCells: 3
+        runoffMetresPerSecond: 0.00000001
+        floodplainWidthMultiple: 16
+        floodplainDepthFraction: 0.3
+        depthScale: 1.15
+        trenchBankMultiple: 1
+        minOrderToCarve: 1
+        trunkAreaMultiple: 1.5
+        minTrenchDepthMetres: 2.5
+        autoTrunkWidth: 1
+        naturalRuggedness: 1
+        naturalSeed: 64559
+        flatRoutingEpsilon: 0.00001
+    - rid: 7662603702078537761
+      type: {class: RiverBanksNode, ns: UniverseCreator.Nodes.Selectors, asm: UniverseCreator}
+      data:
+        id: 46cdc957-1295-4840-8698-bcbfcde8565f
+        editorPosition: {x: 2580, y: 420}
+        displayName: 
+        version: 0
+        disabled: 0
+        bankBandMetres: 12
+        floodplainMetres: 48
+        channelHalfWidthMetres: 4
+        bankEase: 0.005
+    - rid: 7662603702078537762
+      type: {class: RiverFillNode, ns: UniverseCreator.Nodes.Selectors, asm: UniverseCreator}
+      data:
+        id: 56b6f486-37f9-451c-b061-08c53a11efdc
+        editorPosition: {x: 2840, y: 420}
+        displayName: 
+        version: 0
+        disabled: 0
+        drainageResolution: 512
+        bankFreeboard: 0.15
+        minDepth: 0.006
+        depthNormalise: 0.03
+        channelThreshold: 0.02
+        shoreSoftness: 0.2
+    - rid: 7662603702078537763
+      type: {class: WaterBankSeatNode, ns: UniverseCreator.Nodes.Selectors, asm: UniverseCreator}
+      data:
+        id: 3232bf9a-c399-434a-8273-2e1c04092e15
+        editorPosition: {x: 2840, y: 160}
+        displayName: 
+        version: 0
+        disabled: 0
+        benchWidth: 2
+        bankSlope: 0.5
+        maxRaiseMetres: 0.5
+        skirtWidth: 60
+        minDepth: 0.001
+        strength: 0.6
+    - rid: 7662603702078537764
+      type: {class: WaterBankSeatNode, ns: UniverseCreator.Nodes.Selectors, asm: UniverseCreator}
+      data:
+        id: 399e797b-f880-41c3-b421-929b9d82abc3
+        editorPosition: {x: 3100, y: 300}
+        displayName: 
+        version: 0
+        disabled: 0
+        benchWidth: 2
+        bankSlope: 0.5
+        maxRaiseMetres: 0.5
+        skirtWidth: 50
+        minDepth: 0.001
+        strength: 0.6
+    - rid: 7662603702078537765
+      type: {class: WorldEdgeFalloffNode, ns: UniverseCreator.Nodes.Modifiers, asm: UniverseCreator}
+      data:
+        id: 0b743e74-f821-475b-b2a6-c20d1e761dc4
+        editorPosition: {x: 1700, y: 160}
+        displayName: 
+        version: 0
+        disabled: 0
+        falloffMeters: 1400
+        edgeHeight: 0.1
+        curvePower: 1.5
+        falloffX: 1
+        falloffZ: 1
+    - rid: 7662603702078537766
+      type: {class: HeightOutputNode, ns: UniverseCreator.Nodes.Outputs, asm: UniverseCreator}
+      data:
+        id: 5e68f0c2-065a-48e0-a7fe-5d4413f4a3c1
+        editorPosition: {x: 3400, y: 60}
+        displayName: 
+        version: 1
+        disabled: 0
+        heightScale: 1800
+        seaLevel: 0.26
+        coastGrade: 0.03
+        basinDepth: 0.01
+        seaFreeboardMetres: 30
+        floorStrength: 1
+        continentalRiseMetres: 45
+        continentalRiseDistanceMetres: 3000
+        continentalRiseStrength: 0.25
+        shoreGuardDeadzoneMetres: 80
+        coastalRange: 500
+        beachFlat: 10
+        coastalPlainMetres: 40
+        coastalRise: 0.03
+        cliffThreshold: 0.05
+        coastalVariety: 0.6
+        coastalShelfStrength: 1
+        scaleCoastToWorld: 1
+        coastalRangeFraction: 0.08
+        beachFlatFraction: 0.004
+        coastalPlainFraction: 0.015
+    - rid: 7662603702078537767
+      type: {class: OceanLevelNode, ns: UniverseCreator.Nodes.Selectors, asm: UniverseCreator}
+      data:
+        id: b0ad8a32-0446-4a49-bb21-95a36fbb95bc
+        editorPosition: {x: 3400, y: 240}
+        displayName: 
+        version: 1
+        disabled: 0
+        seaLevel: 0.26
+        shorelineBand: 0.015
+        edgeSoftness: 0.004
+        depthNormalise: 0.2
+    - rid: 7662603702078537768
+      type: {class: TemperatureMapNode, ns: UniverseCreator.Nodes.Biome, asm: UniverseCreator}
+      data:
+        id: bd0ae61a-8cfc-4caa-b7fe-2eda359aa2a4
+        editorPosition: {x: 2840, y: 620}
+        displayName: 
+        version: 0
+        disabled: 0
+        equatorZ: 0
+        poleDistance: 200000
+        equatorTemperature: 1
+        poleTemperature: 0.62
+        lapseRate: 0.75
+        noiseStrength: 0.07
+        noiseSize: 3000
+        seed: 555
+    - rid: 7662603702078537769
+      type: {class: MoistureMapNode, ns: UniverseCreator.Nodes.Biome, asm: UniverseCreator}
+      data:
+        id: 08b28009-0833-4489-b023-822b586ee70d
+        editorPosition: {x: 2840, y: 760}
+        displayName: 
+        version: 0
+        disabled: 0
+        baseMoisture: 0.55
+        drainageInfluence: 0.35
+        windDirection: 270
+        rainShadowStrength: 0.22
+        rainShadowDistance: 24
+        noiseStrength: 0.12
+        noiseSize: 1800
+        seed: 55661
+    - rid: 7662603702078537770
+      type: {class: WaterMaskNode, ns: UniverseCreator.Nodes.Combiners, asm: UniverseCreator}
+      data:
+        id: 85be21ac-9c65-4e5e-808a-b98c49f9b848
+        editorPosition: {x: 3400, y: 420}
+        displayName: 
+        version: 0
+        disabled: 0
+    - rid: 7662603702078537771
+      type: {class: BlendNode, ns: UniverseCreator.Nodes.Combiners, asm: UniverseCreator}
+      data:
+        id: 09c4de91-ef9d-432a-b600-f33b441bbf6f
+        editorPosition: {x: 3400, y: 620}
+        displayName: 
+        version: 0
+        disabled: 0
+        mode: 2
+        opacity: 1
+        weight: 0.5
+    - rid: 7662603702078537772
+      type: {class: BlendNode, ns: UniverseCreator.Nodes.Combiners, asm: UniverseCreator}
+      data:
+        id: a936baa7-91f2-439d-8e33-e47112ee6a59
+        editorPosition: {x: 3400, y: 780}
+        displayName: 
+        version: 0
+        disabled: 0
+        mode: 2
+        opacity: 1
+        weight: 0.5
+    - rid: 7662603702078537773
+      type: {class: BiomeClassifierNode, ns: UniverseCreator.Nodes.Biome, asm: UniverseCreator}
+      data:
+        id: 7111816a-47a4-48f3-9902-96417a585ee4
+        editorPosition: {x: 3660, y: 700}
+        displayName: 
+        version: 0
+        disabled: 0
+        iceThreshold: 0.05
+    - rid: 7662603702078537774
+      type: {class: BiomeSplatOutputNode, ns: UniverseCreator.Nodes.Outputs, asm: UniverseCreator}
+      data:
+        id: ca834837-05cc-4ef0-9668-a2ddc9ee3203
+        editorPosition: {x: 3920, y: 520}
+        displayName: 
+        version: 1
+        disabled: 0
+        layerCount: 8
+        rules:
+        - biome: 8
+          groundLayer: 7
+          slopeLayer: 1
+          slopeStart: 35
+          slopeEnd: 60
+          highLayer: 0
+          highStart: 0.9
+          highEnd: 0.98
+          weight: 1
+        - biome: 7
+          groundLayer: 7
+          slopeLayer: 1
+          slopeStart: 35
+          slopeEnd: 60
+          highLayer: 0
+          highStart: 0.9
+          highEnd: 0.98
+          weight: 1
+        - biome: 6
+          groundLayer: 6
+          slopeLayer: 1
+          slopeStart: 35
+          slopeEnd: 60
+          highLayer: 0
+          highStart: 0.9
+          highEnd: 0.98
+          weight: 1
+        - biome: 5
+          groundLayer: 3
+          slopeLayer: 1
+          slopeStart: 35
+          slopeEnd: 60
+          highLayer: 0
+          highStart: 0.9
+          highEnd: 0.98
+          weight: 1
+        - biome: 4
+          groundLayer: 7
+          slopeLayer: 1
+          slopeStart: 35
+          slopeEnd: 60
+          highLayer: 0
+          highStart: 0.9
+          highEnd: 0.98
+          weight: 1
+        - biome: 3
+          groundLayer: 7
+          slopeLayer: 1
+          slopeStart: 35
+          slopeEnd: 60
+          highLayer: 0
+          highStart: 0.9
+          highEnd: 0.98
+          weight: 1
+        - biome: 2
+          groundLayer: 6
+          slopeLayer: 1
+          slopeStart: 35
+          slopeEnd: 60
+          highLayer: 0
+          highStart: 0.9
+          highEnd: 0.98
+          weight: 1
+        - biome: 1
+          groundLayer: 7
+          slopeLayer: 1
+          slopeStart: 35
+          slopeEnd: 60
+          highLayer: 0
+          highStart: 0.9
+          highEnd: 0.98
+          weight: 1
+        - biome: 0
+          groundLayer: 6
+          slopeLayer: 1
+          slopeStart: 35
+          slopeEnd: 60
+          highLayer: 0
+          highStart: 0.9
+          highEnd: 0.98
+          weight: 1
+        - biome: 9
+          groundLayer: 4
+          slopeLayer: 1
+          slopeStart: 35
+          slopeEnd: 60
+          highLayer: 0
+          highStart: 0.9
+          highEnd: 0.98
+          weight: 1
+        palette: {fileID: 0}
+        defaultLayer: 0
+        biomeSoftening: 4
+        biomeBlendNoise: 60
+        biomeBlendNoiseScaleM: 80
+        contrast: 1.25
+        wetLayer: 2
+        wetThreshold: 0.45
+        wetStrength: 1
+        beachEnabled: 1
+        beachLayer: 3
+        seaLevel: 0.26
+        beachHeight: 0.004
+        beachMaxSlope: 12
+        waterBareEnabled: 1
+        bareLayer: 2
+        lakeBareMetres: 6.5
+        riverBareMetres: 4
+        oceanBareMetres: 13.5
+        snowEnabled: 1
+        snowLayer: 4
+        snowLine: 0.72
+        snowBlend: 0.09
+        snowMaxSlope: 42
+        snowSlopeBlend: 9
+        snowAlbedo: {fileID: 2800000, guid: c48ec028d0ef1624cb256b4e0af6b7ab, type: 3}
+        snowNormal: {fileID: 2800000, guid: 5735c59be16a5d34489e0a0b41f9e0ab, type: 3}
+        snowAO: {fileID: 2800000, guid: 4eaa2d47b3b6eab4687f3fcacf0dece3, type: 3}
+        snowTint: {r: 0.92, g: 0.94, b: 0.97, a: 1}
+        snowTileSize: {x: 10, y: 10}
+        snowSmoothness: 0.1
+        overrideLayer: 5
+        layerTextures: []
