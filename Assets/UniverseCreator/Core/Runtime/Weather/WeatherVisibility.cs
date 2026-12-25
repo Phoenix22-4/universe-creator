@@ -101,4 +101,113 @@ namespace UniverseCreator.Weather
             return CombineMetres(fog, precip);
         }
     }
+
+    /// <summary>The six GWTS L-02 weather conditions the lighting and sky preview can show.</summary>
+    public enum WeatherCondition
+    {
+        Clear = 0,
+        PartlyCloudy = 1,
+        Overcast = 2,
+        Rain = 3,
+        Thunderstorm = 4,
+        Fog = 5
+    }
+
+    /// <summary>Target cloud, rain, fog, wind and humidity values for one weather condition.</summary>
+    public struct WeatherConditionTargets
+    {
+        public float cloudCover;       // 0..1 combined sky cover
+        public float rainRateMmH;      // mm/h
+        public float fogDensity;       // Unity ExponentialSquared density
+        public float windSpeed;        // m/s
+        public float windAzimuth;      // degrees clockwise from north
+        public float relativeHumidity; // 0..1
+    }
+
+    /// <summary>
+    /// GWTS L-02 weather-condition table: Koschmieder visibility, ExponentialSquared fog
+    /// density, cloud cover, rain rate, wind and humidity for each condition. This is the
+    /// one home for the condition targets; the lighting controller and the day-cycle
+    /// preview read them and own no second table.
+    /// </summary>
+    public static class WeatherConditions
+    {
+        /// <summary>Koschmieder visibility in km from a Unity ExponentialSquared fog density (d = 0.0019778 / V).</summary>
+        public static float VisibilityFromFogKm(float fogDensity)
+        {
+            return fogDensity <= 1e-9f ? 1000f : AtmoConstants.KoschmiederConstant / fogDensity;
+        }
+
+        /// <summary>Unity ExponentialSquared fog density from Koschmieder visibility in km.</summary>
+        public static float FogFromVisibilityKm(float visibilityKm)
+        {
+            return visibilityKm <= 1e-4f ? 1f : AtmoConstants.KoschmiederConstant / visibilityKm;
+        }
+
+        /// <summary>Beaufort force 0..12 from wind speed in m/s.</summary>
+        public static int BeaufortForce(float speedMs)
+        {
+            float v = Mathf.Max(0f, speedMs);
+            if (v < 0.3f) return 0;
+            if (v < 1.6f) return 1;
+            if (v < 3.4f) return 2;
+            if (v < 5.5f) return 3;
+            if (v < 8.0f) return 4;
+            if (v < 10.8f) return 5;
+            if (v < 13.9f) return 6;
+            if (v < 17.2f) return 7;
+            if (v < 20.8f) return 8;
+            if (v < 24.5f) return 9;
+            if (v < 28.5f) return 10;
+            if (v < 32.7f) return 11;
+            return 12;
+        }
+
+        /// <summary>
+        /// Targets for one condition. Koschmieder visibility per condition, converted to
+        /// Unity ExponentialSquared density d = 0.0019778 / V(km): clear 45 km, partly
+        /// cloudy 28 km, overcast 16 km, rain 8 km, thunderstorm 3 km, fog 0.5 km.
+        /// </summary>
+        public static WeatherConditionTargets Targets(WeatherCondition state)
+        {
+            WeatherConditionTargets t = new WeatherConditionTargets();
+            switch (state)
+            {
+                case WeatherCondition.Clear: t.cloudCover = 0.05f; t.rainRateMmH = 0f; t.fogDensity = 0.000044f; t.windSpeed = 3f; t.windAzimuth = 45f; t.relativeHumidity = 0.55f; break;
+                case WeatherCondition.PartlyCloudy: t.cloudCover = 0.35f; t.rainRateMmH = 0f; t.fogDensity = 0.000071f; t.windSpeed = 5f; t.windAzimuth = 45f; t.relativeHumidity = 0.65f; break;
+                case WeatherCondition.Overcast: t.cloudCover = 0.85f; t.rainRateMmH = 0f; t.fogDensity = 0.000124f; t.windSpeed = 7f; t.windAzimuth = 60f; t.relativeHumidity = 0.75f; break;
+                case WeatherCondition.Rain: t.cloudCover = 0.92f; t.rainRateMmH = 3f; t.fogDensity = 0.000247f; t.windSpeed = 9f; t.windAzimuth = 70f; t.relativeHumidity = 0.98f; break;
+                case WeatherCondition.Thunderstorm: t.cloudCover = 1.0f; t.rainRateMmH = 25f; t.fogDensity = 0.00066f; t.windSpeed = 16f; t.windAzimuth = 80f; t.relativeHumidity = 1.0f; break;
+                case WeatherCondition.Fog: t.cloudCover = 0.25f; t.rainRateMmH = 0f; t.fogDensity = 0.00396f; t.windSpeed = 1.2f; t.windAzimuth = 45f; t.relativeHumidity = 1.0f; break;
+            }
+            return t;
+        }
+
+        /// <summary>Display name of a condition.</summary>
+        public static string Label(WeatherCondition state)
+        {
+            switch (state)
+            {
+                case WeatherCondition.Clear: return "Clear";
+                case WeatherCondition.PartlyCloudy: return "Partly cloudy";
+                case WeatherCondition.Overcast: return "Overcast";
+                case WeatherCondition.Rain: return "Rain";
+                case WeatherCondition.Thunderstorm: return "Thunderstorm";
+                case WeatherCondition.Fog: return "Fog";
+            }
+            return state.ToString();
+        }
+
+        /// <summary>Nearest condition for the current resolved weather, used by the preview and HUD.</summary>
+        public static WeatherCondition Classify(in WeatherState w)
+        {
+            float rain = Mathf.Max(0f, w.precipitationMmPerHour);
+            if (w.lightningActivity > 0.25f || rain >= 12f) return WeatherCondition.Thunderstorm;
+            if (rain >= 0.8f) return WeatherCondition.Rain;
+            if (w.fogDensity >= 0.0015f) return WeatherCondition.Fog;
+            if (w.cloudCover >= 0.7f) return WeatherCondition.Overcast;
+            if (w.cloudCover >= 0.2f) return WeatherCondition.PartlyCloudy;
+            return WeatherCondition.Clear;
+        }
+    }
 }

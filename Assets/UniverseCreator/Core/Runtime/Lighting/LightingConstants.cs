@@ -77,6 +77,14 @@ namespace UniverseCreator.TerrainSystem.Lighting
         public const float TwilightSunKelvin = 1800f;
         public const float DaylightSunKelvin = 6500f;
 
+        // ---- GWTS L-01/L-02 reference values (shared by SkyModel) -------------
+        // Solar constant at 1 AU (W/m2) and overhead sun colour temperature (K). The
+        // Koschmieder constant is owned by the weather layer (AtmoConstants) and
+        // re-exported here so lighting code reads it without a second definition.
+        public const double SolarConstantWm2 = 1361.0;
+        public const float NoonKelvin = 5800f;
+        public const float KoschmiederConstant = UniverseCreator.Weather.AtmoConstants.KoschmiederConstant;
+
         // The ramp is keyed on elevation: fully twilight at the floor, fully
         // daylight one span above it. floor + span = +24 deg matches the height a
         // clear midday sun reaches at temperate latitudes.

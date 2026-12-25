@@ -1250,6 +1250,39 @@ namespace UniverseCreator.TerrainSystem
         public static Material TileMaterial(UniverseCreatorObject settings)
             => settings.terrainMaterial != null ? settings.terrainMaterial : FallbackMaterial();
 
+        /// <summary>
+        /// World First: the material saved WITH the scene. The fallback material is
+        /// HideAndDontSave, so a tile that uses it loses its material on reopen
+        /// (m_MaterialTemplate: {fileID: 0}). This saves the same fallback as a project
+        /// asset once, reuses it on every later build, and stores it on the world when the
+        /// world has none so normal chunk builds share it too.
+        /// </summary>
+        public static Material SavedTileMaterial(UniverseCreatorObject settings)
+        {
+            if (settings == null) return FallbackMaterial();
+            if (settings.terrainMaterial != null) return settings.terrainMaterial;
+#if UNITY_EDITOR
+            const string path = "Assets/UniverseCreatorGenerated/Materials/UC_DefaultTerrain.mat";
+            Material saved = UnityEditor.AssetDatabase.LoadAssetAtPath<Material>(path);
+            if (saved == null)
+            {
+                Material source = FallbackMaterial();
+                if (source == null) return null;
+                UCGeneratedAssets.EnsureFolder("Assets/UniverseCreatorGenerated/Materials");
+                saved = new Material(source.shader) { name = "UC_DefaultTerrain" };
+                saved.enableInstancing = source.enableInstancing;
+                saved.hideFlags = HideFlags.None;
+                UnityEditor.AssetDatabase.CreateAsset(saved, path);
+                UnityEditor.AssetDatabase.SaveAssets();
+            }
+            settings.terrainMaterial = saved;
+            UnityEditor.EditorUtility.SetDirty(settings);
+            return saved;
+#else
+            return FallbackMaterial();
+#endif
+        }
+
         private static void ApplyLayers(TerrainData data, UniverseCreatorObject settings, OutputBag outputs)
         {
             if (data == null || settings == null) return;

@@ -55,7 +55,9 @@ namespace UniverseCreator.Nodes.Biome
 
             Vector2 pixelSize = m.PixelSize;
 
-            for (int z = 0; z < m.rect.size.z; z++)
+            int resX = m.rect.size.x;
+            WorldParallel.Rows(WorldFirstContext.Spacing > 0f, m.rect.size.z,
+                () => stop != null && stop.StopRequested, z =>
             {
                 if (stop != null && stop.StopRequested) return;
 
@@ -84,7 +86,7 @@ namespace UniverseCreator.Nodes.Biome
 
                     m.arr[i] = InterpolationMath.Clamp01(temp);
                 }
-            }
+            });
         }
     }
 }

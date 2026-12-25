@@ -47,7 +47,6 @@ namespace UniverseCreator.Nodes.Biome
         {
             int w = m.rect.size.x;
             int h = m.rect.size.z;
-
             // Snapshot the elevation before we overwrite it with moisture.
             float[] elevation = new float[m.arr.Length];
             System.Array.Copy(m.arr, elevation, m.arr.Length);
@@ -61,14 +60,21 @@ namespace UniverseCreator.Nodes.Biome
             // Step back along the wind vector to find where the air came from.
             float upwindX = -Mathf.Sin(rad) * Mathf.Max(0f, rainShadowDistance);
             float upwindZ = -Mathf.Cos(rad) * Mathf.Max(0f, rainShadowDistance);
+            // Resolve the rain-shadow offset once; the row loop reads only.
+            int upwindXi = Mathf.RoundToInt(upwindX);
+            int upwindZi = Mathf.RoundToInt(upwindZ);
 
             Vector2 pixelSize = m.PixelSize;
+            float worldX = m.worldPos.x, worldZ = m.worldPos.z;
 
-            for (int z = 0; z < h; z++)
+            WorldParallel.Rows(WorldFirstContext.Spacing > 0f, h,
+                () => stop != null && stop.StopRequested, z =>
             {
                 if (stop != null && stop.StopRequested) return;
 
                 int rowStart = z * w;
+                float wz = worldZ + z * pixelSize.y;
+                int uz = Mathf.Clamp(z + upwindZi, 0, h - 1) * w;
 
                 for (int x = 0; x < w; x++)
                 {
@@ -84,25 +90,23 @@ namespace UniverseCreator.Nodes.Biome
                     // dropped its moisture climbing it.
                     if (rainShadowStrength > 1e-5f)
                     {
-                        int ux = Mathf.Clamp(x + Mathf.RoundToInt(upwindX), 0, w - 1);
-                        int uz = Mathf.Clamp(z + Mathf.RoundToInt(upwindZ), 0, h - 1);
+                        int ux = Mathf.Clamp(x + upwindXi, 0, w - 1);
 
-                        float upwindElev = elevation[uz * w + ux];
+                        float upwindElev = elevation[uz + ux];
                         float barrier = Mathf.Max(0f, upwindElev - elev);
                         moisture -= barrier * rainShadowStrength;
                     }
 
                     if (noiseStrength > 1e-5f)
                     {
-                        float wx = m.worldPos.x + x * pixelSize.x;
-                        float wz = m.worldPos.z + z * pixelSize.y;
+                        float wx = worldX + x * pixelSize.x;
                         float n = noise.Fractal(wx, wz, safeNoiseSize, 4, 0.5f, 0f, NoiseType.Perlin);
                         moisture += (n - 0.5f) * 2f * noiseStrength;
                     }
 
                     m.arr[i] = InterpolationMath.Clamp01(moisture);
                 }
-            }
+            });
         }
     }
 }

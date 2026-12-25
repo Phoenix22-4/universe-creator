@@ -101,6 +101,11 @@ namespace UniverseCreator.Editor.Windows
 
                 // A tiny tile first. It shows how wide a border each node needs, so the big tile
                 // computes each node once instead of once per border width.
+                // UC_WORLDFIRST_SKIP_PROBE=1 skips it for testing; margins are then learned from
+                // the big tile itself (slower, still correct).
+                double probeSeconds = 0;
+                if (Environment.GetEnvironmentVariable("UC_WORLDFIRST_SKIP_PROBE") != "1")
+                {
                 status = "Measuring borders...";
                 Repaint();
                 const int probeSamples = 65;
@@ -118,8 +123,14 @@ namespace UniverseCreator.Editor.Windows
                     await world.GenerationScheduler.RunWorkerAsync(run, 1, stop,
                         () => new GraphEvaluator(graph).Evaluate(probe, stop));
                 }
-                finally { probe.ReleaseProductMemory(); }
+                finally
+                {
+                    probe.ReleaseGenerationInputs();
+                    probe.ReleaseProductMemory();
+                }
+                probeSeconds = clock.Elapsed.TotalSeconds;
                 if (stop.StopRequested) { status = "Cancelled."; return; }
+                }
 
                 status = "Building one " + samples + " x " + samples + " grid. This can take minutes.";
                 Repaint();
@@ -129,9 +140,11 @@ namespace UniverseCreator.Editor.Windows
                 if (tile.outputs.heightmap == null)
                     throw new InvalidOperationException("The graph produced no height map. See the Console.");
                 double evaluateSeconds = clock.Elapsed.TotalSeconds;
+                double tileSeconds = evaluateSeconds - probeSeconds;
 
                 string folder = SaveTiles(tile, n, chunk, origin, settings.maxHeightMeters);
-                status = "Done: " + n * n + " tiles. Graph " + evaluateSeconds.ToString("F1") + " s, total " +
+                status = "Done: " + n * n + " tiles. Graph " + evaluateSeconds.ToString("F1") + " s (probe " +
+                         probeSeconds.ToString("F1") + " s, tile " + tileSeconds.ToString("F1") + " s), total " +
                          clock.Elapsed.TotalSeconds.ToString("F1") + " s. Saved in " + folder +
                          ". Hide the old chunk terrains to compare.";
                 Debug.Log("[UC World First] " + status);
@@ -144,9 +157,9 @@ namespace UniverseCreator.Editor.Windows
             finally
             {
                 WorldFirstContext.Spacing = 0f;
-                if (tile != null) tile.ReleaseProductMemory();
-                drainage?.Dispose();
-                snapshot?.Release();
+                if (tile != null) { tile.ReleaseProductMemory(); tile = null; }
+                drainage?.Dispose(); drainage = null;
+                snapshot?.Release(); snapshot = null;
                 building = false;
                 Repaint();
             }
@@ -158,12 +171,21 @@ namespace UniverseCreator.Editor.Windows
             float[,,] splat = tile.outputs.splatmap;
             List<SplatLayerTexture> described = tile.outputs.splatLayerTextures;
 
-            string folder = "Assets/UniverseCreatorGenerated/WorldFirst/" + DateTime.Now.ToString("yyyyMMdd_HHmmss");
-            System.IO.Directory.CreateDirectory(folder);
-            AssetDatabase.Refresh();
+            string stamp = DateTime.Now.ToString("yyyyMMdd_HHmmss");
+            string folder = "Assets/UniverseCreatorGenerated/WorldFirst/" + stamp;
+            // Register the folder through the AssetDatabase instead of a full Refresh: a refresh here
+            // re-imports the whole project while the 2561 x 2561 grid is still in memory.
+            if (AssetDatabase.IsValidFolder("Assets/UniverseCreatorGenerated/WorldFirst"))
+                AssetDatabase.CreateFolder("Assets/UniverseCreatorGenerated/WorldFirst", stamp);
+            else
+            {
+                System.IO.Directory.CreateDirectory(folder);
+                AssetDatabase.Refresh();
+            }
 
             var root = new GameObject("UC World First " + n + "x" + n);
             Undo.RegisterCreatedObjectUndo(root, "Build World First");
+            root.AddComponent<UCTerrainNeighborLink>();
             var terrains = new Terrain[n, n];
             int step = tileSamples - 1;
 
@@ -189,7 +211,7 @@ namespace UniverseCreator.Editor.Windows
                     go.transform.SetParent(root.transform);
                     go.transform.position = new Vector3(origin.x + tx * chunk, origin.y, origin.z + tz * chunk);
                     terrains[tx, tz] = go.GetComponent<Terrain>();
-                    terrains[tx, tz].materialTemplate = TerrainBuilder.TileMaterial(world);
+                    terrains[tx, tz].materialTemplate = TerrainBuilder.SavedTileMaterial(world);
                     // Saved with the scene, unlike SetNeighbors, so tiles reconnect after reopening.
                     terrains[tx, tz].groupingID = root.name.GetHashCode() & 0x7fffffff;
                     terrains[tx, tz].allowAutoConnect = true;

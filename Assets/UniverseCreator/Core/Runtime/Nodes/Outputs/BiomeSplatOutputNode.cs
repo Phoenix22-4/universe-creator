@@ -486,9 +486,9 @@ namespace UniverseCreator.Nodes.Outputs
 
             float[,,] splat = new float[h, w, layers];
 
-            // One scratch row of weights, reused per pixel. Allocating per pixel on
-            // a 1025 grid is a million throwaway arrays per chunk.
-            float[] acc = new float[layers];
+            // Scratch weights: one row per worker, allocated inside the row body so Build
+            // World First rows never share it. Allocating per pixel on a 1025 grid is a
+            // million throwaway arrays per chunk.
 
             float power = Finite(contrast) ? Mathf.Max(0.05f, contrast) : 1f; // UC biome repair: malformed serialized contrast must not produce NaN alphamaps.
 
@@ -544,11 +544,13 @@ namespace UniverseCreator.Nodes.Outputs
             Noise biomeWarp = (biome != null && biomeBlendNoise > 0.001f) ? new Noise(917) : null;
             float warpSize = Mathf.Max(1f, biomeBlendNoiseScaleM);
 
-            for (int z = 0; z < h; z++)
+            WorldParallel.Rows(WorldFirstContext.Spacing > 0f, h,
+                () => stop != null && stop.StopRequested, z =>
             {
                 if (stop != null && stop.StopRequested) return;
 
                 int rowStart = z * w;
+                float[] acc = new float[layers];
 
                 for (int x = 0; x < w; x++)
                 {
@@ -742,7 +744,8 @@ namespace UniverseCreator.Nodes.Outputs
                     double inv = 1.0 / sum;
                     for (int L = 0; L < layers; L++) splat[z, x, L] = (float)(acc[L] * inv);
                 }
-            }
+            });
+            if (stop != null && stop.StopRequested) return;
 
             tile.outputs.splatmap = splat;
             EmitLayerTextures(tile);

@@ -8,6 +8,7 @@ using UnityEditor.SceneManagement;
 using UnityEngine.SceneManagement;
 using UniverseCreator.TerrainSystem;
 using UniverseCreator.TerrainSystem.Lighting;
+using UniverseCreator.Weather;
 #if UC_URP
 using UnityEngine.Rendering.Universal;
 #endif
@@ -484,5 +485,141 @@ namespace UniverseCreator.Editor.Diagnostics
                 if (material != null) UnityEngine.Object.DestroyImmediate(material);
             }
         }
+
+#if UC_URP
+        /// <summary>
+        /// GWTS L-01/L-02 lighting acceptance: renders the production URP skybox through the real
+        /// UCLightingSystemManager at noon, dawn, dusk and night (clear), plus an overcast and a fog
+        /// condition, saving PNG captures beside the isolated project settings for visual comparison.
+        /// </summary>
+        /// <exception cref="InvalidOperationException">Called outside isolated batch mode.</exception>
+        public static void RunLightingRenderBatch()
+        {
+            if (!Application.isBatchMode) throw new InvalidOperationException("Lighting render acceptance requires isolated batch mode.");
+            checks = 0; failures.Clear();
+            try { TestLightingDayCycleRenders(); }
+            catch (Exception error) { Check(false, "UC lighting render exception: " + error); }
+            Console.WriteLine(Report(failures.Count == 0));
+            EditorApplication.Exit(failures.Count == 0 ? 0 : 1);
+        }
+
+        private static void TestLightingDayCycleRenders()
+        {
+            const int width = 640, height = 360;
+            RenderTexture incoming = RenderTexture.active;
+            var target = new RenderTexture(width, height, 24, RenderTextureFormat.ARGBFloat, RenderTextureReadWrite.Linear);
+            var pixels = new Texture2D(width, height, TextureFormat.RGBAFloat, false, true);
+            var screenshot = new Texture2D(width, height, TextureFormat.RGB24, false);
+            var root = new GameObject("UC lighting day cycle render fixture"); root.SetActive(false);
+            try
+            {
+                if (SystemInfo.graphicsDeviceType == GraphicsDeviceType.Null)
+                    throw new InvalidOperationException("Lighting render acceptance needs a graphics backend.");
+                var world = root.AddComponent<UniverseCreatorObject>(); world.enabled = false; world.autoRegenerate = false;
+                var weather = root.AddComponent<UCWeatherSystemManager>(); weather.enabled = false;
+                weather.latitudeDeg = 40f; weather.longitudeDeg = weather.standardMeridianDeg = 0f;
+                weather.cloudCoverage = weather.fogDensity = 0f;
+                var lighting = root.AddComponent<UCLightingSystemManager>(); lighting.enabled = false;
+                lighting.settings.exposureMode = ExposureMode.Physical;
+                var camera = root.AddComponent<Camera>(); camera.enabled = false;
+                root.SetActive(true);
+                camera.orthographic = false;
+                camera.transform.SetPositionAndRotation(new Vector3(0f, 120f, 0f), Quaternion.Euler(-12f, 0f, 0f));
+                camera.clearFlags = CameraClearFlags.Skybox;
+                camera.fieldOfView = 60f;
+                camera.nearClipPlane = 0.3f;
+                camera.farClipPlane = 1000f;
+                camera.allowHDR = true;
+                if (!target.Create()) throw new InvalidOperationException("Lighting render target allocation failed.");
+                var request = new UniversalRenderPipeline.SingleCameraRequest { destination = target };
+                Color[] Capture()
+                {
+                    if (!RenderPipeline.SupportsRenderRequest(camera, request))
+                        throw new InvalidOperationException("The lighting render pipeline became unavailable.");
+                    RenderPipeline.SubmitRenderRequest(camera, request);
+                    RenderTexture.active = target;
+                    pixels.ReadPixels(new Rect(0, 0, width, height), 0, 0, false);
+                    pixels.Apply(false, false);
+                    return pixels.GetPixels();
+                }
+                void Save(Color[] image, string name)
+                {
+                    for (int i = 0; i < image.Length; i++)
+                    {
+                        Color color = image[i];
+                        image[i] = QualitySettings.activeColorSpace == ColorSpace.Linear ? color.gamma : color;
+                    }
+                    screenshot.SetPixels(image);
+                    screenshot.Apply(false, false);
+                    string path = System.IO.Path.Combine(System.IO.Path.GetDirectoryName(Application.dataPath), name + ".png");
+                    System.IO.File.WriteAllBytes(path, screenshot.EncodeToPNG());
+                    Console.WriteLine("UC_LIGHTING_RENDER " + path);
+                }
+                float Luminance(Color color) => 0.2126f * color.r + 0.7152f * color.g + 0.0722f * color.b;
+                float noonLum = 0f, nightLum = 0f;
+                foreach (var entry in new[] { ("noon", 12f), ("dawn", 5.9f), ("dusk", 18.1f), ("night", 0f) })
+                {
+                    weather.cloudCoverage = weather.fogDensity = 0f;
+                    weather.SetCalendarTime(3000, 80, entry.Item2);
+                    var sample = weather.SampleEnvironmentAt(Vector3.zero);
+                    lighting.ResetEnvironmentLighting();
+                    if (!lighting.BeginSampleLighting(camera, sample, out var previous, out float exposure))
+                        throw new InvalidOperationException("Lighting render camera was not admitted at " + entry.Item1 + ".");
+                    try
+                    {
+                        Color[] image = Capture();
+                        Color top = image[width * (height - 24) + width / 2];
+                        Color mid = image[width * (height / 2) + width / 2];
+                        float lum = Luminance(top);
+                        Console.WriteLine($"UC_LIGHTING_RENDER_STEP {entry.Item1} hour={entry.Item2:F2} elev={sample.Clock.elevationDeg:F2} " +
+                            $"exposure={exposure:F4} top={top:F4} mid={mid:F4} lum={lum:F4}");
+                        Check(IsFinite(top.r) && IsFinite(top.g) && IsFinite(top.b), "Lighting render is finite at " + entry.Item1 + ".");
+                        if (entry.Item1 == "noon") noonLum = lum;
+                        if (entry.Item1 == "night") nightLum = lum;
+                        if (entry.Item1 == "noon")
+                            Check(top.b > top.r && lum > 0.05f, "Lighting render noon sky is blue and bright.");
+                        if (entry.Item1 == "night")
+                            Check(lum < 0.05f && lum < noonLum * 0.5f, "Lighting render night sky is dark.");
+                        if (entry.Item1 == "dawn" || entry.Item1 == "dusk")
+                            Check(top.r > top.b * 0.5f, "Lighting render " + entry.Item1 + " horizon keeps warm light.");
+                        Save(image, "LightingRender-" + entry.Item1);
+                    }
+                    finally { UCLightingSystemManager.RestoreSampleLighting(previous); }
+                }
+                Check(noonLum > nightLum * 2f, "Lighting render noon is brighter than night.");
+                // GWTS L-02 weather conditions: overcast and fog sky captures through the same driver.
+                foreach (var condition in new[] { WeatherCondition.Overcast, WeatherCondition.Fog })
+                {
+                    WeatherConditionTargets targets = WeatherConditions.Targets(condition);
+                    weather.cloudCoverage = targets.cloudCover;
+                    weather.fogDensity = targets.fogDensity;
+                    weather.SetCalendarTime(3000, 80, 12f);
+                    var sample = weather.SampleEnvironmentAt(Vector3.zero);
+                    lighting.ResetEnvironmentLighting();
+                    if (!lighting.BeginSampleLighting(camera, sample, out var previous, out float exposure))
+                        throw new InvalidOperationException("Lighting render camera was not admitted for " + condition + ".");
+                    try
+                    {
+                        Color[] image = Capture();
+                        Color top = image[width * (height - 24) + width / 2];
+                        Console.WriteLine($"UC_LIGHTING_RENDER_STEP {condition} cloud={targets.cloudCover:F2} fog={targets.fogDensity:F5} " +
+                            $"exposure={exposure:F4} top={top:F4}");
+                        Check(IsFinite(top.r) && IsFinite(top.g) && IsFinite(top.b), "Lighting render is finite for " + condition + ".");
+                        Save(image, "LightingRender-" + condition);
+                    }
+                    finally { UCLightingSystemManager.RestoreSampleLighting(previous); }
+                }
+            }
+            finally
+            {
+                RenderTexture.active = incoming;
+                target.Release();
+                UnityEngine.Object.DestroyImmediate(target);
+                UnityEngine.Object.DestroyImmediate(pixels);
+                UnityEngine.Object.DestroyImmediate(screenshot);
+                UnityEngine.Object.DestroyImmediate(root);
+            }
+        }
+#endif
     }
 }

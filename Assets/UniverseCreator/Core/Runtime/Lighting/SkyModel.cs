@@ -66,6 +66,130 @@ namespace UniverseCreator.TerrainSystem.Lighting
         }
 
         /// <summary>
+        /// GWTS L-01 solar irradiance: direct normal irradiance on the ground in W/m2
+        /// (Meinel formula with orbital eccentricity). Shared by the colour-temperature
+        /// ramp and the weather-condition preview; brightness in the lighting pipeline
+        /// stays metered in lux by SunIlluminanceLux.
+        /// </summary>
+        public static float DirectNormalIrradianceWm2(float elevationDeg, float dayOfYear)
+        {
+            if (elevationDeg <= 0f) return 0f;
+            // Kasten-Young relative air mass (clamped to the zenith path).
+            float a = Mathf.Clamp(elevationDeg, 0.1f, 90f);
+            float m = Mathf.Clamp(1f / (Mathf.Sin(a * Mathf.Deg2Rad) + 0.50572f * Mathf.Pow(a + 6.07995f, -1.6364f)), 1f, 38f);
+            double e = LightingConstants.SolarConstantWm2 * System.Math.Pow(0.7, System.Math.Pow(m, 0.678)) *
+                       (1.0 + 0.033 * System.Math.Cos(360.0 * dayOfYear / 365.0 * System.Math.PI / 180.0));
+            return (float)System.Math.Max(0.0, e);
+        }
+
+        /// <summary>
+        /// GWTS L-01 colour temperature of direct sunlight in kelvin: 5800 K overhead
+        /// falling to 2200 K at the horizon as the beam's path through the air lengthens.
+        /// </summary>
+        public static float SunColourTemperature(float elevationDeg)
+        {
+            float s = Smooth(30f, 0f, elevationDeg); // 0 high sun .. 1 at horizon
+            return Mathf.Clamp(LightingConstants.NoonKelvin - 3600f * s, 2200f, LightingConstants.NoonKelvin);
+        }
+
+        /// <summary>
+        /// GWTS L-01 blackbody sun colour in linear RGB from a colour temperature in
+        /// kelvin (Tanner Helland fit, luminance-normalised to 5800 K). The hue is the
+        /// GWTS warm-at-low-sun ramp; brightness is still owned by photometry.
+        /// </summary>
+        public static Color TemperatureToRGB(float kelvin)
+        {
+            float k = Mathf.Clamp(kelvin, 1000f, 40000f) / 100f;
+            float r, g, b;
+            if (k <= 66f)
+            {
+                r = 255f;
+                g = 99.4708025861f * Mathf.Log(k) - 161.1195681661f;
+                b = k <= 19f ? 0f : 138.5177312231f * Mathf.Log(k - 10f) - 305.0447927307f;
+            }
+            else
+            {
+                r = 329.698727446f * Mathf.Pow(k - 60f, -0.1332047592f);
+                g = 288.1221695283f * Mathf.Pow(k - 60f, -0.0755148492f);
+                b = 255f;
+            }
+            Color c = new Color(Mathf.Clamp01(r / 255f), Mathf.Clamp01(g / 255f), Mathf.Clamp01(b / 255f), 1f);
+            const float lumNoon = 0.2126f + 0.7152f * 0.9522f + 0.0722f * 0.9067f; // at 5800 K
+            float lum = 0.2126f * c.r + 0.7152f * c.g + 0.0722f * c.b;
+            if (lum > 0.0001f)
+            {
+                float scale = Mathf.Clamp(lumNoon / lum, 0.5f, 2.5f);
+                c.r = Mathf.Clamp01(c.r * scale);
+                c.g = Mathf.Clamp01(c.g * scale);
+                c.b = Mathf.Clamp01(c.b * scale);
+            }
+            return c;
+        }
+
+        /// <summary>GWTS L-01 warm sun tint: colour temperature ramp plus a small red push in the last 12 degrees.</summary>
+        public static Color SunTint(float elevationDeg)
+        {
+            Color c = TemperatureToRGB(SunColourTemperature(elevationDeg));
+            float warm = Smooth(12f, 0f, elevationDeg);
+            c.r = Mathf.Clamp01(c.r + 0.04f * warm);
+            c.a = 1f;
+            return c;
+        }
+
+        /// <summary>
+        /// Transmitted sun spectrum for the lighting pipeline: the GWTS colour-temperature
+        /// ramp (5800 K overhead to 2200 K at the horizon) reddened further by the shared
+        /// atmospheric extinction along the air mass. Brightness is owned by lux metering.
+        /// </summary>
+        public static Color SunSpectrumLinear(float elevationDeg, float airMass, float turbidity)
+        {
+            Color body = Blackbody(SunColourTemperature(elevationDeg));
+            float m = Mathf.Max(0f, airMass) * Mathf.Max(0f, turbidity);
+            float warm = Smooth(12f, 0f, elevationDeg);
+            return new Color(
+                Mathf.Clamp01(body.r * Mathf.Exp(-LightingConstants.SunVisualExtinctionR * m) + 0.04f * warm),
+                body.g * Mathf.Exp(-LightingConstants.SunVisualExtinctionG * m),
+                body.b * Mathf.Exp(-LightingConstants.SunVisualExtinctionB * m), 1f);
+        }
+
+        /// <summary>
+        /// GWTS L-01 analytic Rayleigh + Mie sky gradient: zenith and horizon linear RGB
+        /// for a sun elevation, with night, twilight and day ramps. Used to give the sky
+        /// table the GWTS dawn/dusk colour shape while keeping physical luminance.
+        /// </summary>
+        public static void SkyColours(float elevationDeg, out Color zenith, out Color horizon)
+        {
+            Color nz = new Color(0.010f, 0.015f, 0.040f, 1f);
+            Color nh = new Color(0.030f, 0.040f, 0.070f, 1f);
+            Color sz = new Color(0.220f, 0.260f, 0.520f, 1f);
+            Color sh = new Color(0.950f, 0.550f, 0.300f, 1f);
+            Color dz = new Color(0.180f, 0.380f, 0.780f, 1f);
+            Color dh = new Color(0.620f, 0.740f, 0.880f, 1f);
+            if (elevationDeg < 0f)
+            {
+                float t = Smooth(-8f, 0f, elevationDeg);
+                zenith = Color.Lerp(nz, sz, t);
+                horizon = Color.Lerp(nh, sh, t);
+            }
+            else
+            {
+                float t = Smooth(0f, 18f, elevationDeg);
+                zenith = Color.Lerp(sz, dz, t);
+                horizon = Color.Lerp(sh, dh, t);
+            }
+        }
+
+        /// <summary>GWTS L-01 sky gradient along a view direction: horizon colour low, zenith colour overhead.</summary>
+        internal static Color SkyGradient(Vector3 viewDir, float sunElevationDeg)
+        {
+            Color z, h;
+            SkyColours(sunElevationDeg, out z, out h);
+            float el = Mathf.Asin(Mathf.Clamp(viewDir.normalized.y, 0f, 1f));
+            float t = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0f, 0.5f * Mathf.PI, el));
+            return Color.Lerp(h, z, t);
+        }
+
+        /// <summary>
         /// Linear-RGB transmitted daylight spectrum; atmospheric extinction warms
         /// and attenuates a low sun without independently warming its source twice.
         /// </summary>
@@ -406,6 +530,10 @@ namespace UniverseCreator.TerrainSystem.Lighting
             }
             return c;
         }
+
+        /// <summary>GWTS L-01 Smooth(e0, e1, x): 0 at e0, 1 at e1, smoothstep between (e0 may exceed e1).</summary>
+        private static float Smooth(float e0, float e1, float x) =>
+            Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(e0, e1, x));
 
         // The nine real L2 SH basis values for a unit direction; project and evaluate
         // share this one definition so a round trip is self-consistent.

@@ -122,5 +122,24 @@ namespace UniverseCreator.TerrainSystem.Lighting
             RenderSettings.ambientProbe =
                 BuildAmbientProbe(sunDir, turbidity, cloudCover01, groundAlbedo);
         }
+
+        /// <summary>
+        /// GWTS L-01 trilight ambient: sky (zenith), equator (horizon) and ground colours
+        /// from the sun's elevation, dimmed by cloud cover. Used for the Editor preview and
+        /// any non-URP fallback where the SH probe is not written.
+        /// </summary>
+        public static void AmbientTrilight(float sunElevationDeg, float cloudCover01,
+            out Color sky, out Color equator, out Color ground)
+        {
+            SkyModel.SkyColours(sunElevationDeg, out Color zenith, out Color horizon);
+            float cover = Mathf.Clamp01(cloudCover01);
+            float overcastFrac = LightingConstants.OvercastDayLux / LightingConstants.NoonClearSkyLux;
+            float dim = Mathf.Lerp(1f, overcastFrac, cover);
+            Color grey = new Color(0.5f, 0.5f, 0.5f, 1f);
+            sky = Color.Lerp(zenith, grey, cover * 0.7f) * dim;
+            equator = Color.Lerp(horizon, grey, cover * 0.7f) * dim;
+            ground = Color.Lerp(horizon, new Color(0.12f, 0.11f, 0.10f, 1f), 0.65f) * dim;
+            sky.a = equator.a = ground.a = 1f;
+        }
     }
 }

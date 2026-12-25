@@ -113,9 +113,10 @@ namespace UniverseCreator
             Matrix dst = src.Blank();
 
             // Horizontal pass.
-            for (int z = 0; z < sizeZ; z++)
+            Nodes.WorldParallel.Rows(Nodes.WorldFirstContext.Spacing > 0f, sizeZ,
+                () => stop != null && stop.StopRequested, z =>
             {
-                if (stop != null && stop.StopRequested) return null; // UC-T07-04: obsolete membership/preview work retires between rows.
+                if (stop != null && stop.StopRequested) return;
                 int rowStart = z * sizeX;
                 for (int x = 0; x < sizeX; x++)
                 {
@@ -133,12 +134,14 @@ namespace UniverseCreator
 
                     temp.arr[rowStart + x] = sum / weight;
                 }
-            }
+            });
+            if (stop != null && stop.StopRequested) return null; // UC-T07-04: do not publish a partly filtered plane.
 
             // Vertical pass.
-            for (int z = 0; z < sizeZ; z++)
+            Nodes.WorldParallel.Rows(Nodes.WorldFirstContext.Spacing > 0f, sizeZ,
+                () => stop != null && stop.StopRequested, z =>
             {
-                if (stop != null && stop.StopRequested) return null; // UC-T07-04: do not publish a partly filtered plane.
+                if (stop != null && stop.StopRequested) return;
                 for (int x = 0; x < sizeX; x++)
                 {
                     float sum = temp.arr[z * sizeX + x] * kernel[0];
@@ -155,7 +158,8 @@ namespace UniverseCreator
 
                     dst.arr[z * sizeX + x] = sum / weight;
                 }
-            }
+            });
+            if (stop != null && stop.StopRequested) return null; // UC-T07-04: do not publish a partly filtered plane.
 
             return dst;
         }

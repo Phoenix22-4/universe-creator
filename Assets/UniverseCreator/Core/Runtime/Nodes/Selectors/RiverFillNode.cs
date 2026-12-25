@@ -154,9 +154,18 @@ namespace UniverseCreator.Nodes.Selectors
             float chanMin = Mathf.Clamp01(channelThreshold);
             float soft = Mathf.Clamp01(shoreSoftness);
 
-            for (int i = 0; i < count && i < chunkSurface.Length; i++)
+            int n = Mathf.Min(count, chunkSurface.Length);
+            // v7 speed: one pixel per i, so rows are independent.
+            int w = dst.rect.size.x;
+            int h = n / Mathf.Max(1, w);
+            WorldParallel.Rows(WorldFirstContext.Spacing > 0f, h,
+                () => stop != null && stop.StopRequested, z =>
             {
-                if (stop != null && (i & 8191) == 0 && stop.StopRequested) return null;
+            int rowStart = z * w;
+            int rowEnd = Mathf.Min(n, rowStart + w);
+            for (int i = rowStart; i < rowEnd; i++)
+            {
+                if (stop != null && (i & 8191) == 0 && stop.StopRequested) return;
 
                 float channel = i < riverMask.arr.Length ? Mathf.Clamp01(riverMask.arr[i]) : 0f;
                 float ground = src.arr[i];
@@ -189,6 +198,8 @@ namespace UniverseCreator.Nodes.Selectors
 
                 dst.arr[i] = Mathf.Clamp01(InterpolationMath.SmoothStep(edge) * channel);
             }
+            });
+            if (stop != null && stop.StopRequested) return null;
 
             return dst;
         }

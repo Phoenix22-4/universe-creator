@@ -121,5 +121,13 @@ namespace UniverseCreator.TerrainSystem.Lighting
             float twilight = night * night;
             return twilight * twilight;
         }
+
+        /// <summary>
+        /// GWTS L-01 preview star fade: fully visible once the sun is 8 degrees below the
+        /// horizon, gone by 2 degrees above it. Used by the day-cycle window readout; the
+        /// rendered sky keeps the physical <see cref="Visibility"/> above.
+        /// </summary>
+        internal static float Opacity(float solarElevationDeg) =>
+            1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(-8f, 2f, solarElevationDeg));
     }
 }

@@ -172,5 +172,16 @@ namespace UniverseCreator.TerrainSystem.Lighting
             return AdaptEv100(currentEv100, targetEv100, deltaSeconds,
                 LightingConstants.LightAdaptationEvPerSec, LightingConstants.DarkAdaptationEvPerSec);
         }
+
+        /// <summary>
+        /// GWTS L-01 phone-readable exposure envelope in EV (0..1.4) over the day cycle:
+        /// 0 at noon, 1.4 at night, eased through sunrise and sunset. Preview/diagnostic
+        /// helper; the rendered pipeline still uses the physical EV100 above.
+        /// </summary>
+        public static float ExposureEV(float sunElevationDeg)
+        {
+            float t = Mathf.InverseLerp(45f, -18f, sunElevationDeg);
+            return 1.4f * Mathf.SmoothStep(0f, 1f, t);
+        }
     }
 }

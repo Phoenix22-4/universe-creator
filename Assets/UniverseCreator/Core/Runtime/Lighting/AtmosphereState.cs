@@ -132,7 +132,9 @@ namespace UniverseCreator.TerrainSystem.Lighting
             sunDir = SunMoonRig.DirectionToBody(clock.elevationDeg, clock.azimuthDeg);
             moonDir = SunMoonRig.DirectionToBody(clock.lunarElevationDeg, clock.lunarAzimuthDeg);
 
-            sunColor = SkyModel.SunColorLinear(clock.elevationDeg, clock.airMass, turbidity);
+            // GWTS L-01: the direct sun's colour temperature ramps 5800 K overhead to 2200 K
+            // at the horizon, then the shared extinction reddens the beam along the air mass.
+            sunColor = SkyModel.SunSpectrumLinear(clock.elevationDeg, clock.airMass, turbidity);
             sunIlluminanceLux = SkyModel.SunIlluminanceLux(
                 clock.elevationDeg, clock.airMass, turbidity, cloudCoverCombined01);
             moonIlluminanceLux = ExposureModel.MoonIlluminanceLux(

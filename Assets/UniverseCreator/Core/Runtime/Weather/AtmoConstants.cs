@@ -677,6 +677,9 @@ namespace UniverseCreator.Weather
         /// <summary>Falloff exponent of visibility with precipitation rate (V scales as rate^-this).</summary>
         public const float PrecipVisibilityRateExponent = 0.5f;
 
+        /// <summary>GWTS L-02 Koschmieder constant: Unity ExponentialSquared fog density d = 0.0019778 / V(km).</summary>
+        public const float KoschmiederConstant = 0.0019778f;
+
         // =====================================================================
         //  PRECIPITATION INTENSITY (section 7.4)
         //  Three mechanisms set the rain rate - orographic lift, frontal ascent

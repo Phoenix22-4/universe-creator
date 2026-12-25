@@ -232,18 +232,26 @@ namespace UniverseCreator.Nodes.Biome
         {
             if (outputIndex < 0 || outputIndex >= Outs.Length) throw new ArgumentOutOfRangeException(nameof(outputIndex));
             Matrix result = tile.CreateMatrix(); Vector2 spacing = result.PixelSize;
-            for (int z = 0; z < result.rect.size.z; z++)
+            int w = result.rect.size.x;
+            int h = result.rect.size.z;
+            float baseX = result.worldPos.x, baseZ = result.worldPos.z;
+            // v7 speed: each pixel is a pure read of the immutable baseline; rows run in parallel.
+            WorldParallel.Rows(WorldFirstContext.Spacing > 0f, h,
+                () => stop != null && stop.StopRequested, z =>
             {
-                if (stop != null && stop.StopRequested) return null;
-                for (int x = 0; x < result.rect.size.x; x++)
+                if (stop != null && stop.StopRequested) return;
+                float wz = baseZ + z * spacing.y;
+                int rowStart = z * w;
+                for (int x = 0; x < w; x++)
                 {
-                    var position = new Vector2(result.worldPos.x + x * spacing.x, result.worldPos.z + z * spacing.y);
+                    var position = new Vector2(baseX + x * spacing.x, wz);
                     var sample = captured != null ? captured.Sample(position, yearFraction) : new ClimateBaselineSample(15, 0.5f, Vector2.zero);
-                    result.arr[z * result.rect.size.x + x] = outputIndex == 0 ? Mathf.Clamp01((sample.TemperatureC + 20) / 60) :
+                    result.arr[rowStart + x] = outputIndex == 0 ? Mathf.Clamp01((sample.TemperatureC + 20) / 60) :
                         outputIndex == 1 ? sample.Moisture01 : outputIndex == 2 ? sample.Aridity01 :
                         0.5f + (outputIndex == 3 ? sample.WindMetresPerSecond.x : sample.WindMetresPerSecond.y) / 200;
                 }
-            }
+            });
+            if (stop != null && stop.StopRequested) return null;
             return result;
         }
     }

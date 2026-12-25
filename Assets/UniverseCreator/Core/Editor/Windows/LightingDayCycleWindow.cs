@@ -58,6 +58,11 @@ namespace UniverseCreator.Editor.Windows
         // it from the live clock, so the window opens on the world's own time.
         private float previewHour = -1f;
 
+        // GWTS L-02: which of the six weather conditions the preview strip is read
+        // under. The targets (cloud, fog, wind, humidity) come from the one condition
+        // table in WeatherConditions; this window owns no second copy.
+        private WeatherCondition previewCondition = WeatherCondition.Clear;
+
         /// <summary>The sun geometry and preview colours at one hour of the day.</summary>
         public struct SolarSample
         {
@@ -121,7 +126,30 @@ namespace UniverseCreator.Editor.Windows
             EditorGUILayout.Space(4f);
             DrawJumpButtons(clock);
             EditorGUILayout.Space(2f);
+            DrawConditionSelector();
+            EditorGUILayout.Space(2f);
             DrawReadout(clock, turbidity);
+        }
+
+        // GWTS L-02 condition picker: the preview strip is dimmed by the condition's
+        // cloud cover and the readout shows its Koschmieder visibility, wind force and
+        // humidity. Targets are read, never authored here.
+        private void DrawConditionSelector()
+        {
+            EditorGUILayout.BeginHorizontal();
+            EditorGUILayout.PrefixLabel("Weather condition");
+            previewCondition = (WeatherCondition)EditorGUILayout.EnumPopup(previewCondition);
+            EditorGUILayout.EndHorizontal();
+
+            WeatherConditionTargets t = WeatherConditions.Targets(previewCondition);
+            float visKm = WeatherConditions.VisibilityFromFogKm(t.fogDensity);
+            UCGroupedInspector.Readout("Condition targets",
+                WeatherConditions.Label(previewCondition) +
+                "  cloud " + (t.cloudCover * 100f).ToString("0") + "%" +
+                "  vis " + (visKm >= 10f ? visKm.ToString("0") + " km" : (visKm * 1000f).ToString("0") + " m"));
+            UCGroupedInspector.Readout("Wind / humidity",
+                t.windSpeed.ToString("0.0") + " m/s (Beaufort " + WeatherConditions.BeaufortForce(t.windSpeed) + ")" +
+                "  RH " + (t.relativeHumidity * 100f).ToString("0") + "%");
         }
 
         // =====================================================================
@@ -245,15 +273,22 @@ namespace UniverseCreator.Editor.Windows
 
             float bw = r.width / Samples;
             float skyH = r.height * 0.62f;
+            // GWTS L-02: the previewed condition's cloud cover greys and dims the sky
+            // swatch by the same overcast fraction the light uses.
+            float cover = WeatherConditions.Targets(previewCondition).cloudCover;
+            float dim = Mathf.Lerp(1f, LightingConstants.OvercastDayLux / LightingConstants.NoonClearSkyLux, cover);
+            Color grey = new Color(0.5f, 0.5f, 0.5f, 1f);
 
             for (int i = 0; i < Samples; i++)
             {
                 float hour = i + 0.5f; // the centre of the hour, not its edge
                 SolarSample s = SampleAt(clock, hour, turbidity);
+                Color skySwatch = Color.Lerp(s.skyColor, grey, cover * 0.7f) * dim;
+                skySwatch.a = 1f;
 
                 float x = r.x + i * bw;
                 float w = Mathf.Ceil(bw) + 1f; // overlap a pixel so no seam shows
-                EditorGUI.DrawRect(new Rect(x, r.y, w, skyH), s.skyColor);
+                EditorGUI.DrawRect(new Rect(x, r.y, w, skyH), skySwatch);
                 EditorGUI.DrawRect(new Rect(x, r.y + skyH, w, r.height - skyH), s.sunColor);
             }
 
@@ -323,6 +358,13 @@ namespace UniverseCreator.Editor.Windows
                 (s.elevationDeg > 0f ? "  (up)" : "  (down)"));
             UCGroupedInspector.Readout("Sun azimuth", s.azimuthDeg.ToString("0") + "°");
             UCGroupedInspector.Readout("Air mass", s.elevationDeg > 0f ? s.airMass.ToString("0.0") : "-");
+            // GWTS L-01 readouts: colour temperature of the sun, preview exposure envelope
+            // and star opacity, all from the lighting scripts that own them.
+            UCGroupedInspector.Readout("Sun colour temperature",
+                SkyModel.SunColourTemperature(Mathf.Max(s.elevationDeg, 0f)).ToString("0") + " K");
+            UCGroupedInspector.Readout("Preview exposure EV",
+                ExposureModel.ExposureEV(s.elevationDeg).ToString("0.00") + "   stars " +
+                (StarSky.Opacity(s.elevationDeg) * 100f).ToString("0") + "%");
 
             if (clock.IsPolarNight)
                 EditorGUILayout.HelpBox("Polar night: the sun does not rise on this day.", MessageType.None);
