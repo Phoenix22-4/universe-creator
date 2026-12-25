@@ -136,8 +136,21 @@ namespace UniverseCreator.Nodes
                 Matrix paddedSrc = mayMutate ? (Matrix)pulled : new Matrix((Matrix)pulled);
                 if (stop != null && stop.StopRequested) return null;
 
+                int fade = BorderFadeSamples(inputTile, paddedSrc);
+                float[] before = fade > 0 ? (float[])paddedSrc.arr.Clone() : null;
+                float[] beforeReference = fade > 0 && paddedSrc.trenchReference != null
+                    ? (float[])paddedSrc.trenchReference.arr.Clone() : null;
+
                 ModifyWithTrenchReference(paddedSrc, inputTile, stop);
                 if (stop != null && stop.StopRequested) return null;
+
+                if (before != null)
+                {
+                    int size = paddedSrc.rect.size.x, ring = -inputTile.rect.offset.x;
+                    ChunkBorderFade.Apply(paddedSrc.arr, before, size, ring, fade);
+                    if (beforeReference != null && paddedSrc.trenchReference != null)
+                        ChunkBorderFade.Apply(paddedSrc.trenchReference.arr, beforeReference, size, ring, fade);
+                }
                 if (padded == null) return paddedSrc;
 
                 Matrix result = TileWindows.Crop(paddedSrc, tile, margin);
@@ -145,6 +158,29 @@ namespace UniverseCreator.Nodes
                 return result;
             }
             finally { if (padded != null) tile.RetireMemoryView(padded); }
+        }
+
+        // Width of the fade in metres. Set UC_SEAM_FADE_METRES before starting Unity; 0 turns it off.
+        private static readonly float SeamFadeMetres = ReadSeamFadeMetres();
+
+        private static float ReadSeamFadeMetres()
+        {
+            string text = System.Environment.GetEnvironmentVariable("UC_SEAM_FADE_METRES");
+            return float.TryParse(text, System.Globalization.NumberStyles.Float,
+                System.Globalization.CultureInfo.InvariantCulture, out float metres) ? Mathf.Max(0f, metres) : 120f;
+        }
+
+        // Only erosion depends on which window it ran on, and only chunk windows have chunk borders.
+        private int BorderFadeSamples(TileData tile, Matrix matrix)
+        {
+            if (SeamFadeMetres <= 0f || WorldFirstContext.Spacing > 0f ||
+                !(this is Modifiers.DropletErosionNode || this is Modifiers.ThermalErosionNode ||
+                  this is Modifiers.GlacialCarveNode || this is Modifiers.CoastalErosionNode)) return 0;
+            int size = matrix.rect.size.x;
+            if (size < 2 || size != matrix.rect.size.z || tile.rect.offset.x > 0 ||
+                tile.rect.offset.x != tile.rect.offset.z || tile.worldSize.x >= tile.fullWorldSize.x) return 0;
+            float spacing = tile.worldSize.x / (size - 1);
+            return spacing > 0f ? Mathf.CeilToInt(SeamFadeMetres / spacing) : 0;
         }
 
         // UC-T03-02: one additional bounded modifier evaluation only for a river-bearing

@@ -955,7 +955,22 @@ namespace UniverseCreator.TerrainSystem
             WaterCarveRegistry.Register(this);
 
             if (buildTrigger == BuildTrigger.Automatic) Rebuild();
+#if UNITY_EDITOR
+            // Water meshes are not stored in the scene. Draw saved bodies again after reopening.
+            else UnityEditor.EditorApplication.delayCall += RestoreSavedSurface;
+#endif
         }
+
+#if UNITY_EDITOR
+        // Set once a surface has been shown, so a body that was never built stays unbuilt.
+        [SerializeField, HideInInspector] private bool surfaceWasBuilt;
+
+        private void RestoreSavedSurface()
+        {
+            if (this == null || !isActiveAndEnabled || surfaceObject != null) return;
+            if (surfaceWasBuilt || HydrologyGenerator.IsGeneratedBodyName(name)) RebuildSurface();
+        }
+#endif
 
         private void OnDisable()
         {
@@ -2841,6 +2856,9 @@ namespace UniverseCreator.TerrainSystem
             ClearNativeGeometry(reuseSurface);
 
             lastBuild = body;
+#if UNITY_EDITOR
+            if (!Application.isPlaying && !surfaceWasBuilt) { surfaceWasBuilt = true; UnityEditor.EditorUtility.SetDirty(this); }
+#endif
 
             if (!reuseSurface)
             {

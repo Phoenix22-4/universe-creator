@@ -39,9 +39,13 @@ namespace UniverseCreator.Nodes.Creators
             float originX = m.worldPos.x + worldOffset.x;
             float originZ = m.worldPos.z + worldOffset.y;
 
-            for (int z = 0; z < resZ; z++)
+            // Made once, not once per sample.
+            var octaveNoises = new Noise[iterations];
+            for (int o = 0; o < iterations; o++) octaveNoises[o] = o == 0 ? noise : noise.WithSubSeed(o * 7919);
+
+            WorldParallel.Rows(WorldFirstContext.Spacing > 0f, resZ,
+                () => stop != null && stop.StopRequested, z =>
             {
-                if (stop != null && stop.StopRequested) return;
 
                 float wz = originZ + z * mppZ;
                 int rowStart = z * resX;
@@ -58,7 +62,7 @@ namespace UniverseCreator.Nodes.Creators
                     for (int o = 0; o < iterations; o++)
                     {
                         // Sub-seeded octaves so cell lattices don't align at the origin.
-                        Noise octaveNoise = o == 0 ? noise : noise.WithSubSeed(o * 7919);
+                        Noise octaveNoise = octaveNoises[o];
                         sum += octaveNoise.Voronoi(wx * freq, wz * freq, uniformity, blend) * amp;
                         ampSum += amp;
                         amp *= detail;
@@ -68,7 +72,8 @@ namespace UniverseCreator.Nodes.Creators
                     float v = ampSum > 0f ? sum / ampSum : 0f;
                     m.arr[rowStart + x] = v * intensity + offset;
                 }
-            }
+            });
+            if (stop != null && stop.StopRequested) return;
         }
     }
 }

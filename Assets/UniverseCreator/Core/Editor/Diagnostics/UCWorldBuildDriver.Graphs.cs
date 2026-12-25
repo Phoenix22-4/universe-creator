@@ -167,18 +167,18 @@ namespace UniverseCreator.Editor.Diagnostics
             // 40 km2 (10 on 20 km; 3 minimum on 5 km). D41 lakes were 32 on 20 km and covered 122k solve
             // cells (46.8 km2): every valley floor became water and no drainage tree could run more than
             // 1.7 km to the coast. Fewer, smaller lakes leave the valleys to the rivers.
-            int targetLakes = Mathf.Max(3, Mathf.RoundToInt(km * km / 40f));
+            int targetLakes = Mathf.Max(3, Mathf.RoundToInt(km * km * 0.035f));
             var t11 = Add<HydrologyNode>(g, new Vector2(1540f, 420f));
-            t11.targetLakeCount = targetLakes; t11.generateOcean = true; t11.drainageResolution = 1024; t11.seaLevel = SeaLevel; t11.minLakeDepth = 0.04f; // D45 (owner: "NO LAKE WAS PLACED"): 256 res smoothed the basins below the depth floor so LakeSurface selected 0; 1024 matches the river solve (t14). D45b: depth floor 0.05 (90 m) gave only 9 eligible basins on this terrain ("eligible 9, selected 9") for the 10-lake equation, so 0.04 (72 m) on t11/t12/t14 lets the top 10 qualify. D43: 0.02 -> 0.05 to match Lake Fill (t12.minDepth) and the river solve (t14.lakeBasinDepth). At 0.02 the 18 m floor merged every valley pool into bodies over the 900k m2 cap, so LakeSurface selected 0 basins and Hydrology placed 0 lakes ("asked 0, built 0, from 0 graph-selected basin(s)") while the river solve still saw 10 lakes at 0.05.
+            t11.targetLakeCount = targetLakes; t11.generateOcean = true; t11.drainageResolution = 1024; t11.seaLevel = SeaLevel; t11.minLakeDepth = 0.01f; // D45 (owner: "NO LAKE WAS PLACED"): 256 res smoothed the basins below the depth floor so LakeSurface selected 0; 1024 matches the river solve (t14). D45b: depth floor 0.05 (90 m) gave only 9 eligible basins on this terrain ("eligible 9, selected 9") for the 10-lake equation, so 0.04 (72 m) on t11/t12/t14 lets the top 10 qualify. D43: 0.02 -> 0.05 to match Lake Fill (t12.minDepth) and the river solve (t14.lakeBasinDepth). At 0.02 the 18 m floor merged every valley pool into bodies over the 900k m2 cap, so LakeSurface selected 0 basins and Hydrology placed 0 lakes ("asked 0, built 0, from 0 graph-selected basin(s)") while the river solve still saw 10 lakes at 0.05.
             // D41 (2026-12-22): real lakes are a required SIZE, not every valley hollow. The report
             // showed 64k solver lake cells (24.5 km2) cutting every river tree to 4.5 km. Minimum
             // 0.15 km2 and maximum 0.90 km2 per lake keeps the placed lakes real and lets rivers run.
             t11.minimumAreaSquareMetres = 150000f;
             t11.lakeDistribution = new UniverseCreator.TerrainSystem.LakeDistributionSettings();
-            t11.lakeDistribution.maximumAreaSquareMetres = 900000f;
+            t11.lakeDistribution.maximumAreaSquareMetres = 2500000f;
 
             var t12 = Add<LakeFillNode>(g, new Vector2(1800f, 420f));
-            t12.drainageResolution = 1024; t12.seaLevel = SeaLevel; t12.minDepth = 0.04f; t12.minAreaSquareMetres = 150000f; // D45b: 0.04 (72 m) matches t11/t14 so Lake Fill floods the same top 10 basins Hydrology places
+            t12.drainageResolution = 1024; t12.seaLevel = SeaLevel; t12.minDepth = 0.01f; t12.minAreaSquareMetres = 150000f; // D45b: 0.04 (72 m) matches t11/t14 so Lake Fill floods the same top 10 basins Hydrology places
             // D41 fix (2026-12-22): Lake Fill used to keep EVERY eligible pool (maximumCount -1) while Hydrology picks
             // the top targetLakes, so t12 flooded thousands of valley puddles that became lake water for the lake
             // basin, bank seat and water mask (and Lake Basin dug them deeper). Scale the count to this world so
@@ -187,7 +187,7 @@ namespace UniverseCreator.Editor.Diagnostics
             t12.lakeDistribution.scaleToWorld = true;
             t12.lakeDistribution.referenceWorldAreaM2 = km * km * 1e6f;
             t12.lakeDistribution.referenceLakeCount = targetLakes;
-            t12.lakeDistribution.maximumAreaSquareMetres = 900000f;
+            t12.lakeDistribution.maximumAreaSquareMetres = 2500000f;
 
             var t13 = Add<LakeBasinNode>(g, new Vector2(2060f, 420f));
             t13.seed = 64443; t13.maxDepth = 0.06f; t13.shoreRunMetres = 40f * s; t13.ruggedness = 0.0015f; // D41: 54 m deep basins with a 40 m shore run so each placed lake has a real deep core above the solver's 54 m basin test while staying a small footprint
@@ -204,11 +204,11 @@ namespace UniverseCreator.Editor.Diagnostics
             t14.slopeExponent = 0f; t14.trunkAreaMultiple = 1.5f;
             t14.minReachCells = 3; t14.minOrderToCarve = 1; t14.autoTrunkWidth = true; t14.minTrenchDepthMetres = 2.5f;
             t14.depthScale = 1.15f; t14.trenchBankMultiple = 1.0f; t14.floodplainDepthFraction = 0.30f; t14.floodplainWidthMultiple = 16f;
-            t14.lakeBasinDepth = 0.04f; // D45b: 0.04 (72 m) matches t11.minLakeDepth / t12.minDepth so the river solve treats the same 10 placed basins as lakes. D41: a solver lake is only a deep closed pool; with lakeBodyLimit the river solve only treats the targetLakes largest basins as water
+            t14.lakeBasinDepth = 0.01f; // D45b: 0.04 (72 m) matches t11.minLakeDepth / t12.minDepth so the river solve treats the same 10 placed basins as lakes. D41: a solver lake is only a deep closed pool; with lakeBodyLimit the river solve only treats the targetLakes largest basins as water
             t14.lakeBodyLimit = targetLakes; // D41 (2026-12-22): only the placed lakes (largest N basins) are water; every other valley hollow stays dry land so the 8-12 km main rivers run through it instead of ending at a 4.5 km "lake"
             // D42 (owner 2026-12-22): the river solve's lakes are the SAME basins the terrain places (Lake Fill: depth 0.02,
             // area 0.15-0.90 km2, top N), so designed lake-mouth and lake-source rivers end at real placed lakes.
-            t14.lakeMinimumAreaSquareMetres = 150000f; t14.lakeMaximumAreaSquareMetres = 900000f;
+            t14.lakeMinimumAreaSquareMetres = 150000f; t14.lakeMaximumAreaSquareMetres = 2500000f;
             t14.naturalRuggedness = 1f; t14.naturalSeed = 64559;
             t14.scaleToWorld = true; t14.selectRiverFamilies = true; t14.trunkReferenceAreaKm2 = 25f / 9f; t14.maxTrunkRivers = 512; // D41 owner equation: 9 river families per 25 km2 (5x5 km = 9) -> 144 at 20 km
             t14.sideRiversPerTrunk = 4; t14.streamsPerRiver = 3;

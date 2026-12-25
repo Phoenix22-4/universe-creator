@@ -199,7 +199,64 @@ namespace UniverseCreator.Nodes
             private readonly Dictionary<string, bool> shareable = new();
             private int lastSearch;
 
+            // Diagnostic only: set the environment variable UC_TRACE_WINDOWS=1 before starting Unity.
+            private static readonly bool Trace = Environment.GetEnvironmentVariable("UC_TRACE_WINDOWS") == "1";
+
             internal ProductCache(ProductMemoryBudget budget) => this.budget = budget;
+
+            // LARGEST WINDOW FIRST (experiment, off unless UC_LARGEST_FIRST=1 is set before Unity starts).
+            // A chunk asks for one node at several halo widths, smallest first. Finished chunks tell
+            // later ones the widest halo, which is then computed once and cropped for the others.
+            private static readonly bool LargestFirst = Environment.GetEnvironmentVariable("UC_LARGEST_FIRST") == "1";
+            private static readonly object MarginGate = new object();
+            private static readonly Dictionary<(string Node, int Spacing), int> knownMargins = new();
+            private static TerrainSystem.GenerationRunId knownRun;
+            private readonly Dictionary<(string Node, int Spacing), int> seenMargins = new();
+            private TerrainSystem.GenerationRunId seenRun;
+
+            // Chunk-grid views only: offset 0 or negative and equal on both axes, smaller than the world.
+            private static bool IsChunkWindow(TileData tile)
+                => tile.RunId.IsAssigned && tile.rect.size.x > 1 && tile.rect.offset.x <= 0 &&
+                   tile.rect.offset.x == tile.rect.offset.z &&
+                   (tile.worldSize.x < tile.fullWorldSize.x ||
+                    WorldFirstContext.IsBuildWindow(tile.worldSize.x / (tile.rect.size.x - 1)));
+
+            private static int SpacingKey(TileData tile)
+                => Mathf.RoundToInt(tile.worldSize.x / (tile.rect.size.x - 1) * 1000f);
+
+            /// <summary>Samples to add on each side so this request computes the widest window needed; 0 for none.</summary>
+            internal int ExtraMargin(Graph graph, TileData tile, Generator node)
+            {
+                if (!(LargestFirst || WorldFirstContext.Spacing > 0f) || node.disabled || !IsChunkWindow(tile) || !IsPureTerrainBranch(graph, node)) return 0;
+                lock (MarginGate)
+                {
+                    if (!knownRun.Equals(tile.RunId) || !knownMargins.TryGetValue((node.id, SpacingKey(tile)), out int widest))
+                        return 0;
+                    return Math.Max(0, widest + tile.rect.offset.x);
+                }
+            }
+
+            private void NoteMargin(TileData tile, Generator node)
+            {
+                if (!(LargestFirst || WorldFirstContext.Spacing > 0f) || !IsChunkWindow(tile)) return;
+                var key = (node.id, SpacingKey(tile));
+                seenRun = tile.RunId;
+                if (!seenMargins.TryGetValue(key, out int widest) || -tile.rect.offset.x > widest)
+                    seenMargins[key] = -tile.rect.offset.x;
+            }
+
+            private void PublishMargins()
+            {
+                if (seenMargins.Count == 0) return;
+                lock (MarginGate)
+                {
+                    if (!knownRun.Equals(seenRun)) { knownMargins.Clear(); knownRun = seenRun; }
+                    foreach (var pair in seenMargins)
+                        if (!knownMargins.TryGetValue(pair.Key, out int widest) || pair.Value > widest)
+                            knownMargins[pair.Key] = pair.Value;
+                }
+                seenMargins.Clear();
+            }
 
             internal bool TryGet(TileData tile, Generator node, out object product)
             {
@@ -255,8 +312,8 @@ namespace UniverseCreator.Nodes
                     // 513-sample chunk window (1 km span, ~1.95 m spacing) passed as covering a 512-sample
                     // world view (16 km span, ~31.3 m spacing). The river/drainage solve then ran on a
                     // 1 km patch, found every cell under the sea and traced no channel. Spacing must match.
-                    double candSpacingX = candidate.Size.x > 1 ? candidate.ScaleX * candidate.Size.x / (candidate.Size.x - 1) : candidate.ScaleX;
-                    double candSpacingZ = candidate.Size.z > 1 ? candidate.ScaleZ * candidate.Size.z / (candidate.Size.z - 1) : candidate.ScaleZ;
+                    double candSpacingX = candidate.ScaleX;
+                    double candSpacingZ = candidate.ScaleZ;
                     if (Math.Abs(candSpacingX - tileSpacingX) > 1e-3 * Math.Max(Math.Abs(tileSpacingX), 1e-6)) continue;
                     if (Math.Abs(candSpacingZ - tileSpacingZ) > 1e-3 * Math.Max(Math.Abs(tileSpacingZ), 1e-6)) continue;
                     if (candidate.WorldY != tile.worldPos.y) continue;
@@ -296,7 +353,13 @@ namespace UniverseCreator.Nodes
 
             internal void Remember(Graph graph, TileData tile, Generator node, Matrix matrix)
             {
-                if (!IsPureTerrainBranch(graph, node)) return;
+                bool pure = IsPureTerrainBranch(graph, node);
+                // One line per computed Matrix (output 0). Debug.Log is safe to call from worker threads.
+                if (Trace)
+                    Debug.LogFormat(LogType.Log, LogOption.NoStacktrace, null, "{0}", FormattableString.Invariant(
+                        $"UC_WINDOW chunk={tile.chunkCoord.x},{tile.chunkCoord.z} node={node.GetType().Name} id={node.id} offset={tile.rect.offset.x},{tile.rect.offset.z} size={tile.rect.size.x}x{tile.rect.size.z} origin={tile.worldPos.x:F2},{tile.worldPos.z:F2} spacing={LatticeScale(tile.worldSize.x, tile.rect.size.x):F4} shared={pure}"));
+                if (!pure) return;
+                NoteMargin(tile, node);
                 var key = (node.id, tile.rect.offset, tile.rect.size, tile.worldPos, tile.worldSize);
                 if (entries.TryGetValue(key, out var previous))
                 {
@@ -378,7 +441,7 @@ namespace UniverseCreator.Nodes
                 // are pure functions of world position, exactly like the already-admitted creators above.
                 if (type == typeof(ContinentalShapeMaskNode) || type == typeof(HybridMultifractalNode) ||
                     type == typeof(TectonicPlateSeedNode) || type == typeof(RidgedMultifractalNode) ||
-                    type == typeof(SimplexNoiseNode) || type == typeof(PerlinNoiseNode) || type == typeof(RidgedNoiseNode))
+                    type == typeof(VoronoiNode) || type == typeof(SimplexNoiseNode) || type == typeof(PerlinNoiseNode) || type == typeof(RidgedNoiseNode))
                     return shareable[node.id] = true;
 
                 int inputs;
@@ -386,7 +449,8 @@ namespace UniverseCreator.Nodes
                 else if (type == typeof(DropletErosionNode) || type == typeof(ThermalErosionNode) ||
                          type == typeof(GlacialCarveNode) || type == typeof(CoastalErosionNode) ||
                          type == typeof(CoastalShelfShaperNode) || type == typeof(InvertNode) || type == typeof(BlurNode) ||
-                         type == typeof(LevelsNode)) inputs = 1;
+                         type == typeof(LevelsNode) || type == typeof(ClampNode) ||
+                         type == typeof(WorldEdgeFalloffNode)) inputs = 1;
                 else if (type == typeof(SlopeSelectorNode)) inputs = 1;
                 else return shareable[node.id] = false;
 
@@ -404,6 +468,7 @@ namespace UniverseCreator.Nodes
 
             public void Dispose()
             {
+                PublishMargins(); // Only a finished chunk informs the next ones.
                 foreach (var entry in entries.Values) budget.ForgetTransient(entry);
                 entries.Clear();
                 windows.Clear();

@@ -54,9 +54,9 @@ namespace UniverseCreator.Nodes.Creators
             float safeSize = Mathf.Max(1f, size);
             int safeOctaves = Mathf.Clamp(octaves, 1, 12);
 
-            for (int z = 0; z < resZ; z++)
+            WorldParallel.Rows(WorldFirstContext.Spacing > 0f, resZ,
+                () => stop != null && stop.StopRequested, z =>
             {
-                if (stop != null && stop.StopRequested) return;
 
                 float wz = originZ + z * mppZ;
                 int rowStart = z * resX;
@@ -70,7 +70,8 @@ namespace UniverseCreator.Nodes.Creators
 
                     m.arr[rowStart + x] = Mathf.Clamp01(offset + v * amplitude);
                 }
-            }
+            });
+            if (stop != null && stop.StopRequested) return;
         }
     }
 

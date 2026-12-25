@@ -448,6 +448,39 @@ namespace UniverseCreator
         /// 0 = feature points fully jittered inside their cell (organic),
         /// 1 = every point pinned to its cell centre (a regular grid).
         /// </param>
+        /// <summary>
+        /// The Cellular and Flat results of Voronoi(x, z) from one search of the cells.
+        /// </summary>
+        public void VoronoiCellularFlat(float x, float z, out float cellular, out float flat)
+        {
+            int xi = x > 0 ? (int)x : (int)x - 1;
+            int zi = z > 0 ? (int)z : (int)z - 1;
+            float d1 = float.MaxValue, d2 = float.MaxValue;
+            int nearestX = xi, nearestZ = zi;
+
+            for (int dz = -1; dz <= 1; dz++)
+                for (int dx = -1; dx <= 1; dx++)
+                {
+                    int cx = xi + dx, cz = zi + dz;
+                    float ox = Random(cx, cz);
+                    float oz = Random(cz + 7919, cx + 104729);
+                    float ddx = cx + 0.5f + (ox - 0.5f) - x;
+                    float ddz = cz + 0.5f + (oz - 0.5f) - z;
+                    float dist = (float)System.Math.Sqrt(ddx * ddx + ddz * ddz);
+                    if (dist < d1)
+                    {
+                        d2 = d1;
+                        d1 = dist;
+                        nearestX = cx;
+                        nearestZ = cz;
+                    }
+                    else if (dist < d2) d2 = dist;
+                }
+
+            cellular = InterpolationMath.Clamp01(d2 - d1);
+            flat = Random(nearestX, nearestZ);
+        }
+
         public float Voronoi(float x, float z, float uniformity = 0f, VoronoiBlend blend = VoronoiBlend.Cellular)
         {
             int xi = x > 0 ? (int)x : (int)x - 1;

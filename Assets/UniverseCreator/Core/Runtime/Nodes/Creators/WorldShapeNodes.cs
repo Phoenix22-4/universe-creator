@@ -89,9 +89,9 @@ namespace UniverseCreator.Nodes.Creators
             float safeLand = Mathf.Clamp(landRadius, 0.05f, 0.99f);
             float safeFall = Mathf.Max(0.1f, falloff);
 
-            for (int z = 0; z < resZ; z++)
+            WorldParallel.Rows(WorldFirstContext.Spacing > 0f, resZ,
+                () => stop != null && stop.StopRequested, z =>
             {
-                if (stop != null && stop.StopRequested) return;
 
                 float wz = originZ + z * mppZ;
                 float nz = (wz - centreZ) / halfZ;
@@ -128,7 +128,8 @@ namespace UniverseCreator.Nodes.Creators
                     m.arr[rowStart + x] = Mathf.Clamp01(
                         InterpolationMath.SmoothStep(Mathf.Clamp01(landness - (seaLevel - 0.5f))));
                 }
-            }
+            });
+            if (stop != null && stop.StopRequested) return;
         }
     }
 

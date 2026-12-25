@@ -73,6 +73,16 @@ namespace UniverseCreator.Nodes.Modifiers
             Noise rng = new Noise(seed ^ posSeed);
 
             int drops = Mathf.Clamp(raindrops, 0, 500000);
+
+            // Build World First covers many chunks at once: keep the same raindrops per sample.
+            bool worldFirst = tile.rect.size.x > 1 &&
+                              WorldFirstContext.IsBuildWindow(tile.worldSize.x / (tile.rect.size.x - 1));
+            if (worldFirst && WorldFirstContext.ChunkSamples > 1)
+            {
+                double chunks = (double)resX * resZ /
+                                ((double)WorldFirstContext.ChunkSamples * WorldFirstContext.ChunkSamples);
+                drops = (int)System.Math.Min(50000000d, System.Math.Round(drops * chunks));
+            }
             int life = Mathf.Clamp(maxLifetime, 1, 256);
             float safeInertia = Mathf.Clamp01(inertia);
             float safeErode = Mathf.Clamp01(erodeRate);
@@ -89,12 +99,15 @@ namespace UniverseCreator.Nodes.Modifiers
             float[] brushW;
             BuildBrush(radius, out brushDx, out brushDz, out brushW, out brushCount);
 
-            for (int d = 0; d < drops; d++)
+            void RunDrop(int d)
             {
-                if (stop != null && (d & 511) == 0 && stop.StopRequested) return;
 
-                float px = 1f + rng.Random(d, 0) * (resX - 3f);
-                float pz = 1f + rng.Random(0, d) * (resZ - 3f);
+                // rng repeats after 16384 drops, which would pile a big world's rain on the same spots.
+                // rng repeats after 16384 drops, so most drops used to start on an earlier drop's spot.
+                bool classic = !worldFirst && ClassicErosion.Enabled;
+                float px = 1f + (classic ? rng.Random(d, 0) : Spread(d, seed ^ posSeed)) * (resX - 3f);
+                float pz = 1f + (classic ? rng.Random(0, d) : Spread(d, ~(seed ^ posSeed))) * (resZ - 3f);
+                bool leftWindow = false;
 
                 float dirX = 0f, dirZ = 0f;
                 float speed = 1f;
@@ -105,7 +118,7 @@ namespace UniverseCreator.Nodes.Modifiers
                 {
                     int cx = (int)px;
                     int cz = (int)pz;
-                    if (cx < 1 || cz < 1 || cx >= resX - 2 || cz >= resZ - 2) break;
+                    if (cx < 1 || cz < 1 || cx >= resX - 2 || cz >= resZ - 2) { leftWindow = true; break; }
 
                     float fx = px - cx;
                     float fz = pz - cz;
@@ -127,7 +140,7 @@ namespace UniverseCreator.Nodes.Modifiers
 
                     int nx = (int)px;
                     int nz = (int)pz;
-                    if (nx < 1 || nz < 1 || nx >= resX - 2 || nz >= resZ - 2) break;
+                    if (nx < 1 || nz < 1 || nx >= resX - 2 || nz >= resZ - 2) { leftWindow = true; break; }
 
                     float newHeight;
                     float ngX, ngZ;
@@ -159,9 +172,50 @@ namespace UniverseCreator.Nodes.Modifiers
                     water *= (1f - safeEvap);
                     if (water < 0.001f) break;
                 }
+
+                // A drop that dries up leaves its load where it stops; it used to vanish.
+                if (!leftWindow && sediment > 0f && !ClassicErosion.Enabled)
+                {
+                    int lastX = (int)px, lastZ = (int)pz;
+                    for (int k = 0; k < brushCount; k++)
+                    {
+                        int x = lastX + brushDx[k], z = lastZ + brushDz[k];
+                        if (x >= 0 && z >= 0 && x < resX && z < resZ) arr[z * resX + x] += sediment * brushW[k];
+                    }
+                }
+            }
+
+            if (worldFirst)
+            {
+                int salt = seed ^ posSeed;
+                // Start positions use the same two hashes as RunDrop.
+                WorldParallel.Drops(drops, resX, resZ, life + radius + 2,
+                    d => (1f + Spread(d, salt) * (resX - 3f), 1f + Spread(d, ~salt) * (resZ - 3f)),
+                    RunDrop, () => stop != null && stop.StopRequested);
+                if (stop != null && stop.StopRequested) return;
+            }
+            else
+            {
+                for (int d = 0; d < drops; d++)
+                {
+                    if (stop != null && (d & 511) == 0 && stop.StopRequested) return;
+                    RunDrop(d);
+                }
             }
 
             m.Clamp01();
+        }
+
+        // A 0-1 hash that does not repeat within any realistic drop count.
+        private static float Spread(int index, int salt)
+        {
+            unchecked
+            {
+                uint h = (uint)index * 2654435761u ^ (uint)salt;
+                h = (h ^ (h >> 16)) * 2246822519u;
+                h = (h ^ (h >> 13)) * 3266489917u;
+                return ((h ^ (h >> 16)) & 0xffffff) / 16777216f;
+            }
         }
 
         private static void BuildBrush(int radius, out int[] dx, out int[] dz, out float[] w, out int count)
@@ -288,7 +342,9 @@ namespace UniverseCreator.Nodes.Modifiers
         public int iterations = 3;
 
         // D26: the carve reads a (2*valleyWidth+1) square window for its trough floor and shoulder.
-        protected override int RequiredMargin(TileData tile) => Mathf.Clamp(valleyWidth, 1, 64);
+        // The softening above reads half a window further than the valley search.
+        protected override int RequiredMargin(TileData tile)
+            => Mathf.Clamp(valleyWidth, 1, 64) * (ClassicErosion.Enabled ? 2 : 3) / 2;
 
         protected override void Modify(Matrix m, TileData tile, StopToken stop)
         {
@@ -342,45 +398,30 @@ namespace UniverseCreator.Nodes.Modifiers
                 float[] src = (float[])m.arr.Clone();
 
                 // Horizontal pass: row extremes over [x-width, x+width] clamped to the array.
+                // Same minimum and maximum as scanning every window, at a fraction of the cost.
+                var queue = new int[Mathf.Max(resX, resZ)];
                 for (int z = 0; z < resZ; z++)
                 {
-                    int row = z * resX;
-                    for (int x = 0; x < resX; x++)
-                    {
-                        int x0 = x - width; if (x0 < 0) x0 = 0;
-                        int x1 = x + width; if (x1 > resX - 1) x1 = resX - 1;
-                        float lo = float.MaxValue, hi = float.MinValue;
-                        for (int k = x0; k <= x1; k++)
-                        {
-                            float v = src[row + k];
-                            if (v < lo) lo = v;
-                            if (v > hi) hi = v;
-                        }
-                        rowMin[row + x] = lo;
-                        rowMax[row + x] = hi;
-                    }
+                    SlidingWindow.Extreme(src, rowMin, z * resX, 1, resX, width, false, queue);
+                    SlidingWindow.Extreme(src, rowMax, z * resX, 1, resX, width, true, queue);
+                }
+                for (int x = 0; x < resX; x++)
+                {
+                    if (stop != null && (x & 31) == 0 && stop.StopRequested) return;
+                    SlidingWindow.Extreme(rowMin, winMin, x, resX, resZ, width, false, queue);
+                    SlidingWindow.Extreme(rowMax, winMax, x, resX, resZ, width, true, queue);
                 }
 
-                // Vertical pass: extremes of the row extremes over [z-width, z+width].
-                for (int z = 0; z < resZ; z++)
+                // A square window leaves straight-edged, stepped valley floors. Average them out.
+                if (!ClassicErosion.Enabled)
                 {
-                    if (stop != null && (z & 31) == 0 && stop.StopRequested) return;
-                    int z0 = z - width; if (z0 < 0) z0 = 0;
-                    int z1 = z + width; if (z1 > resZ - 1) z1 = resZ - 1;
-                    int row = z * resX;
-                    for (int x = 0; x < resX; x++)
+                    int soften = Mathf.Max(1, width / 2);
+                    foreach (float[] field in new[] { winMin, winMax })
                     {
-                        float lo = float.MaxValue, hi = float.MinValue;
-                        for (int k = z0; k <= z1; k++)
-                        {
-                            int idx = k * resX + x;
-                            float a = rowMin[idx];
-                            float b = rowMax[idx];
-                            if (a < lo) lo = a;
-                            if (b > hi) hi = b;
-                        }
-                        winMin[row + x] = lo;
-                        winMax[row + x] = hi;
+                        for (int z = 0; z < resZ; z++)
+                            SlidingWindow.Mean(field, rowMin, z * resX, 1, resX, soften);
+                        for (int x = 0; x < resX; x++)
+                            SlidingWindow.Mean(rowMin, field, x, resX, resZ, soften);
                     }
                 }
 

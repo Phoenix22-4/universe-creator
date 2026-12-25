@@ -96,9 +96,9 @@ namespace UniverseCreator.Nodes.Creators
             // junction - an overshoot made `approach` jump and cut a cliff.
             float probe = safePlate * Mathf.Clamp(safeMargin * 0.6f, 0.03f, 0.34f);
 
-            for (int z = 0; z < resZ; z++)
+            WorldParallel.Rows(WorldFirstContext.Spacing > 0f, resZ,
+                () => stop != null && stop.StopRequested, z =>
             {
-                if (stop != null && stop.StopRequested) return null;
 
                 float wz = originZ + z * mppZ;
                 int rowStart = z * resX;
@@ -110,9 +110,9 @@ namespace UniverseCreator.Nodes.Creators
                     float sx, sz;
                     Warp(warpNoise, wx, wz, invPlate, out sx, out sz);
 
-                    float cellular = plateNoise.Voronoi(sx, sz, 0f, VoronoiBlend.Cellular);
+                    float cellular, plateId;
+                    plateNoise.VoronoiCellularFlat(sx, sz, out cellular, out plateId);
                     float margin = 1f - Mathf.Clamp01(cellular / safeMargin);
-                    float plateId = plateNoise.Voronoi(sx, sz, 0f, VoronoiBlend.Flat);
 
                     if (outputIndex == 1) { m.arr[rowStart + x] = InterpolationMath.SmoothStep(margin); continue; }
                     if (outputIndex == 2) { m.arr[rowStart + x] = plateId; continue; }
@@ -189,7 +189,8 @@ namespace UniverseCreator.Nodes.Creators
 
                     m.arr[rowStart + x] = Mathf.Clamp01(h);
                 }
-            }
+            });
+            if (stop != null && stop.StopRequested) return null;
 
             return m;
         }

@@ -755,7 +755,10 @@ namespace UniverseCreator.Nodes.Outputs
         /// also targets the snow layer. Emits null when nothing carries content, so a
         /// graph that assigns no textures behaves exactly as before.
         /// </summary>
-        private void EmitLayerTextures(TileData tile)
+        private void EmitLayerTextures(TileData tile) => tile.outputs.splatLayerTextures = DescribeLayers();
+
+        /// <summary>The colours and textures this node gives each terrain layer; null when none.</summary>
+        public List<SplatLayerTexture> DescribeLayers()
         {
             List<SplatLayerTexture> emit = null;
 
@@ -807,7 +810,7 @@ namespace UniverseCreator.Nodes.Outputs
                 (emit ?? (emit = new List<SplatLayerTexture>())).Add(snow);
             }
 
-            tile.outputs.splatLayerTextures = emit;
+            return emit;
         }
 
         private void ApplyRule(BiomeSplatRule[] ruleByBiome, float[] acc, int layers, int biomeIndex,
