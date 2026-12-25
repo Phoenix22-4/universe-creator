@@ -574,7 +574,12 @@ namespace UniverseCreator.Nodes.Selectors
             if (wd.height.arr.Length < count || wd.filled.Length < count)
                 return new WorldFields();
 
-            using var outletMemory = tile.ReserveProductMemory(4096L + count * 384L); // UC-T03-06: classification/record scratch remains admitted through publication.
+            // UC-T03-06: classification/record scratch remains admitted through publication.
+            // UC-T03-10 (Phase 3.2): reserve the arrays that are actually live at peak (~120 B/cell:
+            // isLake/namedLakeIds/water/lakeSourceCells 11, cut/plain/strength/halfW/depth/surface 24,
+            // downstream/reachIds 12, waterCoarse 4, extractor channel/slope/lakeChannel/owner/inDegree/consumed 15,
+            // design arrays 41, family cellReach/lakeBody/stack 12) plus headroom; the old 384 B/cell over-reserved 3x.
+            using var outletMemory = tile.ReserveProductMemory(4096L + count * 136L);
 
             float sea = Mathf.Clamp01(seaLevel);
 

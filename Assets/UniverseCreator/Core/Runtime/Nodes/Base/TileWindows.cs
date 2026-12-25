@@ -258,6 +258,30 @@ namespace UniverseCreator.Nodes
                 seenMargins.Clear();
             }
 
+            /// <summary>UC-T03-10 (Phase 4.2): seeds margins measured by an earlier build so the probe can be skipped.</summary>
+            internal static void SeedKnownMargins(TerrainSystem.GenerationRunId run, int spacingKey, Dictionary<string, int> margins)
+            {
+                lock (MarginGate)
+                {
+                    knownMargins.Clear();
+                    knownRun = run;
+                    if (margins != null)
+                        foreach (var pair in margins) knownMargins[(pair.Key, spacingKey)] = pair.Value;
+                }
+            }
+
+            /// <summary>UC-T03-10 (Phase 4.2): copies the margins learned in this run for one spacing, for saving to EditorPrefs.</summary>
+            internal static void ExportKnownMargins(TerrainSystem.GenerationRunId run, int spacingKey, Dictionary<string, int> into)
+            {
+                if (into == null) return;
+                lock (MarginGate)
+                {
+                    if (!knownRun.Equals(run)) return;
+                    foreach (var pair in knownMargins)
+                        if (pair.Key.Spacing == spacingKey) into[pair.Key.Node] = pair.Value;
+                }
+            }
+
             internal bool TryGet(TileData tile, Generator node, out object product)
             {
                 product = null;

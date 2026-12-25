@@ -316,7 +316,9 @@ namespace UniverseCreator.Nodes.Selectors
                 (double)tile.fullWorldSize.x * tile.fullWorldSize.z, 0, 0, 0, Mathf.Max(0f, minAreaSquareMetres));
             Matrix selectionMask = inputMask == null ? null : ReadSelectionMask(tile, inputMask, stop);
             if (stop != null && stop.StopRequested) return null;
-            using var lakeSelectionMemory = tile.ReserveProductMemory(4096L + (long)solve.resX * solve.resZ * 64L); // UC-T03-08: selection scratch remains admitted through sampling.
+            // UC-T03-08: selection scratch remains admitted through sampling.
+            // UC-T03-10 (Phase 3.2): LakeSurface holds level(4)+wet(1)+seen(1)+stack(4)+body(4)+membership(4) = 18 B/cell; reserve 24 B/cell.
+            using var lakeSelectionMemory = tile.ReserveProductMemory(4096L + (long)solve.resX * solve.resZ * 24L);
             float[] worldLevel = LakeSurface(solve, floor, sea, distribution.MinimumAreaM2, distribution.MaximumAreaM2,
                 lakeDistribution != null && lakeDistribution.scaleToWorld ? distribution.TargetCount : -1, out var report, stop, selectionMask);
             if (stop != null && stop.StopRequested) return null;

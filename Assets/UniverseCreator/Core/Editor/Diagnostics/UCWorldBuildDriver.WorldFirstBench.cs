@@ -80,6 +80,13 @@ namespace UniverseCreator.Editor.Diagnostics
                 Console.WriteLine("UC_WORLDFIRST_BENCH " + line);
                 buffer.AppendLine(line);
             };
+            // Phase 3.1 / 4.1 / 4.2: capture the window's own [UC World First] diagnostics into the DATA file.
+            Application.LogCallback worldFirstLog = (condition, stackTrace, type) =>
+            {
+                if (type != LogType.Log || string.IsNullOrEmpty(condition) || !condition.StartsWith("[UC World First]", StringComparison.Ordinal)) return;
+                buffer.AppendLine(condition);
+            };
+            Application.logMessageReceived += worldFirstLog;
 
             bool ok = true;
             GameObject fixtureRoot = null;
@@ -293,6 +300,7 @@ namespace UniverseCreator.Editor.Diagnostics
             }
             finally
             {
+                Application.logMessageReceived -= worldFirstLog;
                 if (window != null) UnityEngine.Object.DestroyImmediate(window);
                 if (fixtureRoot != null) UnityEngine.Object.DestroyImmediate(fixtureRoot);
                 foreach (Graph g in graphs) if (g != null) UnityEngine.Object.DestroyImmediate(g);

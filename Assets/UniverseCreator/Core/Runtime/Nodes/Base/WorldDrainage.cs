@@ -320,7 +320,8 @@ namespace UniverseCreator.Nodes
                 if (resX < 2 || resZ < 2) return null;
 
                 // UC-T02-06: cover fill/flow arrays plus the growable heap's old/new backing arrays before allocation.
-                using (tile.ReserveProductMemory(64 + (long)resX * resZ * 48))
+                // UC-T03-10 (Phase 3.2): fill(4)+closed(1)+heap(~8)+dir(4)+accum(4)+inDegree(4)+queue(4)+label/path = ~30-32 B/cell.
+                using (tile.ReserveProductMemory(64 + (long)resX * resZ * 32))
                 {
                     System.Func<bool> cancel = null;
                     if (stop != null) cancel = delegate { return stop.StopRequested; };

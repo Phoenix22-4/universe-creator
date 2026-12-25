@@ -219,7 +219,9 @@ namespace UniverseCreator.Nodes.Creators
                 (double)tile.fullWorldSize.x * tile.fullWorldSize.z, 0, Mathf.Clamp01(lakeChunkPercentage),
                 targetLakeCount, minimumAreaSquareMetres);
             int maximumCount = targetLakeCount > 0 || (lakeDistribution != null && lakeDistribution.scaleToWorld) ? distribution.TargetCount : -1;
-            using var lakeSelectionMemory = tile.ReserveProductMemory(4096L + (long)solve.resX * solve.resZ * 64L); // UC-T03-08: owned until final mask sampling completes.
+            // UC-T03-08: owned until final mask sampling completes.
+            // UC-T03-10 (Phase 3.2): LakeSurface holds 18 B/cell; reserve 24 B/cell.
+            using var lakeSelectionMemory = tile.ReserveProductMemory(4096L + (long)solve.resX * solve.resZ * 24L);
             float[] worldLevel = LakeFillNode.LakeSurface(solve, floor, sea, distribution.MinimumAreaM2,
                 distribution.MaximumAreaM2, maximumCount, out var report, stop);
             if (stop != null && stop.StopRequested) return null;
