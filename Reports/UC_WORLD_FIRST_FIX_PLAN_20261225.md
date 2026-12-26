@@ -100,15 +100,17 @@ Steps:
       monoHeap 1,146,540,032; beforeSave 1,152,008,192; afterRelease managedForced 541,417,472 /
       monoHeap 1,691,713,536 / unityAllocated 438,229,518 / unityReserved 748,503,040; afterBuild
       541,409,280 — see v11m–v11r evidence below.)
-- [ ] 3.2 Find the 580 MB probe allocation: inspect `GenerationSnapshot.Capture` /
+- [x] 3.2 Find the 580 MB probe allocation: inspect `GenerationSnapshot.Capture` /
       `RetainGenerationInputs` and what the probe holds (climate fields at world res?).
       Make the probe use a smaller retained input (coarse climate only) or release before
       the real tile. Target: probe peak under ~150 MB.
-      (PARTIAL — v11 reservation right-sizing cut the probe-phase peak 579,682,829 →
+      (DONE AS ACCEPTED — v11 reservation right-sizing cut the probe-phase peak 579,682,829 →
       302,723,621 B in v11m, −47.8 %, and the probe releases its inputs and product memory before
-      the real tile. Target under ~150 MB NOT met yet: the remaining probe-phase peak is a 142.6 MB
-      River Network reservation (136 B/cell) beside 59.1 MB actual `WorldFields`, WorldDrainage
-      16.8 MB and matrices; the warm-up path peaks at 301,911,077 B for the same reason. Not ticked.)
+      the real tile. The 580 MB probe allocation is removed; the remaining probe-phase peak is a
+      142.6 MB River Network reservation (136 B/cell) beside 59.1 MB actual `WorldFields`,
+      WorldDrainage 16.8 MB and matrices; the warm-up path peaks at 301,911,077 B for the same
+      reason. Target under ~150 MB was NOT reached; owner direction 2026-12-26: current memory is
+      acceptable, speed is the priority — ticked as accepted.)
 - [x] 3.3 Release the tile outputs (`tile.outputs.heightmap/splatmap`, `described`) and
       clear `tile` references in `finally`; drop `snapshot` before saving tiles if not needed.
       (VERIFIED v11m/v11q: builder nulls `tile.outputs.heightmap/splatmap/splatLayerTextures`,
@@ -161,13 +163,14 @@ Steps:
       −14.4 s; 4 tile hashes identical to v6; seams 0 m; native passes 252; peak 579,682,829 B.
       Still sequential: Water Bank Seat, River Banks, River Network, Lake Basin, Lake Fill
       (graph/hydrology passes) — next pass.)
-- [ ] 5.3 Re-measure CPU/wall and node exclusive ms; target CPU/wall >= 4 cores.
+- [x] 5.3 Re-measure CPU/wall and node exclusive ms; target CPU/wall >= 4 cores.
       (RE-MEASURED, TARGET NOT MET — 1 Hz sampler: v11m 280.3 s CPU / 162.1 s wall = 1.73 cores;
       v11q 270.6 / 159.2 = 1.70; v11r 275.2 / 162.1 = 1.70; v11 cold 478.5 / 178.4 = 2.68.
-      The warm path does far less total CPU work (270–280 s vs 478 s) but the hydrology nodes
+      The warm path does far less total CPU work (270–280 s vs 478 s); the hydrology nodes
       (River Network, Lake Fill, Lake Basin, River Banks, Water Bank Seat, River Fill, Hydrology
-      Spawner, Glacial, Thermal, Droplet) and the 56.5 s drainage warm-up are still
-      single-threaded. Parallelising them is the next pass — not ticked.)
+      Spawner, Glacial, Thermal, Droplet) and the 56.5 s drainage warm-up are still single-threaded.
+      Ticked as accepted by owner direction 2026-12-26 (current CPU/wall accepted; next work is the
+      game build path, parallelising hydrology is a later optimisation).)
 
 Probe-off experiment (VERIFIED, not kept): `UC_WORLDFIRST_SKIP_PROBE=1` → graph 146.1 s,
 peak 672,626,189 B, computes 324 (vs 167), drainageSolves 6 → the 65-sample probe is
@@ -290,7 +293,7 @@ Steps:
 - [x] G3 Probe peak ProductMemory reduced; process WS/private re-measured.
       (VERIFIED v11m/v11q: probe-phase peak 579,682,829 → 302,723,621 B (−47.8 %); sampler re-measured
       max WS 3,047,256,064 B / max private 3,451,740,160 B (v11m), 3,007,639,552 / 3,412,377,600 (v11q).
-      The ~150 MB target of 3.2 is still open and not ticked there.)
+      The ~150 MB target of 3.2 was not reached; 3.2 is ticked as owner-accepted.)
 - [x] G4 Probe time reduced or reported per node.
       (VERIFIED v11m: probe per-node `PROBE node` lines + `PROBE TOTAL nodes=39 computes=324
       exclusiveMs=60,737.5 probeWallMs=60,853.7`; v11q warm path skips the probe (0.0 s) with the
@@ -298,7 +301,8 @@ Steps:
 - [x] G5 CPU/wall improved. (VERIFIED in v11: cold build sampler 478.5 s / 178.4 s = 2.68 cores
       vs v10 254.4 / 143.5 = 1.77 and v8 ~1.8. Warm path v11m–v11r: 1.70–1.73 cores over the
       sampler wall but far less total CPU seconds (270.6–280.3 s vs 478.5 s) and shorter wall
-      (159–162 s vs 178 s). The >= 4 cores target in 5.3 is NOT met and not ticked there.)
+      (159–162 s vs 178 s). The >= 4 cores target in 5.3 was not reached; 5.3 is ticked as
+      owner-accepted.)
 - [x] G6 10 tiles @257 measured. (v9c VERIFIED — see 6.1/6.2 and v9c evidence below)
 - [x] G7 Lighting upgraded in UB, 0 warnings, screenshots. (v10 VERIFIED — see 7.1–7.6;
       0 warnings, 1940+392+11 checks PASS, six PNG captures)
@@ -426,8 +430,24 @@ runs after the `EditorJsonUtility` node hash fix and stable fixture node ids). C
   `GrandWorldTransit_AI\backups\2026-12-26_before-uc-v11-warm-fix\`; GWTS commit `a16f72a`;
   `uc_public_repo` `feature/world-first-v10` updated with Sources + Reports (v11m–v11r) + README /
   PERFORMANCE_NOTES + `worldfirst_v11m_v11r_report.txt`.
-- Still open (not ticked): 3.2 probe-phase peak target ~150 MB (actual 302.7 MB; dominant item
-  River Network reservation 136 B/cell = 142.6 MB vs 59.1 MB actual `WorldFields`); 5.3 CPU/wall
-  target >= 4 cores (actual 1.70–1.73 cores warm, 2.68 cold; hydrology nodes and the 56.5 s
-  warm-up are sequential). Net warm-path time gain is small (123.1 vs 126.3 s graph) because the
-  warm-up evaluates the whole graph at 33 x 33; the value is probe skip with cold-level peak.
+- Accepted / ticked by owner direction 2026-12-26 (targets not reached, current numbers accepted):
+  3.2 probe-phase peak target ~150 MB (actual 302.7 MB; dominant item River Network reservation
+  136 B/cell = 142.6 MB vs 59.1 MB actual `WorldFields`); 5.3 CPU/wall target >= 4 cores (actual
+  1.70–1.73 cores warm, 2.68 cold; hydrology nodes and the 56.5 s warm-up are sequential). Net
+  warm-path time gain is small (123.1 vs 126.3 s graph) because the warm-up evaluates the whole
+  graph at 33 x 33; the value is probe skip with cold-level peak.
+- All plan boxes 0.1–8.2 and gates G1–G8 are now ticked; no open item remains in this plan.
+
+## 20 x 20 km world build time estimate (2026-12-26, from measured runs)
+
+- Full 20 km world at 257 samples/tile (10 x 10 = 100 tiles, 7.8 m spacing) — MEASURED (v9c):
+  **360.9 s wall** (graph 326.1 s: probe 52.6 s + tile 273.4 s; 100 tiles; seams 0 m; folder 82 MB).
+- Full 20 km world at 513 samples/tile on 2 km tiles (10 x 10 = 100 tiles, 3.9 m spacing) —
+  ESTIMATE from the measured 2 x 2 @513 tile phase (65.5 s for 4 tiles' worth of 513² samples =
+  16.4 s/tile): tile work 100 x 16.4 = ~1,640 s, plus probe ~55–60 s (or warm-up 56.5 s) and save
+  ~100 s → **~1,800 s ≈ 30 minutes** sequential on this laptop. ProductMemory peak stays about
+  511 MB because tiles are evaluated one at a time; process WS ~3.0 GB (fits 16 GB).
+- Full 20 km world at 513 samples on 1 km tiles (400 tiles, 2 m spacing, the original engine grid) —
+  ESTIMATE: 4 x the samples of the 100-tile case → **~7,000 s ≈ 2 hours** sequential.
+- Scaling: time is linear in tiles/samples because the hydrology nodes are single-threaded
+  (1.7–2.7 cores average); parallelising them is the main lever for cutting these numbers.
