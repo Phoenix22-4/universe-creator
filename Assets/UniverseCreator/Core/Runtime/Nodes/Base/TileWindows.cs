@@ -232,7 +232,11 @@ namespace UniverseCreator.Nodes
                 {
                     if (!knownRun.Equals(tile.RunId) || !knownMargins.TryGetValue((node.id, SpacingKey(tile)), out int widest))
                         return 0;
-                    return Math.Max(0, widest + tile.rect.offset.x);
+                    int extra = Math.Max(0, widest + tile.rect.offset.x);
+                    if (Trace && extra > 0)
+                        Debug.LogFormat(LogType.Log, LogOption.NoStacktrace, null, "{0}", FormattableString.Invariant(
+                            $"UC_EXTRA node={node.id} offset={tile.rect.offset.x} size={tile.rect.size.x} widest={widest} extra={extra}"));
+                    return extra;
                 }
             }
 
@@ -370,6 +374,9 @@ namespace UniverseCreator.Nodes
                     }
 
                     product = cropped;
+                    if (Trace)
+                        Debug.LogFormat(LogType.Log, LogOption.NoStacktrace, null, "{0}", FormattableString.Invariant(
+                            $"UC_CROP node={node.id} req={reqX0},{tile.rect.size.x} from={candidate.Offset.x},{candidate.Size.x}"));
                     return true;
                 }
                 return false;

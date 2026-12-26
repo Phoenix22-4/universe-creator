@@ -1,0 +1,94 @@
+# World First v11m - v11r report: warm-build margin cache + drainage warm-up fix, classic-erosion compare
+
+Date: 2026-12-25 22:33 - 2026-12-26 00:29. Unity 6000.5.2f1 batch mode on the isolated snapshot
+project (no Editor open). Fixture: 2 x 2 tiles, 513 samples, 20 km world, seed 55117, max height
+1800 m, 39 nodes / 57 wires, sea level 0.26, graph content hash E2810AF49BA5EFE1 (stable across runs).
+
+## What changed (Universe Builder core, synced to GWTS)
+
+- `GraphContentHasher.cs`: in the Editor the node hash uses `EditorJsonUtility.ToJson(node)`, so
+  asset references hash as fileID/guid/type instead of a per-session instanceID. The margin cache
+  key `UC.WorldFirst.Margins.<graphHash>.<spacing>` is now stable between runs.
+- `UCWorldBuildDriver.WorldFirstBench.cs`: the fixture assigns stable node ids (`wf-terrain-NNN`,
+  `wf-light-NNN`) so cold/warm runs share the same key; `[UC World First]` lines are copied to DATA.
+- `UCWorldFirstBuilderWindow.cs`: margin cache in EditorPrefs (Phase 4.2); probe-skip branch;
+  **drainage warm-up** on the probe-skipped branch (see below); probe per-node metrics (4.1);
+  heap logs afterEvaluate / beforeSave / afterRelease (3.1); tile outputs + snapshot released
+  before saving (3.3); `TIMING probeMs= warmUpMs= tileMs= saveMs= probeSkipped=` (4.3).
+- `TileWindows.cs`: `SeedKnownMargins` / `ExportKnownMargins`; optional `UC_TRACE_WINDOWS=1` trace
+  (`UC_WINDOW`, `UC_EXTRA`, `UC_CROP`), zero cost otherwise.
+- `WorldDrainage.cs`, `HydrologyNode.cs`, `HydrologyNodes.cs`, `RiverNetworkNodes.cs`: only the
+  v11 reservation right-sizing (already in v11; not yet synced to GWTS before this pass).
+
+## The warm-build regression and its fix
+
+- v11n (warm, probe skipped): tile 111.4 s, graph peak 605,736,967 B, computes 282, drainageSolves=6.
+  Cause: the six whole-world drainage solves are cached per build (not per tile). On the cold path
+  the probe runs them first; on the warm skip the big tile runs them itself and their coarse
+  whole-world windows (19.55 m @1024, 39.14 m @512, 78.43 m @256) land in the tile's own window
+  cache beside the fine 3.9 m chain, inflating both time and peak (~94 MB).
+- v11p experiment (skip coarse windows in `Remember`): worse (tile 181.3 s, computes 408) - reverted.
+- v11q fix: on the probe-skipped branch, a 33 x 33 warm-up evaluation runs with margins cleared and
+  the shared drainage cache, then the cached margins are re-seeded. The warm-up fills the drainage
+  cache; the big tile then has drainageSolves=0, exactly as after the cold probe.
+- v11r repeats v11q with `UC_CLASSIC_EROSION=1`: same flow, same time and memory; terrain changes.
+
+## Results (VERIFIED from build logs + 1 Hz sampler)
+
+| Run | Path | Graph s (probe / warm-up / tile) | ProductMemory peak B | computes | drainageSolves | Process max WS B | Process max private B | CPU s | Tile hashes (0,0 / 1,0 / 0,1 / 1,1) |
+|---|---|---|---|---|---|---|---|---|---|
+| v11m | cold + margin cache saved | 126.3 (60.9 / 0 / 65.5) | 511,370,123 (probe peak 302,723,621) | 167 | 0 | 3,047,256,064 | 3,451,740,160 | 280.3 | 4D922261C0325D25 / 464C52EFC56CB081 / 627913311D47B99D / 05AD94C514FEF059 |
+| v11n | warm skip, BEFORE fix | 111.4 (0 / 0 / 111.4) | 605,736,967 | 282 | 6 | 3,092,537,344 | 3,550,359,552 | 258.3 | identical to v11m |
+| v11o | warm skip repeat, before fix | 112.3 (0 / 0 / 112.3) | 605,736,967 | 282 | 6 | 3,143,671,808 | 3,537,018,880 | 259.0 | identical to v11m |
+| v11p | experiment, reverted | 181.3 (0 / 0 / 181.3) | 510,583,279 | 408 | 6 | 2,894,241,792 | 3,290,333,184 | 398.8 | identical to v11m |
+| **v11q** | **warm skip, FIXED** | **123.1 (0 / 56.5 / 66.7)** | **511,370,123** | **167** | **0** | **3,007,639,552** | **3,412,377,600** | **270.6** | **identical to v10/v11m** |
+| v11r | warm skip + `UC_CLASSIC_EROSION=1` | 124.9 (0 / 58.0 / 66.9) | 511,377,727 | 167 | 0 | 2,963,054,592 | 3,363,971,072 | 275.2 | F16B55095E38ED2B / 5E11450E17531378 / 72C6C19BD7B698C6 / E1016E008B76C615 |
+
+All six runs: 4 seams `maxDiffM=0 nonzero=0 samples=513` (0 m), `SCENE saved=True`,
+`RESULT ok=True`, compile 0 errors 0 warnings, native thermal erosion Active (252 passes).
+
+Side-by-side baseline: v10_final 2x2 @513 was graph 112.6 s (probe 53.9, tile 58.8), peak
+579,682,829 B, process WS 3,116,146,688, private 3,484,348,416, CPU 254.4 s.
+
+## v11m probe per-node exclusive ms (Phase 4.1) - top
+
+Droplet 18,539; River Network 12,423; Glacial Carve 6,316; Lake Fill 3,721; Thermal 3,116;
+Hydrology Spawner 2,779; Simplex x2 2,329 + 2,285; Tectonic 2,413; Lake Basin 916; Water Bank Seat
+742 + 658; Voronoi 828; Continental Shape Mask 751; `PROBE TOTAL nodes=39 computes=324 localHits=185
+exclusiveMs=60,737.5 probeWallMs=60,853.7`. Margins learned = 21 nodes, key
+`UC.WorldFirst.Margins.E2810AF49BA5EFE1.3906`.
+
+## v11q detail (warm skip, fixed)
+
+- `PROBE skipped: 21 cached margins for UC.WorldFirst.Margins.E2810AF49BA5EFE1.3906`
+- `DRAINAGE warm-up done in 56.5 s (probe skipped)`
+- `Done: 4 tiles. Graph 123.1 s (probe 0.0 s skipped, drainage 56.5 s, tile 66.7 s), total 127.3 s`
+- `TIMING probeMs=0.0 warmUpMs=56490.3 tileMs=66650.8 saveMs=4185.4 probeSkipped=True tileEvalMs=66271.1`
+- `RUNREPORT ... computes=167 localHits=128 retainedHits=0 drainageSolves=0 worldPeakBytes=511370123
+  elapsedMs=123093.841 genP50=56454.848 genMax=66222.415`
+- Heap: afterEvaluate managedForced 626,622,464 (monoHeap 1,146,540,032); beforeSave 1,152,008,192;
+  afterRelease managedForced 541,417,472 (monoHeap 1,691,713,536, unityAllocated 438,229,518,
+  unityReserved 748,503,040); afterBuild 541,409,280.
+- Sampler: max WS 3,007,639,552 B; max private 3,412,377,600 B; CPU 270.6 s / 127 s wall = ~2.1 cores.
+- Screenshots: the four driver captures in the shared snapshot `Logs/` were overwritten by the
+  v11r run at 00:29, so the four PNGs in `worldfirst_v11r_20261226/` are the v11r (classic erosion)
+  build; v11q ran the same warm-skip code with the default erosion (tile hashes identical to v10).
+
+## Phase 8.2 - classic erosion compare (v11r, report only)
+
+`UC_CLASSIC_EROSION=1` is wired to `ClassicErosion.Enabled`; in World First mode only the
+sediment-deposit, GlacialCarve margin and valley-floor softening branches change (the drop-start
+override is `!worldFirst && ClassicErosion.Enabled`). Result: all four tile hashes change
+(F16B…, 5E11…, 72C6…, E101…), min/mean height shifts up to ~6 m per tile, seams stay 0 m, time and
+memory are unchanged (124.9 s, 511,377,727 B). Decision: keep the World First erosion default
+(classic off) for the 20 km world.
+
+## Open items (unchanged, not met yet)
+
+- 3.2 target: probe-phase peak under ~150 MB. Actual probe-phase peak 302,723,621 B (v11m) /
+  301,911,077 B (v11q warm-up); v10 was 579,682,829 B (-48 %). Remaining: River Network reserves
+  136 B/cell (142.6 MB) while `WorldFields` is 59.1 MB actual; WorldDrainage 16.8 MB + matrices.
+- 5.3 target: CPU/wall >= 4 cores. Actual ~2.1-2.7 cores; hydrology nodes (River Network, Lake
+  Basin, Lake Fill, River Banks, Water Bank Seat, River Fill, Hydrology Spawner, Glacial, Thermal,
+  Droplet) are still single-threaded; the warm-up itself is 56.5 s of sequential hydrology.
+- Water surfaces (ocean/lake), trees, grass are not created by Build World First yet (plan only).

@@ -1,0 +1,1660 @@
+[Licensing::Module] Trying to connect to existing licensing client channel...
+Built from '6000.5/staging' branch; Version is '6000.5.2f1 (eb73d3b415a1) revision 15430611'; Using compiler version '194234433'; Build Type 'Release'
+OS: 'Windows 11  (10.0.26300) Professional' Language: 'en' Physical Memory: 15681 MB
+BatchMode: 1, IsHumanControllingUs: 0, StartBugReporterOnCrash: 0, Is64bit: 1
+System  architecture: x64
+Process architecture: x64
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-Admin" at "2026-12-25T20:58:59.6392422Z"
+Date: 2026-12-25T20:58:59Z
+[Licensing::Client] Code 10 while verifying Licensing Client signature (process Id: 2276, path: "C:/Program Files/WindowsApps/UnityTechnologies.UnityHub_4.0.4.65535_x64__2vrhnee42bhxm/app/UnityLicensingClient_V1/Unity.Licensing.Client.exe")
+[Licensing::Module] LicensingClient has failed validation; ignoring
+[Licensing::Client] Handshaking with LicensingClient:
+  Version:                 1.19.0+4cc3dda
+  Session Id:              7fdcb2e340ad4404b5c5c55763f55c5c
+  Correlation Id:          ea56cea36e0851c42257d958dd7c2d99
+  External correlation Id: 530031810956105090
+  Machine Id:              MUZrc/eha/CfKy7ThpdbecOn/fE=
+[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-Admin" (connect: 0.00s, validation: 0.00s, handshake: 0.18s)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-Admin-notifications" at "2026-12-25T20:58:59.8217012Z"
+[Licensing::Module] Error: Access token is unavailable; failed to update
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] License group:
+  Id: 11270680703397-UnityPersXXXX
+  Product: Unity Personal
+  Type: Assigned
+  Expiration: Unlimited
+[Licensing::Client] Successfully updated license, isAsync: True, time: 0.01
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] Licensing Background thread has ended after 0.21s
+
+COMMAND LINE ARGUMENTS:
+C:\Program Files\Unity\Hub\Editor\6000.5.2f1\Editor\Unity.exe
+-batchmode
+-projectPath
+C:/Users/Admin/Desktop/Universe Builder/.work/UC_window_v2_test_20261225
+-logFile
+C:\Users\Admin\Desktop\Universe Builder\Logs\UC_WORLDFIRST_V11Q_BUILD.log
+-executeMethod
+UniverseCreator.Editor.Diagnostics.UCWorldBuildDriver.RunWorldFirstBatch
+Successfully changed project path to: C:/Users/Admin/Desktop/Universe Builder/.work/UC_window_v2_test_20261225
+C:/Users/Admin/Desktop/Universe Builder/.work/UC_window_v2_test_20261225
+[UnityMemory] Configuration Parameters - Can be set up in boot.config
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-nav-mesh-worker=65536"
+    "memorysetup-temp-allocator-size-audio-worker=65536"
+    "memorysetup-temp-allocator-size-cloud-worker=32768"
+    "memorysetup-temp-allocator-size-gfx=262144"
+    "memorysetup-temp-allocator-size-preload-manager=33554432"
+    "memorysetup-allocator-temp-initial-block-size-main=262144"
+    "memorysetup-allocator-temp-initial-block-size-worker=262144"
+    "memorysetup-temp-allocator-size-job-worker=262144"
+    "memorysetup-temp-allocator-size-background-worker=32768"
+    "memorysetup-bucket-allocator-granularity=16"
+    "memorysetup-bucket-allocator-bucket-count=8"
+    "memorysetup-bucket-allocator-block-size=33554432"
+    "memorysetup-bucket-allocator-block-count=8"
+    "memorysetup-main-allocator-block-size=16777216"
+    "memorysetup-thread-allocator-block-size=16777216"
+    "memorysetup-main-allocator-mimalloc-enabled=0"
+    "memorysetup-gfx-main-allocator-block-size=16777216"
+    "memorysetup-gfx-thread-allocator-block-size=16777216"
+    "memorysetup-cache-allocator-block-size=4194304"
+    "memorysetup-typetree-allocator-block-size=2097152"
+    "memorysetup-profiler-bucket-allocator-granularity=16"
+    "memorysetup-profiler-bucket-allocator-bucket-count=8"
+    "memorysetup-profiler-bucket-allocator-block-size=33554432"
+    "memorysetup-profiler-bucket-allocator-block-count=8"
+    "memorysetup-profiler-allocator-block-size=16777216"
+    "memorysetup-profiler-editor-allocator-block-size=1048576"
+    "memorysetup-temp-allocator-size-main=16777216"
+    "memorysetup-job-temp-allocator-block-size=2097152"
+    "memorysetup-job-temp-allocator-block-size-background=1048576"
+    "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
+Logging is directed to a specific file, skipping project log.Player connection [20088]  Target information:
+
+Player connection [20088]  * "[IP] 172.17.88.227 [Port] 55504 [Flags] 2 [Guid] 2986289575 [EditorId] 2986289575 [Version] 1048832 [Id] WindowsEditor(7,DESKTOP-NOM4C40) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [20088] Host joined multi-casting on [225.0.0.222:54997]...
+Player connection [20088] Host joined alternative multi-casting on [225.0.0.222:34997]...
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+[Package Manager] Connected to IPC stream "Upm-6604" after 0.6 seconds.
+[Licensing::Client] Successfully resolved entitlement details
+Library Redirect Path: Library/
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+Initialize engine version: 6000.5.2f1 (eb73d3b415a1)
+[Subsystems] Discovering subsystems at path C:/Program Files/Unity/Hub/Editor/6000.5.2f1/Editor/Data/Resources/UnitySubsystems
+[Subsystems] Discovering subsystems at path C:/Users/Admin/Desktop/Universe Builder/.work/UC_window_v2_test_20261225/Assets
+GfxDevice: creating device client; kGfxThreadingModeNonThreaded
+d3d12: failed to query info queue interface (0x80004002).
+Direct3D:
+    Version:         Direct3D 12 [level 12.1]
+    Renderer:        AMD Radeon(TM) Graphics (ID=0x1638)
+    Vendor:          ATI
+    VRAM:            7840 MB
+    App VRAM Budget: 7663 MB
+    Driver:          31.0.21925.1001
+    Unified Memory Architecture
+Initialize mono
+Mono path[0] = 'C:/Program Files/Unity/Hub/Editor/6000.5.2f1/Editor/Data/Managed'
+Mono path[1] = 'C:/Program Files/Unity/Hub/Editor/6000.5.2f1/Editor/Data/BCLExtensions/runtime/netstandard2.1'
+Mono path[2] = 'C:/Program Files/Unity/Hub/Editor/6000.5.2f1/Editor/Data/MonoBleedingEdge/lib/mono/unityjit-win32'
+Mono config path = 'C:/Program Files/Unity/Hub/Editor/6000.5.2f1/Editor/Data/MonoBleedingEdge/etc'
+Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56604
+CodeReloadManager initialized
+ImportWorker Server TCP listen port: 0
+AcceleratorClientConnectionCallback - disconnected - :0
+Begin MonoManager ReloadAssembly
+Registering precompiled unity dll's ...
+Register platform support module: C:/Program Files/Unity/Hub/Editor/6000.5.2f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll
+[Licensing::Client] Successfully resolved entitlement details
+Register platform support module: C:/Program Files/Unity/Hub/Editor/6000.5.2f1/Editor/Data/PlaybackEngines/MetroSupport/UnityEditor.UWP.Extensions.dll
+[Licensing::Client] Successfully resolved entitlement details
+Register platform support module: C:/Program Files/Unity/Hub/Editor/6000.5.2f1/Editor/Data/PlaybackEngines/AndroidPlayer/UnityEditor.Android.Extensions.dll
+[Licensing::Client] Successfully resolved entitlement details
+Register platform support module: C:/Program Files/Unity/Hub/Editor/6000.5.2f1/Editor/Data/PlaybackEngines/iOSSupport/UnityEditor.iOS.Extensions.dll
+Registered in 0.024288 seconds.
+Native extension for iOS target not found
+Native extension for Android target not found
+Native extension for UWP target not found
+Native extension for WindowsStandalone target not found
+Package Manager log level set to [2]
+ScheduleIndexationOnStartup MainProcess:False IndexOnStartup:True
+Mono: successfully reloaded assembly
+- Finished resetting the current domain, in  1.098 seconds
+Domain Reload Profiling: 2433ms
+	BeginReloadAssembly (336ms)
+	RebuildCommonClasses (11ms)
+	RebuildNativeTypeToScriptingClass (38ms)
+	initialDomainReloadingComplete (203ms)
+	LoadAllAssembliesAndSetupDomain (745ms)
+		LoadAssemblies (328ms)
+		AnalyzeDomain (523ms)
+			TypeCache.Refresh (519ms)
+				TypeCache.ScanAssembly (490ms)
+	FinalizeReload (1101ms)
+		SetupLoadedEditorAssemblies (0ms)
+			InitializePlatformSupportModulesInManaged (30ms)
+			BeforeProcessingInitializeOnLoad (235ms)
+			ProcessInitializeOnLoadAttributes (341ms)
+			ProcessInitializeOnLoadMethodAttributes (288ms)
+[Licensing::Client] Successfully resolved entitlement details
+Application.AssetDatabase Initial Refresh Start
+[Package Manager] Restoring resolved packages state from cache
+[Licensing::Client] Successfully resolved entitlement details
+[Package Manager] Registered 22 packages:
+  Packages from [https://packages.unity.com]:
+    com.unity.searcher@4.9.4 (location: C:\Users\Admin\Desktop\Universe Builder\.work\UC_window_v2_test_20261225\Library\PackageCache\com.unity.searcher@d45a78918735)
+    com.unity.burst@1.8.29 (location: C:\Users\Admin\Desktop\Universe Builder\.work\UC_window_v2_test_20261225\Library\PackageCache\com.unity.burst@6bb9aca3ef38)
+    com.unity.nuget.mono-cecil@1.11.6 (location: C:\Users\Admin\Desktop\Universe Builder\.work\UC_window_v2_test_20261225\Library\PackageCache\com.unity.nuget.mono-cecil@ecb9724e46ff)
+    com.unity.test-framework.performance@3.5.0 (location: C:\Users\Admin\Desktop\Universe Builder\.work\UC_window_v2_test_20261225\Library\PackageCache\com.unity.test-framework.performance@8b56083ec0f0)
+  Built-in packages:
+    com.unity.render-pipelines.universal@17.5.0 (location: C:\Users\Admin\Desktop\Universe Builder\.work\UC_window_v2_test_20261225\Library\PackageCache\com.unity.render-pipelines.universal@748d7458cc62)
+    com.unity.modules.audio@1.0.0 (location: C:\Users\Admin\Desktop\Universe Builder\.work\UC_window_v2_test_20261225\Library\PackageCache\com.unity.modules.audio)
+    com.unity.modules.imageconversion@1.0.0 (location: C:\Users\Admin\Desktop\Universe Builder\.work\UC_window_v2_test_20261225\Library\PackageCache\com.unity.modules.imageconversion)
+    com.unity.modules.imgui@1.0.0 (location: C:\Users\Admin\Desktop\Universe Builder\.work\UC_window_v2_test_20261225\Library\PackageCache\com.unity.modules.imgui)
+    com.unity.modules.jsonserialize@1.0.0 (location: C:\Users\Admin\Desktop\Universe Builder\.work\UC_window_v2_test_20261225\Library\PackageCache\com.unity.modules.jsonserialize)
+    com.unity.modules.particlesystem@1.0.0 (location: C:\Users\Admin\Desktop\Universe Builder\.work\UC_window_v2_test_20261225\Library\PackageCache\com.unity.modules.particlesystem)
+    com.unity.modules.physics@1.0.0 (location: C:\Users\Admin\Desktop\Universe Builder\.work\UC_window_v2_test_20261225\Library\PackageCache\com.unity.modules.physics)
+    com.unity.modules.terrain@1.0.0 (location: C:\Users\Admin\Desktop\Universe Builder\.work\UC_window_v2_test_20261225\Library\PackageCache\com.unity.modules.terrain)
+    com.unity.modules.terrainphysics@1.0.0 (location: C:\Users\Admin\Desktop\Universe Builder\.work\UC_window_v2_test_20261225\Library\PackageCache\com.unity.modules.terrainphysics)
+    com.unity.modules.ui@1.0.0 (location: C:\Users\Admin\Desktop\Universe Builder\.work\UC_window_v2_test_20261225\Library\PackageCache\com.unity.modules.ui)
+    com.unity.modules.wind@1.0.0 (location: C:\Users\Admin\Desktop\Universe Builder\.work\UC_window_v2_test_20261225\Library\PackageCache\com.unity.modules.wind)
+    com.unity.render-pipelines.core@17.5.0 (location: C:\Users\Admin\Desktop\Universe Builder\.work\UC_window_v2_test_20261225\Library\PackageCache\com.unity.render-pipelines.core@9fe9377312a8)
+    com.unity.shadergraph@17.5.0 (location: C:\Users\Admin\Desktop\Universe Builder\.work\UC_window_v2_test_20261225\Library\PackageCache\com.unity.shadergraph@2df19e8719bc)
+    com.unity.render-pipelines.universal-config@17.5.0 (location: C:\Users\Admin\Desktop\Universe Builder\.work\UC_window_v2_test_20261225\Library\PackageCache\com.unity.render-pipelines.universal-config@fdda01c80fe3)
+    com.unity.collections@6.5.0 (location: C:\Users\Admin\Desktop\Universe Builder\.work\UC_window_v2_test_20261225\Library\PackageCache\com.unity.collections@a43cabe808ca)
+    com.unity.test-framework@1.7.0 (location: C:\Users\Admin\Desktop\Universe Builder\.work\UC_window_v2_test_20261225\Library\PackageCache\com.unity.test-framework@1405238725ab)
+    com.unity.mathematics@1.4.0 (location: C:\Users\Admin\Desktop\Universe Builder\.work\UC_window_v2_test_20261225\Library\PackageCache\com.unity.mathematics@981956d94fb6)
+    com.unity.ext.nunit@2.1.0 (location: C:\Users\Admin\Desktop\Universe Builder\.work\UC_window_v2_test_20261225\Library\PackageCache\com.unity.ext.nunit@44f7d31723bd)
+[Subsystems] No new subsystems found in resolved package list.
+[Package Manager] Done registering packages in 0.03 seconds
+Starting: C:\Program Files\Unity\Hub\Editor\6000.5.2f1\Editor\Data\Tools\BuildPipeline\bee_backend.exe --ipc --defer-dag-verification --dagfile="Library/Bee/1900b0aE.dag" --continue-on-failure --profile="Library/Bee/backend1.traceevents" ScriptAssemblies
+WorkingDir: C:/Users/Admin/Desktop/Universe Builder/.work/UC_window_v2_test_20261225
+DisplayProgressbar: Compiling Scripts
+ExitCode: 0 Duration: 0s715ms
+[499/617    0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
+*** Tundra build success (0.62 seconds), 1 items updated, 617 evaluated
+AssetDatabase: script compilation time: 1.833947s
+Begin MonoManager ReloadAssembly
+Total cache size 9693356
+Total cache size after purge 9693356, took 00:00:00.2406672
+Native extension for iOS target not found
+Native extension for Android target not found
+Native extension for UWP target not found
+Native extension for WindowsStandalone target not found
+ScheduleIndexationOnStartup MainProcess:True IndexOnStartup:True
+Mono: successfully reloaded assembly
+- Finished resetting the current domain, in  6.139 seconds
+Domain Reload Profiling: 8055ms
+	BeginReloadAssembly (624ms)
+		DisableScriptedObjects (139ms)
+		CreateAndSetChildDomain (90ms)
+	RebuildCommonClasses (23ms)
+	RebuildNativeTypeToScriptingClass (37ms)
+	initialDomainReloadingComplete (153ms)
+	LoadAllAssembliesAndSetupDomain (1076ms)
+		LoadAssemblies (709ms)
+		AnalyzeDomain (352ms)
+			TypeCache.Refresh (242ms)
+				TypeCache.ScanAssembly (221ms)
+			BuildScriptInfoCaches (93ms)
+			ResolveRequiredComponents (14ms)
+	FinalizeReload (6141ms)
+		SetupLoadedEditorAssemblies (0ms)
+			InitializePlatformSupportModulesInManaged (31ms)
+			BeforeProcessingInitializeOnLoad (299ms)
+			ProcessInitializeOnLoadAttributes (4585ms)
+			ProcessInitializeOnLoadMethodAttributes (677ms)
+			AfterProcessingInitializeOnLoad (22ms)
+		AwakeInstancesAfterBackupRestoration (51ms)
+Importing 'GUID: 1142bbad8b9e8c44c83a9775ff120d37 - Path: Packages/com.unity.render-pipelines.core/Tests/Editor/UnifiedRayTracing/TraceRays.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.03 seconds
+
+Compiling Ray Tracing Shader "TraceRays.urtshader", keywords = <no keywords>
+    finished in 0.02 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: 1142bbad8b9e8c44c83a9775ff120d37' -> (Import Result ID: '288d9c7d26375e37f2fca9b93c016526') in 0.116 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=2c26b19789539803cce826f9a405bce2 DependenciesID=fae5c31879ac4b91df8cd38eecc8c73f StaticDependenciesID=83382896bf2194e2afb7a814a9f914cd 
+Importing 'GUID: d19f4f8a13b6edb48b986a47ec96402e - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/LightmapShadowMaskIntegration.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "LightmapShadowMaskIntegration.urtshader", keywords = <no keywords>
+    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: d19f4f8a13b6edb48b986a47ec96402e' -> (Import Result ID: 'ab680baa155ddcd2693c0e91c5992cfb') in 0.062 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=7c6e8ea87bd6cc6989f0ea66e2e16849 DependenciesID=e551a707a3c1bcb4f049e788c6b967f5 StaticDependenciesID=14c19d6e640993fbe77b1f068828bf12 
+Importing 'GUID: 737a1597422c12547a8714d76a9406ec - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/LightmapGBufferDebug.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "LightmapGBufferDebug.urtshader", keywords = <no keywords>
+    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: 737a1597422c12547a8714d76a9406ec' -> (Import Result ID: '7755160d8e02f9f3b84126fca1f72b4e') in 0.029 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=1764db01a906e13f3d2497607cfd376e DependenciesID=335b064b84db0de4e86b5886f2177142 StaticDependenciesID=8d11f009385b3a4cea3b53c3339efefb 
+Importing 'GUID: f32463968f29423cad25aee15a14b9f1 - Path: Packages/com.unity.render-pipelines.core/Runtime/Lighting/SurfaceCache/PunctualLightSampling.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "PunctualLightSampling.urtshader", keywords = <no keywords>
+    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: f32463968f29423cad25aee15a14b9f1' -> (Import Result ID: '875c914e5d32e435753cb916e1f46f09') in 0.089 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=a32e137a8510d641d727525e8dd6eec6 DependenciesID=64d324451c7181dc2b0aca57b37c709d StaticDependenciesID=fae2d39a41418b21bab2b70cd0d272f0 
+Importing 'GUID: 1451d029813b192429211be28181beab - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/LightmapNormalIntegration.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "LightmapNormalIntegration.urtshader", keywords = <no keywords>
+    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: 1451d029813b192429211be28181beab' -> (Import Result ID: '1cf3146b6679aa5fe533a0210618eadc') in 0.029 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=bd38330835ef916b0341ee7d8b20778f DependenciesID=abe7649ef5c9ccfc8dfdb6e9db92c443 StaticDependenciesID=6695b2a8ac591a9580bdd3907887ec37 
+Importing 'GUID: 94a070d33e408384bafc1dea4a565df9 - Path: Packages/com.unity.render-pipelines.core/Editor/Lighting/ProbeVolume/RenderingLayerMask/TraceRenderingLayerMask.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "TraceRenderingLayerMask.urtshader", keywords = <no keywords>
+    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: 94a070d33e408384bafc1dea4a565df9' -> (Import Result ID: '2f640338e0fe0056d91c8f21a30d2b83') in 0.026 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=9d24797849e372f91c53b24167c41561 DependenciesID=b6cf9364fd1981d0f4ce337bd811a280 StaticDependenciesID=76c56abbfe1dea1698b482e1c311a1b3 
+Importing 'GUID: 94a39d12848d8d64ca962a72b74e7c50 - Path: Packages/com.unity.render-pipelines.core/Runtime/Lighting/SurfaceCache/Estimation.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "Estimation.urtshader", keywords = <no keywords>
+    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: 94a39d12848d8d64ca962a72b74e7c50' -> (Import Result ID: '7e9c1668d6c2bf249092cf5dcdcc0c96') in 0.021 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=c8edf09c89169654ea791bdd29e34114 DependenciesID=cb5f8c152d312e8034acd955c9c52e09 StaticDependenciesID=3d83c90598d39b20511fc2d468edef81 
+Importing 'GUID: 6513c3b892e933c4f8d00c19d5c47532 - Path: Packages/com.unity.render-pipelines.core/Tests/Editor/UnifiedRayTracing/TraceTransparentRays.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "TraceTransparentRays.urtshader", keywords = <no keywords>
+    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: 6513c3b892e933c4f8d00c19d5c47532' -> (Import Result ID: '8ff6638306b7df3da9d6cc1125317b43') in 0.016 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=2f07b5e020181618203d592d9255d915 DependenciesID=2acb058f0aa3ff5bdf78f42a4e5a95ee StaticDependenciesID=8372fb0bb36e1468fa9601c49a86d0e6 
+Importing 'GUID: 7624adbeb148b5c48ab5ab660cc2602a - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/LightmapIndirectIntegration.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "LightmapIndirectIntegration.urtshader", keywords = <no keywords>
+    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: 7624adbeb148b5c48ab5ab660cc2602a' -> (Import Result ID: '07b8397f3b8dff669b1fedfaa8fa8bc4') in 0.046 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=8cd1df4d14442113af6d8a920b6da275 DependenciesID=1334cb73811394b2eb10de08807c4316 StaticDependenciesID=67a45332e0f51102f9bb9c93a750d036 
+Importing 'GUID: e9f4de6d1e07fb94f9a60d35b618f724 - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/LightmapGBufferIntegration.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "LightmapGBufferIntegration.urtshader", keywords = <no keywords>
+    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: e9f4de6d1e07fb94f9a60d35b618f724' -> (Import Result ID: 'b828fbd61a8f6f2472ed0e4573ce05d0') in 0.024 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=98e2fc1c206baa8d5bd7a44de2d50f23 DependenciesID=58de876ae124d0048f29101c609c7175 StaticDependenciesID=8b26c93a6e3373b36ba430a420b17d9a 
+Importing 'GUID: 5a2a534753fbdb44e96c3c78b5a6999d - Path: Packages/com.unity.render-pipelines.core/Editor/Lighting/ProbeVolume/DynamicGI/DynamicGISkyOcclusion.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "DynamicGISkyOcclusion.urtshader", keywords = <no keywords>
+    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: 5a2a534753fbdb44e96c3c78b5a6999d' -> (Import Result ID: 'c95e5f35fa0512f05868a74324a7cf2e') in 0.025 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=1fd29b2d8bad7143e7c9142cf6d88738 DependenciesID=de061afbb124cc050a08cf17f43d5559 StaticDependenciesID=41b936436a30154af8a3b61f441fd564 
+Importing 'GUID: 5bbebdef5916845478fcef13fa10d89f - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/LightmapDirectIntegration.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "LightmapDirectIntegration.urtshader", keywords = <no keywords>
+    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: 5bbebdef5916845478fcef13fa10d89f' -> (Import Result ID: '7e8a9691ab3468fc0b06bb1fd395441b') in 0.035 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=d29f7d60e85dca65a017daf1ea1a49a1 DependenciesID=faff493253e59dad879fe7787a36c881 StaticDependenciesID=49e7ce722dcdec23942b360d8297bad5 
+Importing 'GUID: fbc59f55df2416344b008dc23753cae2 - Path: Packages/com.unity.render-pipelines.core/Tests/Editor/UnifiedRayTracing/TraceRaysAndFetchAttributes.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "TraceRaysAndFetchAttributes.urtshader", keywords = <no keywords>
+    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: fbc59f55df2416344b008dc23753cae2' -> (Import Result ID: 'd68e2a743d4c24b8100114b1eed4c7b9') in 0.017 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=a77af709621397bdf8af25b737d54a46 DependenciesID=b336fa17c5755f5fd0874e7713fcabaf StaticDependenciesID=8530ce6573ae9a6cd0b7e3b83f0a29ad 
+Importing 'GUID: 1c410815c01ce1d4d82c645c0cd45747 - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/LightmapAOIntegration.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "LightmapAOIntegration.urtshader", keywords = <no keywords>
+    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: 1c410815c01ce1d4d82c645c0cd45747' -> (Import Result ID: 'ace9ae85e844c39ec19fce9c8633f46f') in 0.031 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=781017aa43d89846f0d3f3c4397ba4b7 DependenciesID=5558dae430143cd20473dac0f68add68 StaticDependenciesID=750dfd3ce8976c275bbe79cdc0d3127f 
+Importing 'GUID: 2c32233d92a2d0745930664c087c5c9a - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/ProbeIntegrationValidity.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "ProbeIntegrationValidity.urtshader", keywords = <no keywords>
+    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: 2c32233d92a2d0745930664c087c5c9a' -> (Import Result ID: 'ae8756d8a16f28e56dd3e9f19c2797b0') in 0.026 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=8fa7f935ba4a6755d22f428b4a3c69a1 DependenciesID=752f5d785afc04b7d13411a2073bf4cf StaticDependenciesID=29b4a31e24ae88c796e0b3135dc8eb9b 
+Importing 'GUID: ace95ac84e213794891b4bd7c9b3c158 - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/LightmapValidityIntegration.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "LightmapValidityIntegration.urtshader", keywords = <no keywords>
+    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: ace95ac84e213794891b4bd7c9b3c158' -> (Import Result ID: '2c883261bb1ff72cf2c551f5cdab9fbd') in 0.026 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=0d93632b89e3f6c3bb516a777d5f0d55 DependenciesID=5fd1c1a4eaa4632c8ea4b6e1313cbf3c StaticDependenciesID=ba52e4c5fecd98843b40eedfc4866f08 
+Importing 'GUID: 5ecdabd800f05984696f22ba95284516 - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/ProbeIntegrationIndirect.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "ProbeIntegrationIndirect.urtshader", keywords = <no keywords>
+    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: 5ecdabd800f05984696f22ba95284516' -> (Import Result ID: 'a587c914d4a9079672e06f0af7f65ff7') in 0.034 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=b0541344fd2674208c009018bd3ba2da DependenciesID=044bd24612ddbb779a62f35550a98f7f StaticDependenciesID=e2c127f94ccdcb83ca23463fb1f2a2e5 
+Importing 'GUID: 6e0b547bab30a804c8123974120d583f - Path: Packages/com.unity.render-pipelines.core/Tests/Runtime/PathTracing/PathIteratorTest.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "PathIteratorTest.urtshader", keywords = <no keywords>
+    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: 6e0b547bab30a804c8123974120d583f' -> (Import Result ID: '4756362f472bcb3c67bae78f04da35fb') in 0.034 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=ddd0f831192c6c1ab3b5cb1f72c28bee DependenciesID=fcdaaaa9a8e7c42a17b8d391f60d1fb2 StaticDependenciesID=109768bf87f2aa9106ce5a61082f1a11 
+Importing 'GUID: de3013e16d99f2746ab1735ec06a660b - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/ProbeIntegrationOcclusion.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "ProbeIntegrationOcclusion.urtshader", keywords = <no keywords>
+    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: de3013e16d99f2746ab1735ec06a660b' -> (Import Result ID: '7a46beca528e6423ea55010ba3784d86') in 0.032 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=b01209b3ae237bdbedbeb21f1da1947f DependenciesID=c8943cdba6d17027325378afb28ddbb4 StaticDependenciesID=b27c26bc9001d433eb4742192dec8cdb 
+Importing 'GUID: 1f9bfe60b4ad75943a5281839c1a4e5c - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/ProbeIntegrationDirect.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "ProbeIntegrationDirect.urtshader", keywords = <no keywords>
+    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: 1f9bfe60b4ad75943a5281839c1a4e5c' -> (Import Result ID: 'dc49dd0ca569d284c73b499299198bff') in 0.044 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=6e1eebd8cdab9e5032750bdff4e97d3f DependenciesID=74af8e8b2a84a9256cc60d1c26daf5ea StaticDependenciesID=9976b23c91526db98b62402ee2637b09 
+Importing 'GUID: ff2cbab5da58bf04d82c5f34037ed123 - Path: Packages/com.unity.render-pipelines.core/Editor/Lighting/ProbeVolume/VirtualOffset/TraceVirtualOffset.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "TraceVirtualOffset.urtshader", keywords = <no keywords>
+    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: ff2cbab5da58bf04d82c5f34037ed123' -> (Import Result ID: '33744dcc267bad2660f28cbd6d68ea43') in 0.022 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=28e30cf87bf8b1b8243963e9930c5724 DependenciesID=a78b6fad61a2a0e99fc1c53a2f679a19 StaticDependenciesID=bb01cef5f5bbfce7bb5614b4f3a2af7b 
+Starting new worker id: 0 with log in C:/Users/Admin/Desktop/Universe Builder/.work/UC_window_v2_test_20261225/Logs/AssetImportWorkerHW0.log
+
+Asset Pipeline Refresh (id=3c2925006e207bd4295be9b948a0e20e): Total: 13.639 seconds - Initiated by InitialRefreshV2(ForceSynchronousImport)
+	(Values over 0.05ms)
+	Summary:
+		Imports: total=21 (actual=21, local cache=0, cache server=0)
+		Asset DB Process Time: managed=10 ms, native=7906 ms
+		Asset DB Callback time: managed=566 ms, native=1154 ms
+		Scripting: domain reloads=1, domain reload time=2050 ms, compile time=1837 ms, other=113 ms
+		Project Asset Count: scripts=867, non-scripts=3888
+		Asset File Changes: new=0, changed=0, moved=0, deleted=0
+		Scan Filter Count: 0
+	InvokePackagesCallback: 39.504ms
+	ApplyChangesToAssetFolders: 1.178ms
+	Scan: 147.855ms
+	Collect global state as custom dependencies: 16.519ms
+	CategorizeScriptCompilationAssets: 38.909ms
+	ProcessAssetsWithTransientArtifactChanges: 114.785ms
+	CategorizeAssets: 118.733ms
+	CompileScripts: 1837.338ms
+	ImportOutOfDateAssets: 7157.587ms (6161.463ms without children)
+		ImportManagerImport: 811.369ms (3.690ms without children)
+			UpdateCategorizedAssets: 2.473ms
+		ReloadNativeAssets: 0.080ms
+		UnloadImportedAssets: 2.885ms
+		ReloadImportedAssets: 2.984ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 1.437ms
+		ImportSchedulerStart: 180.334ms
+	PostProcessAllAssets: 1683.950ms
+		RaytracingShaderImportPostprocess 575.456ms
+		ComputeShaderImportPostprocess 534.343ms
+		VCAutoAddAssetPostprocess 3.293ms
+		XRBuildSystem.XRAssetImported 0.230ms
+		PostProcessCallbackCreateDeferredMaterials 0.100ms
+		SpeedTreeImporter.PostprocessAllAssets 0.083ms
+		ShaderAssetModifiedCallback 0.080ms
+		AssemblyValidation.PostprocessAllAssets 0.054ms
+		BlockShaderImporter.PostprocessAllAssets 0.051ms
+		MonoPostProcessAllAssets: 566.558ms
+			AssetPostprocessor.OnPostprocessAllAssets 331.105ms
+			StyleCatalogPostProcessor.OnPostprocessAllAssets 49.645ms
+			UniversalRenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 49.638ms
+			BuilderAssetPostprocessor.OnPostprocessAllAssets 37.257ms
+			ShaderGraphAssetPostProcessor.OnPostprocessAllAssets 8.685ms
+			WindowAssetPostprocessingWatcher.OnPostprocessAllAssets 7.820ms
+			SpeedTree9Postprocessor.OnPostprocessAllAssets 7.545ms
+			SyncVS.PostprocessSyncProject 6.766ms
+			AssetChangedListener.OnPostprocessAllAssets 6.644ms
+			RetainedModeAssetPostprocessor.OnPostprocessAllAssets 5.698ms
+			MaterialPostprocessor.OnPostprocessAllAssets 3.670ms
+			RenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 2.857ms
+			SampleDependencyImporterPostProcessor.OnPostprocessAllAssets 1.850ms
+			TextAssetPostProcessor.OnPostprocessAllAssets 1.718ms
+			PostProcessor.OnPostprocessAllAssets 1.528ms
+			ArtifactBrowserPostProcessor.OnPostprocessAllAssets 1.454ms
+			ReferencedClipsPostProcessor.OnPostprocessAllAssets 1.320ms
+			ShaderReflectionAssetPostProcessor.OnPostprocessAllAssets 1.141ms
+			TerrainToolbarOverlayPostProcessor.OnPostprocessAllAssets 1.000ms
+			ConfigAssetsTracker.OnPostprocessAllAssets 0.953ms
+			AssetDatabaseCallbacks.OnPostprocessAllAssets 0.845ms
+			AssetEvents.OnPostprocessAllAssets 0.747ms
+			AudioMixerPostprocessor.OnPostprocessAllAssets 0.745ms
+			SpeedTreePostProcessor.OnPostprocessAllAssets 0.656ms
+			ScenarioDriftAssetsTracker.OnPostprocessAllAssets 0.486ms
+			AudioContainerPostProcessor.OnPostprocessAllAssets 0.211ms
+	PostAssetChangesProfiler: 3.556ms
+	UnloadStreamsBegin: 2.624ms
+	PersistCurrentRevisions: 0.596ms
+	GenerateScriptTypeHashes: 3.869ms
+	GenerateScriptTypeSerializationHashes: 6.760ms
+	Untracked: 2440.205ms
+
+Application.AssetDatabase Initial Refresh End
+Scanning for USB devices : 7.446ms
+Initializing Unity extensions:
+[MODES] ModeService[none].Initialize
+[MODES] ModeService[none].LoadModes
+[MODES] Loading mode Default (0) for mode-current-id-Universe Builder
+Unloading 117 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 4359 unused Assets / (21.7 MB). Loaded Objects now: 5070.
+Memory consumption went from 380.9 MB to 359.1 MB.
+Total: 33.597400 ms (FindLiveObjects: 0.973900 ms CreateObjectMapping: 2.595400 ms MarkObjects: 12.983900 ms  DeleteObjects: 17.030100 ms)
+
+UC_WORLDFIRST_BENCH START unity=6000.5.2f1 project=C:\Users\Admin\Desktop\Universe Builder\.work\UC_window_v2_test_20261225 batch=True gfx=Direct3D12 data=C:\Users\Admin\Desktop\Universe Builder\.work\UC_window_v2_test_20261225\Logs\UC_WORLDFIRST_BENCH_20261225_235921_DATA.txt
+UC_WORLDFIRST_BENCH HOST cores=12 ramMiB=15681 globalWorkerLimit=4
+[GWTS] world: lighting graph nodes=8 wires=17 west=(x:-10000.00, y:-10000.00, width:10000.00, height:20000.00) east=(x:0.00, y:-10000.00, width:10000.00, height:20000.00) climateRegion=west65 blend=3500 weatherBlendM=3500
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UniverseCreator.Editor.Diagnostics.UCWorldBuildDriver:BuildLightingGraph (UniverseCreator.Nodes.Graph,single) (at Assets/UniverseCreator/Core/Editor/Diagnostics/UCWorldBuildDriver.Graphs.cs:77)
+UniverseCreator.Editor.Diagnostics.UCWorldBuildDriver/<RunWorldFirstBatch>d__171:MoveNext () (at Assets/UniverseCreator/Core/Editor/Diagnostics/UCWorldBuildDriver.WorldFirstBench.cs:132)
+System.Runtime.CompilerServices.AsyncVoidMethodBuilder:Start<UniverseCreator.Editor.Diagnostics.UCWorldBuildDriver/<RunWorldFirstBatch>d__171> (UniverseCreator.Editor.Diagnostics.UCWorldBuildDriver/<RunWorldFirstBatch>d__171&)
+UniverseCreator.Editor.Diagnostics.UCWorldBuildDriver:RunWorldFirstBatch ()
+
+(Filename: Assets/UniverseCreator/Core/Editor/Diagnostics/UCWorldBuildDriver.Graphs.cs Line: 77)
+
+[GWTS] world: main graph nodes=39 wires=57 rules=10 scale=1 snowLine=0.72 edgeFalloffM=1400 edgeHeight=0.1 lakes=14 riverInit=0 familiesPerKm2=0.36 trenchBankMul=1 depthScale=1.15 longRiversPerKm=5 longOn=1 longMaxFrac=0.6 longMinFrac=0.667 lakeBasinDepth=0.01 maxEnforcedCut=90 landRadius=0.8 worldHeightM=1800 voronoiCellM=4200 voronoiClampMax=0.62 voronoiBlendOpacity=0.22
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UniverseCreator.Editor.Diagnostics.UCWorldBuildDriver:BuildMainGraph (UniverseCreator.Nodes.Graph,single) (at Assets/UniverseCreator/Core/Editor/Diagnostics/UCWorldBuildDriver.Graphs.cs:362)
+UniverseCreator.Editor.Diagnostics.UCWorldBuildDriver/<RunWorldFirstBatch>d__171:MoveNext () (at Assets/UniverseCreator/Core/Editor/Diagnostics/UCWorldBuildDriver.WorldFirstBench.cs:141)
+System.Runtime.CompilerServices.AsyncVoidMethodBuilder:Start<UniverseCreator.Editor.Diagnostics.UCWorldBuildDriver/<RunWorldFirstBatch>d__171> (UniverseCreator.Editor.Diagnostics.UCWorldBuildDriver/<RunWorldFirstBatch>d__171&)
+UniverseCreator.Editor.Diagnostics.UCWorldBuildDriver:RunWorldFirstBatch ()
+
+(Filename: Assets/UniverseCreator/Core/Editor/Diagnostics/UCWorldBuildDriver.Graphs.cs Line: 362)
+
+UC_WORLDFIRST_BENCH GRAPHS lightingNodes=8 terrainNodes=39 terrainWires=57 requiresTerrainClimate=True
+UC_WORLDFIRST_BENCH WATER pushed=8 waterLayer=4 seaLevel=0.26
+UC_WORLDFIRST_BENCH BUDGET recommendedMiB=1201 budgetMiB=4096 mem=managed=0 native=0 resident=0 pinned=0 peak=0 limit=4294967296 evictions=0
+UC_WORLDFIRST_BENCH GRID cells=0,0 size=10x10 anchor=-10000,0,-10000 cellSize=2000 chunkRes=513 chunkSize=2000 worldSize=20000,1800,20000 maxHeight=1800
+UC_WORLDFIRST_BENCH BUILD invoke tiles=2 tileSamples=513 UC_SEAM_FADE_METRES=(unset) memBefore=managed=0 native=0 resident=0 pinned=0 peak=0 limit=4294967296 evictions=0
+UC_WORLDFIRST_BENCH PROCESS before workingSet=0 privateBytes=0 peakWorkingSet=0 peakPaged=0 peakVirtual=0 managedHeap=663199744
+UC_WORLDFIRST_BENCH NATIVE before status=Managed until the next opted-in rebuild acceptedPasses=0 dllExists=True shaExists=True arch=X64
+D3D11 device created for Microsoft Media Foundation video decoding.
+[Project] Loading completed in 22.191 seconds
+	Project init time: 				19.250 seconds
+		Template init time: 		0.000 seconds
+		Package Manager init time: 		0.625 seconds
+		Asset Database init time: 		1.126 seconds
+		Global illumination init time: 	0.004 seconds
+		Assemblies load time: 			2.549 seconds
+		Unity extensions init time: 	0.031 seconds
+		Asset Database refresh time: 	13.640 seconds
+	Scene opening time: 			2.603 seconds
+##utp:{"type":"ProjectInfo","version":2,"phase":"Immediate","time":1798232361804,"processId":6604,"projectLoad":22.1908771,"projectInit":19.2497854,"templateInit":0.0,"packageManagerInit":0.6252399,"assetDatabaseInit":1.1258593,"globalIlluminationInit":0.0039771,"assembliesLoad":2.5494235,"unityExtensionsInit":0.0308636,"assetDatabaseRefresh":13.6395574,"sceneOpening":2.6027262}
+##utp:{"type":"EditorInfo","version":2,"phase":"Immediate","time":1798232361804,"processId":6604,"editorVersion":"6000.5.2f1 (eb73d3b415a1)","branch":"6000.5/staging","buildType":"Release","platform":"Windows"}
+[UC World First] PROBE skipped: 21 cached margins for UC.WorldFirst.Margins.E2810AF49BA5EFE1.3906
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UniverseCreator.Editor.Windows.UCWorldFirstBuilderWindow/<Build>d__10:MoveNext () (at Assets/UniverseCreator/Core/Editor/Windows/UCWorldFirstBuilderWindow.cs:120)
+System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:InvokeMoveNext (object)
+System.Threading.ExecutionContext:RunInternal (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+System.Threading.ExecutionContext:Run (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:Run ()
+System.Threading.Tasks.AwaitTaskContinuation:InvokeAction (object)
+System.Threading.Tasks.AwaitTaskContinuation:RunCallback (System.Threading.ContextCallback,object,System.Threading.Tasks.Task&)
+System.Threading.Tasks.SynchronizationContextAwaitTaskContinuation:Run (System.Threading.Tasks.Task,bool)
+System.Threading.Tasks.Task:FinishContinuations ()
+System.Threading.Tasks.Task:FinishStageThree ()
+System.Threading.Tasks.Task`1<bool>:TrySetResult (bool)
+System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<bool>:SetResult (bool)
+UniverseCreator.TerrainSystem.UCWorldGraphBindings/<PrepareTerrainClimateAsync>d__46:MoveNext () (at Assets/UniverseCreator/Core/Runtime/Terrain/UCWorldGraphBindings.Lighting.cs:281)
+System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:InvokeMoveNext (object)
+System.Threading.ExecutionContext:RunInternal (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+System.Threading.ExecutionContext:Run (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:Run ()
+System.Threading.Tasks.AwaitTaskContinuation:InvokeAction (object)
+System.Threading.Tasks.AwaitTaskContinuation:RunCallback (System.Threading.ContextCallback,object,System.Threading.Tasks.Task&)
+System.Threading.Tasks.SynchronizationContextAwaitTaskContinuation:Run (System.Threading.Tasks.Task,bool)
+System.Threading.Tasks.Task:FinishContinuations ()
+System.Threading.Tasks.Task:FinishStageThree ()
+System.Threading.Tasks.Task`1<bool>:TrySetResult (bool)
+System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<bool>:SetResult (bool)
+UniverseCreator.TerrainSystem.UCWorldGraphBindings/<EvaluateLightingAsync>d__40:MoveNext () (at Assets/UniverseCreator/Core/Runtime/Terrain/UCWorldGraphBindings.Lighting.cs:210)
+System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:InvokeMoveNext (object)
+System.Threading.ExecutionContext:RunInternal (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+System.Threading.ExecutionContext:Run (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:Run ()
+System.Threading.Tasks.AwaitTaskContinuation:InvokeAction (object)
+System.Threading.Tasks.AwaitTaskContinuation:RunCallback (System.Threading.ContextCallback,object,System.Threading.Tasks.Task&)
+System.Threading.Tasks.SynchronizationContextAwaitTaskContinuation:Run (System.Threading.Tasks.Task,bool)
+System.Threading.Tasks.Task:FinishContinuations ()
+System.Threading.Tasks.Task:FinishStageThree ()
+System.Threading.Tasks.Task`1<UniverseCreator.TerrainSystem.GraphVegetationResult>:TrySetResult (UniverseCreator.TerrainSystem.GraphVegetationResult)
+System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<UniverseCreator.TerrainSystem.GraphVegetationResult>:SetResult (UniverseCreator.TerrainSystem.GraphVegetationResult)
+UniverseCreator.TerrainSystem.UCWorldGraphBindings/<EvaluateRegionAsync>d__156:MoveNext () (at Assets/UniverseCreator/Core/Runtime/Terrain/UCWorldGraphBindings.cs:385)
+System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:InvokeMoveNext (object)
+System.Threading.ExecutionContext:RunInternal (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+System.Threading.ExecutionContext:Run (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:Run ()
+System.Threading.Tasks.SynchronizationContextAwaitTaskContinuation/<>c:<.cctor>b__7_0 (object)
+UnityEngine.UnitySynchronizationContext/WorkRequest:Invoke ()
+UnityEngine.UnitySynchronizationContext:Exec ()
+UnityEngine.UnitySynchronizationContext:ExecuteTasks ()
+
+(Filename: Assets/UniverseCreator/Core/Editor/Windows/UCWorldFirstBuilderWindow.cs Line: 120)
+
+[Licensing::Client] Successfully resolved entitlement details
+[UC restore] worlds=0 openedScene=False
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UniverseCreator.Editor.Utilities.EditModeChunkDriver:RestoreWorlds (UnityEngine.SceneManagement.Scene) (at Assets/UniverseCreator/Core/Editor/Utilities/EditModeChunkDriver.cs:112)
+UniverseCreator.Editor.Utilities.EditModeChunkDriver:OnEditorUpdate () (at Assets/UniverseCreator/Core/Editor/Utilities/EditModeChunkDriver.cs:191)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: Assets/UniverseCreator/Core/Editor/Utilities/EditModeChunkDriver.cs Line: 112)
+
+Worker ready: AssetImportWorkerHW0 0
+[UC restore] worlds=0 openedScene=False
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UniverseCreator.Editor.Utilities.EditModeChunkDriver:RestoreWorlds (UnityEngine.SceneManagement.Scene) (at Assets/UniverseCreator/Core/Editor/Utilities/EditModeChunkDriver.cs:112)
+UniverseCreator.Editor.Utilities.EditModeChunkDriver:RestoreAll () (at Assets/UniverseCreator/Core/Editor/Utilities/EditModeChunkDriver.cs:104)
+UnityEditor.EditorApplication:Internal_CallDelayFunctions ()
+
+(Filename: Assets/UniverseCreator/Core/Editor/Utilities/EditModeChunkDriver.cs Line: 112)
+
+Start Indexing on Editor startup
+[Indexing] Starting Initial Indexing for Assets
+UC_WORLDFIRST_BENCH PEAK t=1.139 peak=3000257 status=Preparing water drainage... live:
+entries=9 pinned=290161 eligible=1316704
+  Matrix key=wf-terrain-010:0 managed=260240 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-002:0 managed=260240 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-012:0 managed=199056 native=0 pins=0 retained=False
+  Matrix key=outputs managed=199056 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-000:0 managed=199056 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-013:0 managed=199056 native=0 pins=0 retained=False
+  Matrix key=outputs managed=149136 native=0 pins=1 retained=False
+  OutputBag key=outputs managed=139353 native=0 pins=1 retained=False
+[UnityConnectServicesConfig] config is NOT valid, switching to default
+Created GICache directory at C:/Users/Admin/AppData/LocalLow/Unity/Caches/GiCache. Took: 0.054s, timestamps: [22.197 - 22.251]
+UC_WORLDFIRST_BENCH PEAK t=3.028 peak=7670621 status=Preparing water drainage... live:
+entries=17 pinned=5767437 eligible=1903184
+  Matrix key=wf-terrain-002:0 managed=5588636 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-010:0 managed=260240 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-002:0 managed=260240 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-012:0 managed=199056 native=0 pins=0 retained=False
+  Matrix key=outputs managed=199056 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-000:0 managed=199056 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-013:0 managed=199056 native=0 pins=0 retained=False
+  Matrix key=outputs managed=149136 native=0 pins=0 retained=False
+UC_WORLDFIRST_BENCH PEAK t=3.259 peak=12960761 status=Preparing water drainage... live:
+entries=18 pinned=5468941 eligible=7491820
+  Matrix key=wf-terrain-002:0 managed=5588636 native=0 pins=0 retained=False
+  Matrix key=outputs managed=5290140 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-010:0 managed=260240 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-002:0 managed=260240 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-012:0 managed=199056 native=0 pins=0 retained=False
+  Matrix key=outputs managed=199056 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-000:0 managed=199056 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-013:0 managed=199056 native=0 pins=0 retained=False
+UC_WORLDFIRST_BENCH PEAK t=3.52 peak=23541041 status=Preparing water drainage... live:
+entries=20 pinned=16049221 eligible=7491820
+  Matrix key=wf-terrain-002:0 managed=5588636 native=0 pins=0 retained=False
+  Matrix key=outputs managed=5290140 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-001:0 managed=5290140 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-007:0 managed=5290140 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-010:0 managed=260240 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-002:0 managed=260240 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-012:0 managed=199056 native=0 pins=0 retained=False
+  Matrix key=outputs managed=199056 native=0 pins=0 retained=False
+UC_WORLDFIRST_BENCH PEAK t=4.818 peak=34121321 status=Preparing water drainage... live:
+entries=22 pinned=26629501 eligible=7491820
+  Matrix key=wf-terrain-002:0 managed=5588636 native=0 pins=0 retained=False
+  Matrix key=outputs managed=5290140 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-001:0 managed=5290140 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-007:0 managed=5290140 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-004:0 managed=5290140 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-008:0 managed=5290140 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-010:0 managed=260240 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-002:0 managed=260240 native=0 pins=0 retained=False
+UC_WORLDFIRST_BENCH PEAK t=6.366 peak=44701601 status=Preparing water drainage... live:
+entries=24 pinned=37209781 eligible=7491820
+  Matrix key=wf-terrain-002:0 managed=5588636 native=0 pins=0 retained=False
+  Matrix key=outputs managed=5290140 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-001:0 managed=5290140 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-007:0 managed=5290140 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-004:0 managed=5290140 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-008:0 managed=5290140 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-005:0 managed=5290140 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-009:0 managed=5290140 native=0 pins=1 retained=False
+UC_WORLDFIRST_BENCH PEAK t=7.129 peak=55580377 status=Preparing water drainage... live:
+entries=26 pinned=42499921 eligible=13080456
+  Matrix key=wf-terrain-002:0 managed=5588636 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-010:0 managed=5588636 native=0 pins=0 retained=False
+  Matrix key=outputs managed=5290140 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-001:0 managed=5290140 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-007:0 managed=5290140 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-004:0 managed=5290140 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-008:0 managed=5290140 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-005:0 managed=5290140 native=0 pins=1 retained=False
+UC_WORLDFIRST_BENCH PEAK t=7.386 peak=60870517 status=Preparing water drainage... live:
+entries=27 pinned=47790061 eligible=13080456
+  Matrix key=wf-terrain-002:0 managed=5588636 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-010:0 managed=5588636 native=0 pins=0 retained=False
+  Matrix key=outputs managed=5290140 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-001:0 managed=5290140 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-007:0 managed=5290140 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-004:0 managed=5290140 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-008:0 managed=5290140 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-005:0 managed=5290140 native=0 pins=1 retained=False
+UC_WORLDFIRST_BENCH PEAK t=7.854 peak=71450797 status=Preparing water drainage... live:
+entries=29 pinned=58370341 eligible=13080456
+  Matrix key=wf-terrain-002:0 managed=5588636 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-010:0 managed=5588636 native=0 pins=0 retained=False
+  Matrix key=outputs managed=5290140 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-001:0 managed=5290140 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-007:0 managed=5290140 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-004:0 managed=5290140 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-008:0 managed=5290140 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-005:0 managed=5290140 native=0 pins=1 retained=False
+UC_WORLDFIRST_BENCH PEAK t=11.161 peak=76468537 status=Preparing water drainage... live:
+entries=23 pinned=5196541 eligible=34241016
+  Matrix key=wf-terrain-002:0 managed=5588636 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-010:0 managed=5588636 native=0 pins=0 retained=False
+  Matrix key=outputs managed=5290140 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-012:0 managed=5290140 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-000:0 managed=5290140 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-013:0 managed=5290140 native=0 pins=0 retained=False
+  Matrix key=outputs managed=5017740 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-010:0 managed=260240 native=0 pins=0 retained=False
+UC_WORLDFIRST_BENCH BUILD running elapsedS=12.246 status=Preparing water drainage... mem=managed=39437557 native=0 resident=39437557 pinned=5196541 peak=76468537 limit=4294967296 evictions=0 processWorkingSet=0 processPrivate=0
+UC_WORLDFIRST_BENCH PEAK t=19.805 peak=104225033 status=Preparing water drainage... live:
+entries=31 pinned=37927741 eligible=66297292
+  Object key= managed=33554496 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-002:0 managed=5588636 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-010:0 managed=5588636 native=0 pins=0 retained=False
+  Matrix key=outputs managed=5290140 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-012:0 managed=5290140 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-000:0 managed=5290140 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-013:0 managed=5290140 native=0 pins=0 retained=False
+  Matrix key=outputs managed=5017740 native=0 pins=0 retained=False
+[UC Lake Mask] node wf-terrain-021: eligible 30, selected 14, area 9178915 m2 (res 1024, depth floor 0.01 = 18 m, area 150000..2500000 m2, max 14)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UniverseCreator.Nodes.Creators.HydrologyNode:LakeMask (UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Creators/HydrologyNode.cs:231)
+UniverseCreator.Nodes.Creators.HydrologyNode:Generate (int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Creators/HydrologyNode.cs:185)
+UniverseCreator.Nodes.GraphEvaluator:PullNodeCore (UniverseCreator.Nodes.Generator,int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/GraphEvaluator.cs:306)
+UniverseCreator.Nodes.GraphEvaluator:PullNode (UniverseCreator.Nodes.Generator,int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/GraphEvaluator.cs:203)
+UniverseCreator.Nodes.GraphEvaluator:PullInput (UniverseCreator.Nodes.Generator,int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/GraphEvaluator.cs:123)
+UniverseCreator.Nodes.TileData:PullInput (UniverseCreator.Nodes.Generator,int,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/TileData.cs:186)
+UniverseCreator.Nodes.Generator:GetInputMatrix (UniverseCreator.Nodes.TileData,int,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/Generator.cs:192)
+UniverseCreator.Nodes.Selectors.LakeFillNode:Generate (int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Selectors/HydrologyNodes.cs:287)
+UniverseCreator.Nodes.GraphEvaluator:PullNodeCore (UniverseCreator.Nodes.Generator,int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/GraphEvaluator.cs:306)
+UniverseCreator.Nodes.GraphEvaluator:PullNode (UniverseCreator.Nodes.Generator,int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/GraphEvaluator.cs:203)
+UniverseCreator.Nodes.GraphEvaluator:PullInput (UniverseCreator.Nodes.Generator,int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/GraphEvaluator.cs:123)
+UniverseCreator.Nodes.TileData:PullInput (UniverseCreator.Nodes.Generator,int,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/TileData.cs:186)
+UniverseCreator.Nodes.Generator:GetInputMatrix (UniverseCreator.Nodes.TileData,int,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/Generator.cs:192)
+UniverseCreator.Nodes.Selectors.LakeBasinNode:Generate (int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Selectors/HydrologyNodes.cs:103)
+UniverseCreator.Nodes.GraphEvaluator:PullNodeCore (UniverseCreator.Nodes.Generator,int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/GraphEvaluator.cs:306)
+UniverseCreator.Nodes.GraphEvaluator:PullNode (UniverseCreator.Nodes.Generator,int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/GraphEvaluator.cs:203)
+UniverseCreator.Nodes.GraphEvaluator:PullInput (UniverseCreator.Nodes.Generator,int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/GraphEvaluator.cs:123)
+UniverseCreator.Nodes.TileData:PullInput (UniverseCreator.Nodes.Generator,int,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/TileData.cs:186)
+UniverseCreator.Nodes.Generator:GetInputMatrix (UniverseCreator.Nodes.TileData,int,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/Generator.cs:192)
+UniverseCreator.Nodes.Selectors.RiverNetworkNode:Generate (int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Selectors/RiverNetworkNodes.cs:526)
+UniverseCreator.Nodes.GraphEvaluator:PullNodeCore (UniverseCreator.Nodes.Generator,int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/GraphEvaluator.cs:306)
+UniverseCreator.Nodes.GraphEvaluator:PullNode (UniverseCreator.Nodes.Generator,int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/GraphEvaluator.cs:203)
+UniverseCreator.Nodes.GraphEvaluator:PullInput (UniverseCreator.Nodes.Generator,int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/GraphEvaluator.cs:123)
+UniverseCreator.Nodes.TileData:PullInput (UniverseCreator.Nodes.Generator,int,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/TileData.cs:186)
+UniverseCreator.Nodes.Generator:GetInputMatrix (UniverseCreator.Nodes.TileData,int,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/Generator.cs:192)
+UniverseCreator.Nodes.Selectors.RiverBanksNode:Generate (int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Selectors/RiverNetworkNodes.cs:1614)
+UniverseCreator.Nodes.GraphEvaluator:PullNodeCore (UniverseCreator.Nodes.Generator,int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/GraphEvaluator.cs:306)
+UniverseCreator.Nodes.GraphEvaluator:PullNode (UniverseCreator.Nodes.Generator,int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/GraphEvaluator.cs:203)
+UniverseCreator.Nodes.GraphEvaluator:PullInput (UniverseCreator.Nodes.Generator,int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/GraphEvaluator.cs:123)
+UniverseCreator.Nodes.TileData:PullInput (UniverseCreator.Nodes.Generator,int,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/TileData.cs:186)
+UniverseCreator.Nodes.Selectors.WaterBankSeatNode:Generate (int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Selectors/HydrologyNodes.cs:630)
+UniverseCreator.Nodes.GraphEvaluator:PullNodeCore (UniverseCreator.Nodes.Generator,int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/GraphEvaluator.cs:306)
+UniverseCreator.Nodes.GraphEvaluator:PullNode (UniverseCreator.Nodes.Generator,int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/GraphEvaluator.cs:203)
+UniverseCreator.Nodes.GraphEvaluator:PullInput (UniverseCreator.Nodes.Generator,int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/GraphEvaluator.cs:123)
+UniverseCreator.Nodes.TileData:PullInput (UniverseCreator.Nodes.Generator,int,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/TileData.cs:186)
+UniverseCreator.Nodes.Selectors.WaterBankSeatNode:Generate (int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Selectors/HydrologyNodes.cs:630)
+UniverseCreator.Nodes.GraphEvaluator:PullNodeCore (UniverseCreator.Nodes.Generator,int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/GraphEvaluator.cs:306)
+UniverseCreator.Nodes.GraphEvaluator:PullNode (UniverseCreator.Nodes.Generator,int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/GraphEvaluator.cs:203)
+UniverseCreator.Nodes.GraphEvaluator:PullInput (UniverseCreator.Nodes.Generator,int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/GraphEvaluator.cs:123)
+UniverseCreator.Nodes.TileData:PullInput (UniverseCreator.Nodes.Generator,int,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/TileData.cs:186)
+UniverseCreator.Nodes.Generator:GetInputMatrix (UniverseCreator.Nodes.TileData,int,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/Generator.cs:192)
+UniverseCreator.Nodes.OutputNode:Generate (int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/NodeCategories.cs:275)
+UniverseCreator.Nodes.GraphEvaluator:PullNodeCore (UniverseCreator.Nodes.Generator,int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/GraphEvaluator.cs:306)
+UniverseCreator.Nodes.GraphEvaluator:PullNode (UniverseCreator.Nodes.Generator,int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/GraphEvaluator.cs:203)
+UniverseCreator.Nodes.GraphEvaluator:EvaluateOutputs (UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken,System.Func`2<UniverseCreator.Nodes.Generator, bool>) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/GraphEvaluator.cs:99)
+UniverseCreator.Nodes.GraphEvaluator:Evaluate (UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken,System.Func`2<UniverseCreator.Nodes.Generator, bool>) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/GraphEvaluator.cs:77)
+UniverseCreator.Nodes.GraphEvaluator:Evaluate (UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/GraphEvaluator.cs:58)
+UniverseCreator.Editor.Windows.UCWorldFirstBuilderWindow/<>c__DisplayClass10_1:<Build>b__1 () (at Assets/UniverseCreator/Core/Editor/Windows/UCWorldFirstBuilderWindow.cs:149)
+UniverseCreator.TerrainSystem.WorldGenerationScheduler:ExecuteWorker (UniverseCreator.TerrainSystem.WorldGenerationScheduler/WorkerRequest) (at Assets/UniverseCreator/Core/Runtime/Terrain/WorldGenerationScheduler.Workers.cs:174)
+UniverseCreator.TerrainSystem.WorldGenerationScheduler/<>c__DisplayClass24_0:<PumpWorkers>b__0 () (at Assets/UniverseCreator/Core/Runtime/Terrain/WorldGenerationScheduler.Workers.cs:158)
+System.Threading.Tasks.Task:InnerInvoke ()
+System.Threading.Tasks.Task:Execute ()
+System.Threading.Tasks.Task:ExecutionContextCallback (object)
+System.Threading.ExecutionContext:RunInternal (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+System.Threading.ExecutionContext:Run (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+System.Threading.Tasks.Task:ExecuteWithThreadLocal (System.Threading.Tasks.Task&)
+System.Threading.Tasks.Task:ExecuteEntry (bool)
+System.Threading.Tasks.Task:System.Threading.IThreadPoolWorkItem.ExecuteWorkItem ()
+System.Threading.ThreadPoolWorkQueue:Dispatch ()
+System.Threading._ThreadPoolWaitCallback:PerformWaitCallback ()
+
+(Filename: Assets/UniverseCreator/Core/Runtime/Nodes/Creators/HydrologyNode.cs Line: 231)
+
+UC_WORLDFIRST_BENCH PEAK t=20.322 peak=112613913 status=Preparing water drainage... live:
+entries=35 pinned=38102141 eligible=66297292
+  Object key= managed=25169920 native=0 pins=1 retained=False
+  WorldDrainage key=drainage managed=8388880 native=0 pins=3 retained=False
+  Matrix key=wf-terrain-002:0 managed=5588636 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-010:0 managed=5588636 native=0 pins=0 retained=False
+  Matrix key=outputs managed=5290140 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-012:0 managed=5290140 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-000:0 managed=5290140 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-013:0 managed=5290140 native=0 pins=0 retained=False
+UC_WORLDFIRST_BENCH PEAK t=20.736 peak=112902857 status=Preparing water drainage... live:
+entries=42 pinned=46605565 eligible=66297292
+  Object key= managed=25169920 native=0 pins=1 retained=False
+  WorldDrainage key=drainage managed=8388880 native=0 pins=3 retained=False
+  Matrix key=wf-terrain-002:0 managed=5588636 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-010:0 managed=5588636 native=0 pins=0 retained=False
+  Matrix key=outputs managed=5290140 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-012:0 managed=5290140 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-000:0 managed=5290140 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-013:0 managed=5290140 native=0 pins=0 retained=False
+UC_WORLDFIRST_BENCH PEAK t=21.028 peak=113165685 status=Preparing water drainage... live:
+entries=43 pinned=46737281 eligible=66297292
+  Object key= managed=25169920 native=0 pins=1 retained=False
+  WorldDrainage key=drainage managed=8388880 native=0 pins=3 retained=False
+  Matrix key=wf-terrain-002:0 managed=5588636 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-010:0 managed=5588636 native=0 pins=0 retained=False
+  Matrix key=outputs managed=5290140 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-012:0 managed=5290140 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-000:0 managed=5290140 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-013:0 managed=5290140 native=0 pins=0 retained=False
+UC_WORLDFIRST_BENCH PEAK t=21.264 peak=117229017 status=Preparing water drainage... live:
+entries=44 pinned=50931725 eligible=66297292
+  Object key= managed=25169920 native=0 pins=1 retained=False
+  WorldDrainage key=drainage managed=8388880 native=0 pins=3 retained=False
+  Matrix key=wf-terrain-002:0 managed=5588636 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-010:0 managed=5588636 native=0 pins=0 retained=False
+  Matrix key=outputs managed=5290140 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-012:0 managed=5290140 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-000:0 managed=5290140 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-013:0 managed=5290140 native=0 pins=0 retained=False
+UC_WORLDFIRST_BENCH PEAK t=21.524 peak=117491845 status=Preparing water drainage... live:
+entries=45 pinned=30087965 eligible=66297292
+  WorldDrainage key=drainage managed=8388880 native=0 pins=3 retained=False
+  Matrix key=wf-terrain-002:0 managed=5588636 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-010:0 managed=5588636 native=0 pins=0 retained=False
+  Matrix key=outputs managed=5290140 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-012:0 managed=5290140 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-000:0 managed=5290140 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-013:0 managed=5290140 native=0 pins=0 retained=False
+  Matrix key=outputs managed=5017740 native=0 pins=0 retained=False
+UC_WORLDFIRST_BENCH PEAK t=21.988 peak=134134197 status=Preparing water drainage... live:
+entries=47 pinned=67836905 eligible=66297292
+  Object key= managed=33554496 native=0 pins=1 retained=False
+  WorldDrainage key=drainage managed=8388880 native=0 pins=3 retained=False
+  Matrix key=wf-terrain-002:0 managed=5588636 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-010:0 managed=5588636 native=0 pins=0 retained=False
+  Matrix key=outputs managed=5290140 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-012:0 managed=5290140 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-000:0 managed=5290140 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-013:0 managed=5290140 native=0 pins=0 retained=False
+UC_WORLDFIRST_BENCH PEAK t=22.451 peak=267964697 status=Preparing water drainage... live:
+entries=42 pinned=201667405 eligible=66297292
+  Object key= managed=142610432 native=0 pins=1 retained=False
+  Object key= managed=25169920 native=0 pins=1 retained=False
+  WorldDrainage key=drainage managed=16777568 native=0 pins=2 retained=False
+  WorldDrainage key=drainage managed=8388880 native=0 pins=3 retained=False
+  Matrix key=wf-terrain-002:0 managed=5588636 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-010:0 managed=5588636 native=0 pins=0 retained=False
+  Matrix key=outputs managed=5290140 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-012:0 managed=5290140 native=0 pins=0 retained=False
+UC_WORLDFIRST_BENCH PEAK t=22.667 peak=272290857 status=Preparing water drainage... live:
+entries=44 pinned=205993565 eligible=66297292
+  Object key= managed=142610432 native=0 pins=1 retained=False
+  Object key= managed=25169920 native=0 pins=1 retained=False
+  WorldDrainage key=drainage managed=16777568 native=0 pins=2 retained=False
+  WorldDrainage key=drainage managed=8388880 native=0 pins=3 retained=False
+  Matrix key=wf-terrain-002:0 managed=5588636 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-010:0 managed=5588636 native=0 pins=0 retained=False
+  Matrix key=outputs managed=5290140 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-012:0 managed=5290140 native=0 pins=0 retained=False
+UC_WORLDFIRST_BENCH PEAK t=22.924 peak=276879845 status=Preparing water drainage... live:
+entries=47 pinned=210451441 eligible=66297292
+  Object key= managed=142610432 native=0 pins=1 retained=False
+  Object key= managed=25169920 native=0 pins=1 retained=False
+  WorldDrainage key=drainage managed=16777568 native=0 pins=2 retained=False
+  WorldDrainage key=drainage managed=8388880 native=0 pins=3 retained=False
+  Matrix key=wf-terrain-002:0 managed=5588636 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-010:0 managed=5588636 native=0 pins=0 retained=False
+  Matrix key=outputs managed=5290140 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-012:0 managed=5290140 native=0 pins=0 retained=False
+UC_WORLDFIRST_BENCH PEAK t=23.337 peak=293522197 status=Preparing water drainage... live:
+entries=49 pinned=227224905 eligible=66297292
+  Object key= managed=142610432 native=0 pins=1 retained=False
+  Object key= managed=33554496 native=0 pins=1 retained=False
+  WorldDrainage key=drainage managed=16777568 native=0 pins=2 retained=False
+  WorldDrainage key=drainage managed=8388880 native=0 pins=3 retained=False
+  Matrix key=wf-terrain-002:0 managed=5588636 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-010:0 managed=5588636 native=0 pins=0 retained=False
+  Matrix key=outputs managed=5290140 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-012:0 managed=5290140 native=0 pins=0 retained=False
+UC_WORLDFIRST_BENCH BUILD running elapsedS=23.338 status=Preparing water drainage... mem=managed=293522197 native=0 resident=293522197 pinned=227224905 peak=293522197 limit=4294967296 evictions=0 processWorkingSet=0 processPrivate=0
+UC_WORLDFIRST_BENCH PEAK t=23.76 peak=301911077 status=Preparing water drainage... live:
+entries=42 pinned=180691921 eligible=70491736
+  Object key= managed=142610432 native=0 pins=1 retained=False
+  WorldDrainage key=drainage managed=16777568 native=0 pins=2 retained=False
+  WorldDrainage key=drainage managed=8388880 native=0 pins=2 retained=False
+  WorldDrainage key=drainage managed=8388880 native=0 pins=2 retained=False
+  Matrix key=wf-terrain-002:0 managed=5588636 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-010:0 managed=5588636 native=0 pins=0 retained=False
+  Matrix key=outputs managed=5290140 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-012:0 managed=5290140 native=0 pins=0 retained=False
+[UC River Network] designed: designed 4 long river(s): sea=3 lakeMouth=0 lakeSource=1 stray=0 (want sea=3 lakeMouth=0 lakeSource=1 stray=0, len 8.0-12.0 km, made 9.1-12.0 sea, 8.1 lakeSrc, - stray km, heads=218557 islandR=6.4 km, seaSkip noPath=0 rej=0 noEnd=0, lake bodies=371173 tried=7 pours=1, maxRiseM=143.5)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UniverseCreator.Nodes.Selectors.RiverNetworkNode:BuildWorldFields (UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Selectors/RiverNetworkNodes.cs:828)
+UniverseCreator.Nodes.Selectors.RiverNetworkNode/<>c__DisplayClass67_0:<Generate>b__0 (UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Selectors/RiverNetworkNodes.cs:535)
+UniverseCreator.Nodes.WorldDrainageCache:GetOrComputeProduct<UniverseCreator.Nodes.Selectors.RiverNetworkNode/WorldFields> (string,System.Func`2<UniverseCreator.Nodes.StopToken, UniverseCreator.Nodes.Selectors.RiverNetworkNode/WorldFields>,UniverseCreator.Nodes.StopToken,UniverseCreator.Nodes.TileData) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/WorldDrainageCache.Shared.cs:254)
+UniverseCreator.Nodes.Selectors.RiverNetworkNode:Generate (int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Selectors/RiverNetworkNodes.cs:535)
+UniverseCreator.Nodes.GraphEvaluator:PullNodeCore (UniverseCreator.Nodes.Generator,int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/GraphEvaluator.cs:306)
+UniverseCreator.Nodes.GraphEvaluator:PullNode (UniverseCreator.Nodes.Generator,int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/GraphEvaluator.cs:203)
+UniverseCreator.Nodes.GraphEvaluator:PullInput (UniverseCreator.Nodes.Generator,int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/GraphEvaluator.cs:123)
+UniverseCreator.Nodes.TileData:PullInput (UniverseCreator.Nodes.Generator,int,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/TileData.cs:186)
+UniverseCreator.Nodes.Generator:GetInputMatrix (UniverseCreator.Nodes.TileData,int,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/Generator.cs:192)
+UniverseCreator.Nodes.Selectors.RiverBanksNode:Generate (int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Selectors/RiverNetworkNodes.cs:1614)
+UniverseCreator.Nodes.GraphEvaluator:PullNodeCore (UniverseCreator.Nodes.Generator,int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/GraphEvaluator.cs:306)
+UniverseCreator.Nodes.GraphEvaluator:PullNode (UniverseCreator.Nodes.Generator,int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/GraphEvaluator.cs:203)
+UniverseCreator.Nodes.GraphEvaluator:PullInput (UniverseCreator.Nodes.Generator,int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/GraphEvaluator.cs:123)
+UniverseCreator.Nodes.TileData:PullInput (UniverseCreator.Nodes.Generator,int,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/TileData.cs:186)
+UniverseCreator.Nodes.Selectors.WaterBankSeatNode:Generate (int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Selectors/HydrologyNodes.cs:630)
+UniverseCreator.Nodes.GraphEvaluator:PullNodeCore (UniverseCreator.Nodes.Generator,int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/GraphEvaluator.cs:306)
+UniverseCreator.Nodes.GraphEvaluator:PullNode (UniverseCreator.Nodes.Generator,int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/GraphEvaluator.cs:203)
+UniverseCreator.Nodes.GraphEvaluator:PullInput (UniverseCreator.Nodes.Generator,int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/GraphEvaluator.cs:123)
+UniverseCreator.Nodes.TileData:PullInput (UniverseCreator.Nodes.Generator,int,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/TileData.cs:186)
+UniverseCreator.Nodes.Selectors.WaterBankSeatNode:Generate (int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Selectors/HydrologyNodes.cs:630)
+UniverseCreator.Nodes.GraphEvaluator:PullNodeCore (UniverseCreator.Nodes.Generator,int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/GraphEvaluator.cs:306)
+UniverseCreator.Nodes.GraphEvaluator:PullNode (UniverseCreator.Nodes.Generator,int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/GraphEvaluator.cs:203)
+UniverseCreator.Nodes.GraphEvaluator:PullInput (UniverseCreator.Nodes.Generator,int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/GraphEvaluator.cs:123)
+UniverseCreator.Nodes.TileData:PullInput (UniverseCreator.Nodes.Generator,int,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/TileData.cs:186)
+UniverseCreator.Nodes.Generator:GetInputMatrix (UniverseCreator.Nodes.TileData,int,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/Generator.cs:192)
+UniverseCreator.Nodes.OutputNode:Generate (int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/NodeCategories.cs:275)
+UniverseCreator.Nodes.GraphEvaluator:PullNodeCore (UniverseCreator.Nodes.Generator,int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/GraphEvaluator.cs:306)
+UniverseCreator.Nodes.GraphEvaluator:PullNode (UniverseCreator.Nodes.Generator,int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/GraphEvaluator.cs:203)
+UniverseCreator.Nodes.GraphEvaluator:EvaluateOutputs (UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken,System.Func`2<UniverseCreator.Nodes.Generator, bool>) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/GraphEvaluator.cs:99)
+UniverseCreator.Nodes.GraphEvaluator:Evaluate (UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken,System.Func`2<UniverseCreator.Nodes.Generator, bool>) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/GraphEvaluator.cs:77)
+UniverseCreator.Nodes.GraphEvaluator:Evaluate (UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/GraphEvaluator.cs:58)
+UniverseCreator.Editor.Windows.UCWorldFirstBuilderWindow/<>c__DisplayClass10_1:<Build>b__1 () (at Assets/UniverseCreator/Core/Editor/Windows/UCWorldFirstBuilderWindow.cs:149)
+UniverseCreator.TerrainSystem.WorldGenerationScheduler:ExecuteWorker (UniverseCreator.TerrainSystem.WorldGenerationScheduler/WorkerRequest) (at Assets/UniverseCreator/Core/Runtime/Terrain/WorldGenerationScheduler.Workers.cs:174)
+UniverseCreator.TerrainSystem.WorldGenerationScheduler/<>c__DisplayClass24_0:<PumpWorkers>b__0 () (at Assets/UniverseCreator/Core/Runtime/Terrain/WorldGenerationScheduler.Workers.cs:158)
+System.Threading.Tasks.Task:InnerInvoke ()
+System.Threading.Tasks.Task:Execute ()
+System.Threading.Tasks.Task:ExecutionContextCallback (object)
+System.Threading.ExecutionContext:RunInternal (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+System.Threading.ExecutionContext:Run (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+System.Threading.Tasks.Task:ExecuteWithThreadLocal (System.Threading.Tasks.Task&)
+System.Threading.Tasks.Task:ExecuteEntry (bool)
+System.Threading.Tasks.Task:System.Threading.IThreadPoolWorkItem.ExecuteWorkItem ()
+System.Threading.ThreadPoolWorkQueue:Dispatch ()
+System.Threading._ThreadPoolWaitCallback:PerformWaitCallback ()
+
+(Filename: Assets/UniverseCreator/Core/Runtime/Nodes/Selectors/RiverNetworkNodes.cs Line: 828)
+
+[UC River Network] design overlay: marked=3103 cells, flowing=3103, flags=1048576, count=1048576
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UniverseCreator.TerrainSystem.RiverNetworkExtractor:Extract (UniverseCreator.Nodes.WorldDrainage,UniverseCreator.TerrainSystem.RiverNetworkOptions,bool[],System.Collections.Generic.IReadOnlyList`1<UniverseCreator.TerrainSystem.LakeOutletSource>,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Terrain/RiverNetworkExtractor.cs:606)
+UniverseCreator.Nodes.Selectors.RiverNetworkNode:BuildWorldFields (UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Selectors/RiverNetworkNodes.cs:842)
+UniverseCreator.Nodes.Selectors.RiverNetworkNode/<>c__DisplayClass67_0:<Generate>b__0 (UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Selectors/RiverNetworkNodes.cs:535)
+UniverseCreator.Nodes.WorldDrainageCache:GetOrComputeProduct<UniverseCreator.Nodes.Selectors.RiverNetworkNode/WorldFields> (string,System.Func`2<UniverseCreator.Nodes.StopToken, UniverseCreator.Nodes.Selectors.RiverNetworkNode/WorldFields>,UniverseCreator.Nodes.StopToken,UniverseCreator.Nodes.TileData) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/WorldDrainageCache.Shared.cs:254)
+UniverseCreator.Nodes.Selectors.RiverNetworkNode:Generate (int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Selectors/RiverNetworkNodes.cs:535)
+UniverseCreator.Nodes.GraphEvaluator:PullNodeCore (UniverseCreator.Nodes.Generator,int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/GraphEvaluator.cs:306)
+UniverseCreator.Nodes.GraphEvaluator:PullNode (UniverseCreator.Nodes.Generator,int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/GraphEvaluator.cs:203)
+UniverseCreator.Nodes.GraphEvaluator:PullInput (UniverseCreator.Nodes.Generator,int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/GraphEvaluator.cs:123)
+UniverseCreator.Nodes.TileData:PullInput (UniverseCreator.Nodes.Generator,int,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/TileData.cs:186)
+UniverseCreator.Nodes.Generator:GetInputMatrix (UniverseCreator.Nodes.TileData,int,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/Generator.cs:192)
+UniverseCreator.Nodes.Selectors.RiverBanksNode:Generate (int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Selectors/RiverNetworkNodes.cs:1614)
+UniverseCreator.Nodes.GraphEvaluator:PullNodeCore (UniverseCreator.Nodes.Generator,int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/GraphEvaluator.cs:306)
+UniverseCreator.Nodes.GraphEvaluator:PullNode (UniverseCreator.Nodes.Generator,int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/GraphEvaluator.cs:203)
+UniverseCreator.Nodes.GraphEvaluator:PullInput (UniverseCreator.Nodes.Generator,int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/GraphEvaluator.cs:123)
+UniverseCreator.Nodes.TileData:PullInput (UniverseCreator.Nodes.Generator,int,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/TileData.cs:186)
+UniverseCreator.Nodes.Selectors.WaterBankSeatNode:Generate (int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Selectors/HydrologyNodes.cs:630)
+UniverseCreator.Nodes.GraphEvaluator:PullNodeCore (UniverseCreator.Nodes.Generator,int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/GraphEvaluator.cs:306)
+UniverseCreator.Nodes.GraphEvaluator:PullNode (UniverseCreator.Nodes.Generator,int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/GraphEvaluator.cs:203)
+UniverseCreator.Nodes.GraphEvaluator:PullInput (UniverseCreator.Nodes.Generator,int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/GraphEvaluator.cs:123)
+UniverseCreator.Nodes.TileData:PullInput (UniverseCreator.Nodes.Generator,int,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/TileData.cs:186)
+UniverseCreator.Nodes.Selectors.WaterBankSeatNode:Generate (int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Selectors/HydrologyNodes.cs:630)
+UniverseCreator.Nodes.GraphEvaluator:PullNodeCore (UniverseCreator.Nodes.Generator,int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/GraphEvaluator.cs:306)
+UniverseCreator.Nodes.GraphEvaluator:PullNode (UniverseCreator.Nodes.Generator,int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/GraphEvaluator.cs:203)
+UniverseCreator.Nodes.GraphEvaluator:PullInput (UniverseCreator.Nodes.Generator,int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/GraphEvaluator.cs:123)
+UniverseCreator.Nodes.TileData:PullInput (UniverseCreator.Nodes.Generator,int,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/TileData.cs:186)
+UniverseCreator.Nodes.Generator:GetInputMatrix (UniverseCreator.Nodes.TileData,int,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/Generator.cs:192)
+UniverseCreator.Nodes.OutputNode:Generate (int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/NodeCategories.cs:275)
+UniverseCreator.Nodes.GraphEvaluator:PullNodeCore (UniverseCreator.Nodes.Generator,int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/GraphEvaluator.cs:306)
+UniverseCreator.Nodes.GraphEvaluator:PullNode (UniverseCreator.Nodes.Generator,int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/GraphEvaluator.cs:203)
+UniverseCreator.Nodes.GraphEvaluator:EvaluateOutputs (UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken,System.Func`2<UniverseCreator.Nodes.Generator, bool>) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/GraphEvaluator.cs:99)
+UniverseCreator.Nodes.GraphEvaluator:Evaluate (UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken,System.Func`2<UniverseCreator.Nodes.Generator, bool>) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/GraphEvaluator.cs:77)
+UniverseCreator.Nodes.GraphEvaluator:Evaluate (UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/GraphEvaluator.cs:58)
+UniverseCreator.Editor.Windows.UCWorldFirstBuilderWindow/<>c__DisplayClass10_1:<Build>b__1 () (at Assets/UniverseCreator/Core/Editor/Windows/UCWorldFirstBuilderWindow.cs:149)
+UniverseCreator.TerrainSystem.WorldGenerationScheduler:ExecuteWorker (UniverseCreator.TerrainSystem.WorldGenerationScheduler/WorkerRequest) (at Assets/UniverseCreator/Core/Runtime/Terrain/WorldGenerationScheduler.Workers.cs:174)
+UniverseCreator.TerrainSystem.WorldGenerationScheduler/<>c__DisplayClass24_0:<PumpWorkers>b__0 () (at Assets/UniverseCreator/Core/Runtime/Terrain/WorldGenerationScheduler.Workers.cs:158)
+System.Threading.Tasks.Task:InnerInvoke ()
+System.Threading.Tasks.Task:Execute ()
+System.Threading.Tasks.Task:ExecutionContextCallback (object)
+System.Threading.ExecutionContext:RunInternal (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+System.Threading.ExecutionContext:Run (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+System.Threading.Tasks.Task:ExecuteWithThreadLocal (System.Threading.Tasks.Task&)
+System.Threading.Tasks.Task:ExecuteEntry (bool)
+System.Threading.Tasks.Task:System.Threading.IThreadPoolWorkItem.ExecuteWorkItem ()
+System.Threading.ThreadPoolWorkQueue:Dispatch ()
+System.Threading._ThreadPoolWaitCallback:PerformWaitCallback ()
+
+(Filename: Assets/UniverseCreator/Core/Runtime/Terrain/RiverNetworkExtractor.cs Line: 606)
+
+[UC River Network] stems: shortStems=124, longStems=4, longest long=14.7 km, shortest long=9.1 km
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UniverseCreator.TerrainSystem.RiverNetworkExtractor:SelectFamilies (UniverseCreator.TerrainSystem.RiverNetwork,UniverseCreator.Nodes.WorldDrainage,UniverseCreator.TerrainSystem.RiverNetworkOptions,bool[],bool[],bool[],UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Terrain/RiverNetworkExtractor.Families.cs:1132)
+UniverseCreator.TerrainSystem.RiverNetworkExtractor:Extract (UniverseCreator.Nodes.WorldDrainage,UniverseCreator.TerrainSystem.RiverNetworkOptions,bool[],System.Collections.Generic.IReadOnlyList`1<UniverseCreator.TerrainSystem.LakeOutletSource>,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Terrain/RiverNetworkExtractor.cs:831)
+UniverseCreator.Nodes.Selectors.RiverNetworkNode:BuildWorldFields (UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Selectors/RiverNetworkNodes.cs:842)
+UniverseCreator.Nodes.Selectors.RiverNetworkNode/<>c__DisplayClass67_0:<Generate>b__0 (UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Selectors/RiverNetworkNodes.cs:535)
+UniverseCreator.Nodes.WorldDrainageCache:GetOrComputeProduct<UniverseCreator.Nodes.Selectors.RiverNetworkNode/WorldFields> (string,System.Func`2<UniverseCreator.Nodes.StopToken, UniverseCreator.Nodes.Selectors.RiverNetworkNode/WorldFields>,UniverseCreator.Nodes.StopToken,UniverseCreator.Nodes.TileData) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/WorldDrainageCache.Shared.cs:254)
+UniverseCreator.Nodes.Selectors.RiverNetworkNode:Generate (int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Selectors/RiverNetworkNodes.cs:535)
+UniverseCreator.Nodes.GraphEvaluator:PullNodeCore (UniverseCreator.Nodes.Generator,int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/GraphEvaluator.cs:306)
+UniverseCreator.Nodes.GraphEvaluator:PullNode (UniverseCreator.Nodes.Generator,int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/GraphEvaluator.cs:203)
+UniverseCreator.Nodes.GraphEvaluator:PullInput (UniverseCreator.Nodes.Generator,int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/GraphEvaluator.cs:123)
+UniverseCreator.Nodes.TileData:PullInput (UniverseCreator.Nodes.Generator,int,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/TileData.cs:186)
+UniverseCreator.Nodes.Generator:GetInputMatrix (UniverseCreator.Nodes.TileData,int,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/Generator.cs:192)
+UniverseCreator.Nodes.Selectors.RiverBanksNode:Generate (int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Selectors/RiverNetworkNodes.cs:1614)
+UniverseCreator.Nodes.GraphEvaluator:PullNodeCore (UniverseCreator.Nodes.Generator,int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/GraphEvaluator.cs:306)
+UniverseCreator.Nodes.GraphEvaluator:PullNode (UniverseCreator.Nodes.Generator,int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/GraphEvaluator.cs:203)
+UniverseCreator.Nodes.GraphEvaluator:PullInput (UniverseCreator.Nodes.Generator,int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/GraphEvaluator.cs:123)
+UniverseCreator.Nodes.TileData:PullInput (UniverseCreator.Nodes.Generator,int,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/TileData.cs:186)
+UniverseCreator.Nodes.Selectors.WaterBankSeatNode:Generate (int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Selectors/HydrologyNodes.cs:630)
+UniverseCreator.Nodes.GraphEvaluator:PullNodeCore (UniverseCreator.Nodes.Generator,int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/GraphEvaluator.cs:306)
+UniverseCreator.Nodes.GraphEvaluator:PullNode (UniverseCreator.Nodes.Generator,int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/GraphEvaluator.cs:203)
+UniverseCreator.Nodes.GraphEvaluator:PullInput (UniverseCreator.Nodes.Generator,int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/GraphEvaluator.cs:123)
+UniverseCreator.Nodes.TileData:PullInput (UniverseCreator.Nodes.Generator,int,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/TileData.cs:186)
+UniverseCreator.Nodes.Selectors.WaterBankSeatNode:Generate (int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Selectors/HydrologyNodes.cs:630)
+UniverseCreator.Nodes.GraphEvaluator:PullNodeCore (UniverseCreator.Nodes.Generator,int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/GraphEvaluator.cs:306)
+UniverseCreator.Nodes.GraphEvaluator:PullNode (UniverseCreator.Nodes.Generator,int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/GraphEvaluator.cs:203)
+UniverseCreator.Nodes.GraphEvaluator:PullInput (UniverseCreator.Nodes.Generator,int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/GraphEvaluator.cs:123)
+UniverseCreator.Nodes.TileData:PullInput (UniverseCreator.Nodes.Generator,int,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/TileData.cs:186)
+UniverseCreator.Nodes.Generator:GetInputMatrix (UniverseCreator.Nodes.TileData,int,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/Generator.cs:192)
+UniverseCreator.Nodes.OutputNode:Generate (int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/NodeCategories.cs:275)
+UniverseCreator.Nodes.GraphEvaluator:PullNodeCore (UniverseCreator.Nodes.Generator,int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/GraphEvaluator.cs:306)
+UniverseCreator.Nodes.GraphEvaluator:PullNode (UniverseCreator.Nodes.Generator,int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/GraphEvaluator.cs:203)
+UniverseCreator.Nodes.GraphEvaluator:EvaluateOutputs (UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken,System.Func`2<UniverseCreator.Nodes.Generator, bool>) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/GraphEvaluator.cs:99)
+UniverseCreator.Nodes.GraphEvaluator:Evaluate (UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken,System.Func`2<UniverseCreator.Nodes.Generator, bool>) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/GraphEvaluator.cs:77)
+UniverseCreator.Nodes.GraphEvaluator:Evaluate (UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/GraphEvaluator.cs:58)
+UniverseCreator.Editor.Windows.UCWorldFirstBuilderWindow/<>c__DisplayClass10_1:<Build>b__1 () (at Assets/UniverseCreator/Core/Editor/Windows/UCWorldFirstBuilderWindow.cs:149)
+UniverseCreator.TerrainSystem.WorldGenerationScheduler:ExecuteWorker (UniverseCreator.TerrainSystem.WorldGenerationScheduler/WorkerRequest) (at Assets/UniverseCreator/Core/Runtime/Terrain/WorldGenerationScheduler.Workers.cs:174)
+UniverseCreator.TerrainSystem.WorldGenerationScheduler/<>c__DisplayClass24_0:<PumpWorkers>b__0 () (at Assets/UniverseCreator/Core/Runtime/Terrain/WorldGenerationScheduler.Workers.cs:158)
+System.Threading.Tasks.Task:InnerInvoke ()
+System.Threading.Tasks.Task:Execute ()
+System.Threading.Tasks.Task:ExecutionContextCallback (object)
+System.Threading.ExecutionContext:RunInternal (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+System.Threading.ExecutionContext:Run (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+System.Threading.Tasks.Task:ExecuteWithThreadLocal (System.Threading.Tasks.Task&)
+System.Threading.Tasks.Task:ExecuteEntry (bool)
+System.Threading.Tasks.Task:System.Threading.IThreadPoolWorkItem.ExecuteWorkItem ()
+System.Threading.ThreadPoolWorkQueue:Dispatch ()
+System.Threading._ThreadPoolWaitCallback:PerformWaitCallback ()
+
+(Filename: Assets/UniverseCreator/Core/Runtime/Terrain/RiverNetworkExtractor.Families.cs Line: 1132)
+
+[UC River Network] node wf-terrain-024: carved
+  solve      : 1024x1024, 19.55 m/cell, 400.78 km2 world
+  initiation : area 0.02 km2 (fraction 0.0001, scale on), runoff 2.202E-5 m/s
+  catchment  : max 220191 cells (84.1605 km2), 47066 of 653402 land cells at or above the area floor
+  water      : 395174 cell(s) flagged as sea/lake (ocean 371159, lake 24015), 0 placed lake footprint(s)
+  network    : 1199 reach(es), max order 3, 14288 channel cell(s) in the mask, 1199 carved at order >= 1
+  raw        : 4985 reach(es) before selection, max order 5, 377 water mouth(s), 546 sink/edge terminal(s), 11 lake mouth(s) linked through spill, 0 lake-source tree(s)
+  families   : 144 trunk(s) (48 lake, 80 sea, 16 stray), 117 side river(s), 101 stream(s), 156 delta distributary(ies) kept
+  long rivers: 4 long main river(s) (1 lake (0 lake-source), 3 sea-mouth, 0 stray), target 12.0 km (min 8.0 km), longest selected 12.0 km, raw longest stem 15.9 km
+  flow       : 0 land cell(s) with no downhill exit, longest reach 199 cell(s)
+  trench     : 20099 cell(s) lowered, deepest 90 m, widest 99 m (floor 2.5 m)
+  locate     : <a data="uc-river-frame">[frame the river network in the Scene view]</a>  (select this message first, then click the link; menu: Tools > Universe Creator > River Network Overlay)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UniverseCreator.Nodes.Selectors.RiverNetworkNode:ReportNetwork (UniverseCreator.Nodes.TileData,string,UniverseCreator.Nodes.WorldDrainage,bool[],single,single,int,UniverseCreator.TerrainSystem.RiverNetwork,int,int,single,single,UnityEngine.Vector3,int,int,single[],single[],single[]) (at Assets/UniverseCreator/Core/Runtime/Nodes/Selectors/RiverNetworkNodes.cs:1278)
+UniverseCreator.Nodes.Selectors.RiverNetworkNode:BuildWorldFields (UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Selectors/RiverNetworkNodes.cs:1114)
+UniverseCreator.Nodes.Selectors.RiverNetworkNode/<>c__DisplayClass67_0:<Generate>b__0 (UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Selectors/RiverNetworkNodes.cs:535)
+UniverseCreator.Nodes.WorldDrainageCache:GetOrComputeProduct<UniverseCreator.Nodes.Selectors.RiverNetworkNode/WorldFields> (string,System.Func`2<UniverseCreator.Nodes.StopToken, UniverseCreator.Nodes.Selectors.RiverNetworkNode/WorldFields>,UniverseCreator.Nodes.StopToken,UniverseCreator.Nodes.TileData) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/WorldDrainageCache.Shared.cs:254)
+UniverseCreator.Nodes.Selectors.RiverNetworkNode:Generate (int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Selectors/RiverNetworkNodes.cs:535)
+UniverseCreator.Nodes.GraphEvaluator:PullNodeCore (UniverseCreator.Nodes.Generator,int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/GraphEvaluator.cs:306)
+UniverseCreator.Nodes.GraphEvaluator:PullNode (UniverseCreator.Nodes.Generator,int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/GraphEvaluator.cs:203)
+UniverseCreator.Nodes.GraphEvaluator:PullInput (UniverseCreator.Nodes.Generator,int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/GraphEvaluator.cs:123)
+UniverseCreator.Nodes.TileData:PullInput (UniverseCreator.Nodes.Generator,int,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/TileData.cs:186)
+UniverseCreator.Nodes.Generator:GetInputMatrix (UniverseCreator.Nodes.TileData,int,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/Generator.cs:192)
+UniverseCreator.Nodes.Selectors.RiverBanksNode:Generate (int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Selectors/RiverNetworkNodes.cs:1614)
+UniverseCreator.Nodes.GraphEvaluator:PullNodeCore (UniverseCreator.Nodes.Generator,int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/GraphEvaluator.cs:306)
+UniverseCreator.Nodes.GraphEvaluator:PullNode (UniverseCreator.Nodes.Generator,int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/GraphEvaluator.cs:203)
+UniverseCreator.Nodes.GraphEvaluator:PullInput (UniverseCreator.Nodes.Generator,int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/GraphEvaluator.cs:123)
+UniverseCreator.Nodes.TileData:PullInput (UniverseCreator.Nodes.Generator,int,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/TileData.cs:186)
+UniverseCreator.Nodes.Selectors.WaterBankSeatNode:Generate (int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Selectors/HydrologyNodes.cs:630)
+UniverseCreator.Nodes.GraphEvaluator:PullNodeCore (UniverseCreator.Nodes.Generator,int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/GraphEvaluator.cs:306)
+UniverseCreator.Nodes.GraphEvaluator:PullNode (UniverseCreator.Nodes.Generator,int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/GraphEvaluator.cs:203)
+UniverseCreator.Nodes.GraphEvaluator:PullInput (UniverseCreator.Nodes.Generator,int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/GraphEvaluator.cs:123)
+UniverseCreator.Nodes.TileData:PullInput (UniverseCreator.Nodes.Generator,int,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/TileData.cs:186)
+UniverseCreator.Nodes.Selectors.WaterBankSeatNode:Generate (int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Selectors/HydrologyNodes.cs:630)
+UniverseCreator.Nodes.GraphEvaluator:PullNodeCore (UniverseCreator.Nodes.Generator,int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/GraphEvaluator.cs:306)
+UniverseCreator.Nodes.GraphEvaluator:PullNode (UniverseCreator.Nodes.Generator,int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/GraphEvaluator.cs:203)
+UniverseCreator.Nodes.GraphEvaluator:PullInput (UniverseCreator.Nodes.Generator,int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/GraphEvaluator.cs:123)
+UniverseCreator.Nodes.TileData:PullInput (UniverseCreator.Nodes.Generator,int,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/TileData.cs:186)
+UniverseCreator.Nodes.Generator:GetInputMatrix (UniverseCreator.Nodes.TileData,int,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/Generator.cs:192)
+UniverseCreator.Nodes.OutputNode:Generate (int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/NodeCategories.cs:275)
+UniverseCreator.Nodes.GraphEvaluator:PullNodeCore (UniverseCreator.Nodes.Generator,int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/GraphEvaluator.cs:306)
+UniverseCreator.Nodes.GraphEvaluator:PullNode (UniverseCreator.Nodes.Generator,int,UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/GraphEvaluator.cs:203)
+UniverseCreator.Nodes.GraphEvaluator:EvaluateOutputs (UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken,System.Func`2<UniverseCreator.Nodes.Generator, bool>) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/GraphEvaluator.cs:99)
+UniverseCreator.Nodes.GraphEvaluator:Evaluate (UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken,System.Func`2<UniverseCreator.Nodes.Generator, bool>) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/GraphEvaluator.cs:77)
+UniverseCreator.Nodes.GraphEvaluator:Evaluate (UniverseCreator.Nodes.TileData,UniverseCreator.Nodes.StopToken) (at Assets/UniverseCreator/Core/Runtime/Nodes/Base/GraphEvaluator.cs:58)
+UniverseCreator.Editor.Windows.UCWorldFirstBuilderWindow/<>c__DisplayClass10_1:<Build>b__1 () (at Assets/UniverseCreator/Core/Editor/Windows/UCWorldFirstBuilderWindow.cs:149)
+UniverseCreator.TerrainSystem.WorldGenerationScheduler:ExecuteWorker (UniverseCreator.TerrainSystem.WorldGenerationScheduler/WorkerRequest) (at Assets/UniverseCreator/Core/Runtime/Terrain/WorldGenerationScheduler.Workers.cs:174)
+UniverseCreator.TerrainSystem.WorldGenerationScheduler/<>c__DisplayClass24_0:<PumpWorkers>b__0 () (at Assets/UniverseCreator/Core/Runtime/Terrain/WorldGenerationScheduler.Workers.cs:158)
+System.Threading.Tasks.Task:InnerInvoke ()
+System.Threading.Tasks.Task:Execute ()
+System.Threading.Tasks.Task:ExecutionContextCallback (object)
+System.Threading.ExecutionContext:RunInternal (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+System.Threading.ExecutionContext:Run (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+System.Threading.Tasks.Task:ExecuteWithThreadLocal (System.Threading.Tasks.Task&)
+System.Threading.Tasks.Task:ExecuteEntry (bool)
+System.Threading.Tasks.Task:System.Threading.IThreadPoolWorkItem.ExecuteWorkItem ()
+System.Threading.ThreadPoolWorkQueue:Dispatch ()
+System.Threading._ThreadPoolWaitCallback:PerformWaitCallback ()
+
+(Filename: Assets/UniverseCreator/Core/Runtime/Nodes/Selectors/RiverNetworkNodes.cs Line: 1278)
+
+TrimDiskCacheJob: Current cache size 9mb
+UC_WORLDFIRST_BENCH BUILD running elapsedS=34.369 status=Preparing water drainage... mem=managed=209099447 native=0 resident=209099447 pinned=128502967 peak=301911077 limit=4294967296 evictions=0 processWorkingSet=0 processPrivate=0
+UC_WORLDFIRST_BENCH BUILD running elapsedS=45.271 status=Preparing water drainage... mem=managed=224633319 native=0 resident=224633319 pinned=130442319 peak=301911077 limit=4294967296 evictions=0 processWorkingSet=0 processPrivate=0
+UC_WORLDFIRST_BENCH BUILD running elapsedS=56.361 status=Preparing water drainage... mem=managed=256398915 native=0 resident=256398915 pinned=157322647 peak=301911077 limit=4294967296 evictions=0 processWorkingSet=0 processPrivate=0
+[UC World First] DRAINAGE warm-up done in 56.5 s (probe skipped)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UniverseCreator.Editor.Windows.UCWorldFirstBuilderWindow/<Build>d__10:MoveNext () (at Assets/UniverseCreator/Core/Editor/Windows/UCWorldFirstBuilderWindow.cs:159)
+System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:InvokeMoveNext (object)
+System.Threading.ExecutionContext:RunInternal (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+System.Threading.ExecutionContext:Run (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:Run ()
+System.Threading.Tasks.SynchronizationContextAwaitTaskContinuation/<>c:<.cctor>b__7_0 (object)
+UnityEngine.UnitySynchronizationContext/WorkRequest:Invoke ()
+UnityEngine.UnitySynchronizationContext:Exec ()
+UnityEngine.UnitySynchronizationContext:ExecuteTasks ()
+
+(Filename: Assets/UniverseCreator/Core/Editor/Windows/UCWorldFirstBuilderWindow.cs Line: 159)
+
+[UC World First] HEAP afterEvaluate managedNoCollect=785080320 managedForced=626622464 monoUsed=626622464 monoHeap=1146540032 productMemory=101473380 peak=301911077
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UniverseCreator.Editor.Windows.UCWorldFirstBuilderWindow/<Build>d__10:MoveNext () (at Assets/UniverseCreator/Core/Editor/Windows/UCWorldFirstBuilderWindow.cs:206)
+System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:InvokeMoveNext (object)
+System.Threading.ExecutionContext:RunInternal (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+System.Threading.ExecutionContext:Run (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:Run ()
+System.Threading.Tasks.SynchronizationContextAwaitTaskContinuation/<>c:<.cctor>b__7_0 (object)
+UnityEngine.UnitySynchronizationContext/WorkRequest:Invoke ()
+UnityEngine.UnitySynchronizationContext:Exec ()
+UnityEngine.UnitySynchronizationContext:ExecuteTasks ()
+
+(Filename: Assets/UniverseCreator/Core/Editor/Windows/UCWorldFirstBuilderWindow.cs Line: 206)
+
+UC_WORLDFIRST_BENCH BUILD running elapsedS=67.6 status=Building one 1025 x 1025 grid. This can take minutes. mem=managed=190708852 native=0 resident=190708852 pinned=176408020 peak=301911077 limit=4294967296 evictions=0 processWorkingSet=0 processPrivate=0
+UC_WORLDFIRST_BENCH BUILD running elapsedS=78.453 status=Building one 1025 x 1025 grid. This can take minutes. mem=managed=149525812 native=0 resident=149525812 pinned=107976020 peak=301911077 limit=4294967296 evictions=0 processWorkingSet=0 processPrivate=0
+UC_WORLDFIRST_BENCH BUILD running elapsedS=89.427 status=Building one 1025 x 1025 grid. This can take minutes. mem=managed=228767119 native=0 resident=228767119 pinned=139642927 peak=301911077 limit=4294967296 evictions=0 processWorkingSet=0 processPrivate=0
+UC_WORLDFIRST_BENCH PEAK t=94.532 peak=308323379 status=Building one 1025 x 1025 grid. This can take minutes. live:
+entries=28 pinned=152783839 eligible=89124192
+  WorldFields key=2da4fe13a2cd408dac857e46bf3df137:2|g1|s4|p0|h13054520641540102871|r1024|e1E-05|fTrue|x-10000|y0|z-10000|sx20000|sy1800|sz20000|height1800|river:wf-terrain-024|h15442507159806805794 managed=59125039 native=0 pins=1 retained=False
+  ChannelGraphPublication key=wf-terrain-024:channels managed=29764267 native=0 pins=2 retained=False
+  WorldDrainage key=drainage managed=16777568 native=0 pins=1 retained=False
+  Matrix key=outputs managed=8938272 native=0 pins=1 retained=False
+  Matrix key=outputs managed=8405280 native=0 pins=1 retained=False
+  WorldDrainage key=drainage managed=8388880 native=0 pins=1 retained=False
+  WorldDrainage key=drainage managed=8388880 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-010:0 managed=7150416 native=0 pins=0 retained=False
+UC_WORLDFIRST_BENCH PEAK t=97.456 peak=313739459 status=Building one 1025 x 1025 grid. This can take minutes. live:
+entries=42 pinned=230175571 eligible=83563888
+  WorldFields key=2da4fe13a2cd408dac857e46bf3df137:2|g1|s4|p0|h13054520641540102871|r1024|e1E-05|fTrue|x-10000|y0|z-10000|sx20000|sy1800|sz20000|height1800|river:wf-terrain-024|h15442507159806805794 managed=59125039 native=0 pins=2 retained=False
+  ChannelGraphPublication key=wf-terrain-024:channels managed=29764267 native=0 pins=1 retained=False
+  WorldDrainage key=drainage managed=16777568 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-024:0 managed=10053408 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-025:0 managed=10053408 native=0 pins=1 retained=False
+  Matrix key=outputs managed=9487648 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-035:0 managed=8405280 native=0 pins=1 retained=False
+  Matrix key=outputs managed=8405280 native=0 pins=1 retained=False
+UC_WORLDFIRST_BENCH PEAK t=99.636 peak=320398307 status=Building one 1025 x 1025 grid. This can take minutes. live:
+entries=44 pinned=236834419 eligible=83563888
+  WorldFields key=2da4fe13a2cd408dac857e46bf3df137:2|g1|s4|p0|h13054520641540102871|r1024|e1E-05|fTrue|x-10000|y0|z-10000|sx20000|sy1800|sz20000|height1800|river:wf-terrain-024|h15442507159806805794 managed=59125039 native=0 pins=2 retained=False
+  ChannelGraphPublication key=wf-terrain-024:channels managed=29764267 native=0 pins=2 retained=False
+  WorldDrainage key=drainage managed=16777568 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-025:0 managed=9487648 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-024:0 managed=9487648 native=0 pins=1 retained=False
+  Matrix key=outputs managed=9487648 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-035:0 managed=8405280 native=0 pins=1 retained=False
+  Matrix key=outputs managed=8405280 native=0 pins=1 retained=False
+UC_WORLDFIRST_BENCH PEAK t=100.101 peak=329336579 status=Building one 1025 x 1025 grid. This can take minutes. live:
+entries=31 pinned=173797039 eligible=89124192
+  WorldFields key=2da4fe13a2cd408dac857e46bf3df137:2|g1|s4|p0|h13054520641540102871|r1024|e1E-05|fTrue|x-10000|y0|z-10000|sx20000|sy1800|sz20000|height1800|river:wf-terrain-024|h15442507159806805794 managed=59125039 native=0 pins=1 retained=False
+  ChannelGraphPublication key=wf-terrain-024:channels managed=29764267 native=0 pins=2 retained=False
+  WorldDrainage key=drainage managed=16777568 native=0 pins=1 retained=False
+  Matrix key=outputs managed=8938272 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-035:0 managed=8405280 native=0 pins=1 retained=False
+  Matrix key=outputs managed=8405280 native=0 pins=1 retained=False
+  Matrix key=outputs managed=8405280 native=0 pins=1 retained=False
+  WorldDrainage key=drainage managed=8388880 native=0 pins=1 retained=False
+UC_WORLDFIRST_BENCH BUILD running elapsedS=100.568 status=Building one 1025 x 1025 grid. This can take minutes. mem=managed=304369323 native=0 resident=304369323 pinned=220805435 peak=329336579 limit=4294967296 evictions=0 processWorkingSet=0 processPrivate=0
+UC_WORLDFIRST_BENCH PEAK t=102.426 peak=333834931 status=Building one 1025 x 1025 grid. This can take minutes. live:
+entries=48 pinned=250271043 eligible=83563888
+  WorldFields key=2da4fe13a2cd408dac857e46bf3df137:2|g1|s4|p0|h13054520641540102871|r1024|e1E-05|fTrue|x-10000|y0|z-10000|sx20000|sy1800|sz20000|height1800|river:wf-terrain-024|h15442507159806805794 managed=59125039 native=0 pins=2 retained=False
+  ChannelGraphPublication key=wf-terrain-024:channels managed=29764267 native=0 pins=1 retained=False
+  WorldDrainage key=drainage managed=16777568 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-035:0 managed=8405280 native=0 pins=1 retained=False
+  Matrix key=outputs managed=8405280 native=0 pins=1 retained=False
+  Matrix key=outputs managed=8405280 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-036:0 managed=8405280 native=0 pins=1 retained=False
+  Matrix key=outputs managed=8405280 native=0 pins=1 retained=False
+UC_WORLDFIRST_BENCH PEAK t=102.716 peak=363696547 status=Building one 1025 x 1025 grid. This can take minutes. live:
+entries=50 pinned=280132659 eligible=83563888
+  WorldFields key=2da4fe13a2cd408dac857e46bf3df137:2|g1|s4|p0|h13054520641540102871|r1024|e1E-05|fTrue|x-10000|y0|z-10000|sx20000|sy1800|sz20000|height1800|river:wf-terrain-024|h15442507159806805794 managed=59125039 native=0 pins=2 retained=False
+  ChannelGraphPublication key=wf-terrain-024:channels managed=29764267 native=0 pins=1 retained=False
+  Object key= managed=25169920 native=0 pins=1 retained=False
+  WorldDrainage key=drainage managed=16777568 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-035:0 managed=8405280 native=0 pins=1 retained=False
+  Matrix key=outputs managed=8405280 native=0 pins=1 retained=False
+  Matrix key=outputs managed=8405280 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-036:0 managed=8405280 native=0 pins=1 retained=False
+UC_WORLDFIRST_BENCH PEAK t=102.952 peak=363870947 status=Building one 1025 x 1025 grid. This can take minutes. live:
+entries=51 pinned=280133263 eligible=83563888
+  WorldFields key=2da4fe13a2cd408dac857e46bf3df137:2|g1|s4|p0|h13054520641540102871|r1024|e1E-05|fTrue|x-10000|y0|z-10000|sx20000|sy1800|sz20000|height1800|river:wf-terrain-024|h15442507159806805794 managed=59125039 native=0 pins=2 retained=False
+  ChannelGraphPublication key=wf-terrain-024:channels managed=29764267 native=0 pins=1 retained=False
+  Object key= managed=25169920 native=0 pins=1 retained=False
+  WorldDrainage key=drainage managed=16777568 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-035:0 managed=8405280 native=0 pins=1 retained=False
+  Matrix key=outputs managed=8405280 native=0 pins=1 retained=False
+  Matrix key=outputs managed=8405280 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-036:0 managed=8405280 native=0 pins=1 retained=False
+UC_WORLDFIRST_BENCH PEAK t=103.157 peak=369431855 status=Building one 1025 x 1025 grid. This can take minutes. live:
+entries=53 pinned=285694171 eligible=83563888
+  WorldFields key=2da4fe13a2cd408dac857e46bf3df137:2|g1|s4|p0|h13054520641540102871|r1024|e1E-05|fTrue|x-10000|y0|z-10000|sx20000|sy1800|sz20000|height1800|river:wf-terrain-024|h15442507159806805794 managed=59125039 native=0 pins=2 retained=False
+  ChannelGraphPublication key=wf-terrain-024:channels managed=29764267 native=0 pins=1 retained=False
+  Object key= managed=25169920 native=0 pins=1 retained=False
+  WorldDrainage key=drainage managed=16777568 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-035:0 managed=8405280 native=0 pins=1 retained=False
+  Matrix key=outputs managed=8405280 native=0 pins=1 retained=False
+  Matrix key=outputs managed=8405280 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-036:0 managed=8405280 native=0 pins=1 retained=False
+UC_WORLDFIRST_BENCH PEAK t=103.366 peak=374992763 status=Building one 1025 x 1025 grid. This can take minutes. live:
+entries=55 pinned=291255079 eligible=83563888
+  WorldFields key=2da4fe13a2cd408dac857e46bf3df137:2|g1|s4|p0|h13054520641540102871|r1024|e1E-05|fTrue|x-10000|y0|z-10000|sx20000|sy1800|sz20000|height1800|river:wf-terrain-024|h15442507159806805794 managed=59125039 native=0 pins=2 retained=False
+  ChannelGraphPublication key=wf-terrain-024:channels managed=29764267 native=0 pins=1 retained=False
+  Object key= managed=25169920 native=0 pins=1 retained=False
+  WorldDrainage key=drainage managed=16777568 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-035:0 managed=8405280 native=0 pins=1 retained=False
+  Matrix key=outputs managed=8405280 native=0 pins=1 retained=False
+  Matrix key=outputs managed=8405280 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-036:0 managed=8405280 native=0 pins=1 retained=False
+UC_WORLDFIRST_BENCH PEAK t=104.617 peak=377450567 status=Building one 1025 x 1025 grid. This can take minutes. live:
+entries=58 pinned=293886679 eligible=83563888
+  WorldFields key=2da4fe13a2cd408dac857e46bf3df137:2|g1|s4|p0|h13054520641540102871|r1024|e1E-05|fTrue|x-10000|y0|z-10000|sx20000|sy1800|sz20000|height1800|river:wf-terrain-024|h15442507159806805794 managed=59125039 native=0 pins=3 retained=False
+  ChannelGraphPublication key=wf-terrain-024:channels managed=29764267 native=0 pins=1 retained=False
+  WorldDrainage key=drainage managed=16777568 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-024:0 managed=11120608 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-035:0 managed=8405280 native=0 pins=1 retained=False
+  Matrix key=outputs managed=8405280 native=0 pins=1 retained=False
+  Matrix key=outputs managed=8405280 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-036:0 managed=8405280 native=0 pins=1 retained=False
+UC_WORLDFIRST_BENCH PEAK t=104.826 peak=388571175 status=Building one 1025 x 1025 grid. This can take minutes. live:
+entries=59 pinned=305007287 eligible=83563888
+  WorldFields key=2da4fe13a2cd408dac857e46bf3df137:2|g1|s4|p0|h13054520641540102871|r1024|e1E-05|fTrue|x-10000|y0|z-10000|sx20000|sy1800|sz20000|height1800|river:wf-terrain-024|h15442507159806805794 managed=59125039 native=0 pins=3 retained=False
+  ChannelGraphPublication key=wf-terrain-024:channels managed=29764267 native=0 pins=1 retained=False
+  WorldDrainage key=drainage managed=16777568 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-024:0 managed=11120608 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-025:0 managed=11120608 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-035:0 managed=8405280 native=0 pins=1 retained=False
+  Matrix key=outputs managed=8405280 native=0 pins=1 retained=False
+  Matrix key=outputs managed=8405280 native=0 pins=1 retained=False
+UC_WORLDFIRST_BENCH PEAK t=105.248 peak=399096327 status=Building one 1025 x 1025 grid. This can take minutes. live:
+entries=60 pinned=315532439 eligible=83563888
+  WorldFields key=2da4fe13a2cd408dac857e46bf3df137:2|g1|s4|p0|h13054520641540102871|r1024|e1E-05|fTrue|x-10000|y0|z-10000|sx20000|sy1800|sz20000|height1800|river:wf-terrain-024|h15442507159806805794 managed=59125039 native=0 pins=3 retained=False
+  ChannelGraphPublication key=wf-terrain-024:channels managed=29764267 native=0 pins=1 retained=False
+  WorldDrainage key=drainage managed=16777568 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-024:0 managed=11120608 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-025:0 managed=11120608 native=0 pins=1 retained=False
+  Matrix key=outputs managed=10525152 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-035:0 managed=8405280 native=0 pins=1 retained=False
+  Matrix key=outputs managed=8405280 native=0 pins=1 retained=False
+UC_WORLDFIRST_BENCH PEAK t=107.339 peak=401679351 status=Building one 1025 x 1025 grid. This can take minutes. live:
+entries=61 pinned=318115463 eligible=83563888
+  WorldFields key=2da4fe13a2cd408dac857e46bf3df137:2|g1|s4|p0|h13054520641540102871|r1024|e1E-05|fTrue|x-10000|y0|z-10000|sx20000|sy1800|sz20000|height1800|river:wf-terrain-024|h15442507159806805794 managed=59125039 native=0 pins=3 retained=False
+  ChannelGraphPublication key=wf-terrain-024:channels managed=29764267 native=0 pins=2 retained=False
+  WorldDrainage key=drainage managed=16777568 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-024:0 managed=10525152 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-025:0 managed=10525152 native=0 pins=1 retained=False
+  Matrix key=outputs managed=10525152 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-035:0 managed=8405280 native=0 pins=1 retained=False
+  Matrix key=outputs managed=8405280 native=0 pins=1 retained=False
+UC_WORLDFIRST_BENCH PEAK t=107.544 peak=412204503 status=Building one 1025 x 1025 grid. This can take minutes. live:
+entries=63 pinned=328640615 eligible=83563888
+  WorldFields key=2da4fe13a2cd408dac857e46bf3df137:2|g1|s4|p0|h13054520641540102871|r1024|e1E-05|fTrue|x-10000|y0|z-10000|sx20000|sy1800|sz20000|height1800|river:wf-terrain-024|h15442507159806805794 managed=59125039 native=0 pins=3 retained=False
+  ChannelGraphPublication key=wf-terrain-024:channels managed=29764267 native=0 pins=2 retained=False
+  WorldDrainage key=drainage managed=16777568 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-024:0 managed=10525152 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-025:0 managed=10525152 native=0 pins=1 retained=False
+  Matrix key=outputs managed=10525152 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-035:0 managed=8405280 native=0 pins=1 retained=False
+  Matrix key=outputs managed=8405280 native=0 pins=1 retained=False
+UC_WORLDFIRST_BENCH PEAK t=107.984 peak=422150583 status=Building one 1025 x 1025 grid. This can take minutes. live:
+entries=50 pinned=264908819 eligible=83563888
+  WorldFields key=2da4fe13a2cd408dac857e46bf3df137:2|g1|s4|p0|h13054520641540102871|r1024|e1E-05|fTrue|x-10000|y0|z-10000|sx20000|sy1800|sz20000|height1800|river:wf-terrain-024|h15442507159806805794 managed=59125039 native=0 pins=2 retained=False
+  ChannelGraphPublication key=wf-terrain-024:channels managed=29764267 native=0 pins=2 retained=False
+  WorldDrainage key=drainage managed=16777568 native=0 pins=1 retained=False
+  Matrix key=outputs managed=9946080 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-035:0 managed=8405280 native=0 pins=1 retained=False
+  Matrix key=outputs managed=8405280 native=0 pins=1 retained=False
+  Matrix key=outputs managed=8405280 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-036:0 managed=8405280 native=0 pins=1 retained=False
+UC_WORLDFIRST_BENCH PEAK t=111.428 peak=422554807 status=Building one 1025 x 1025 grid. This can take minutes. live:
+entries=55 pinned=319378867 eligible=83563888
+  WorldFields key=2da4fe13a2cd408dac857e46bf3df137:2|g1|s4|p0|h13054520641540102871|r1024|e1E-05|fTrue|x-10000|y0|z-10000|sx20000|sy1800|sz20000|height1800|river:wf-terrain-024|h15442507159806805794 managed=59125039 native=0 pins=2 retained=False
+  ChannelGraphPublication key=wf-terrain-024:channels managed=29764267 native=0 pins=3 retained=False
+  Object key= managed=25169920 native=0 pins=1 retained=False
+  WorldDrainage key=drainage managed=16777568 native=0 pins=1 retained=False
+  Matrix key=outputs managed=10525152 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-035:0 managed=9383392 native=0 pins=1 retained=False
+  Matrix key=outputs managed=9383392 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-035:0 managed=8405280 native=0 pins=1 retained=False
+UC_WORLDFIRST_BENCH BUILD running elapsedS=111.688 status=Building one 1025 x 1025 grid. This can take minutes. mem=managed=408205935 native=0 resident=408205935 pinned=324642047 peak=422554807 limit=4294967296 evictions=0 processWorkingSet=0 processPrivate=0
+UC_WORLDFIRST_BENCH PEAK t=113.407 peak=425137831 status=Building one 1025 x 1025 grid. This can take minutes. live:
+entries=64 pinned=341573943 eligible=83563888
+  WorldFields key=2da4fe13a2cd408dac857e46bf3df137:2|g1|s4|p0|h13054520641540102871|r1024|e1E-05|fTrue|x-10000|y0|z-10000|sx20000|sy1800|sz20000|height1800|river:wf-terrain-024|h15442507159806805794 managed=59125039 native=0 pins=3 retained=False
+  ChannelGraphPublication key=wf-terrain-024:channels managed=29764267 native=0 pins=3 retained=False
+  WorldDrainage key=drainage managed=16777568 native=0 pins=1 retained=False
+  Matrix key=outputs managed=10525152 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-024:0 managed=10525152 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-025:0 managed=10525152 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-035:0 managed=9383392 native=0 pins=1 retained=False
+  Matrix key=outputs managed=9383392 native=0 pins=1 retained=False
+UC_WORLDFIRST_BENCH PEAK t=113.614 peak=435662983 status=Building one 1025 x 1025 grid. This can take minutes. live:
+entries=66 pinned=352099095 eligible=83563888
+  WorldFields key=2da4fe13a2cd408dac857e46bf3df137:2|g1|s4|p0|h13054520641540102871|r1024|e1E-05|fTrue|x-10000|y0|z-10000|sx20000|sy1800|sz20000|height1800|river:wf-terrain-024|h15442507159806805794 managed=59125039 native=0 pins=3 retained=False
+  ChannelGraphPublication key=wf-terrain-024:channels managed=29764267 native=0 pins=3 retained=False
+  WorldDrainage key=drainage managed=16777568 native=0 pins=1 retained=False
+  Matrix key=outputs managed=10525152 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-024:0 managed=10525152 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-025:0 managed=10525152 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-035:0 managed=9383392 native=0 pins=1 retained=False
+  Matrix key=outputs managed=9383392 native=0 pins=1 retained=False
+UC_WORLDFIRST_BENCH PEAK t=114.037 peak=445609063 status=Building one 1025 x 1025 grid. This can take minutes. live:
+entries=67 pinned=362045175 eligible=83563888
+  WorldFields key=2da4fe13a2cd408dac857e46bf3df137:2|g1|s4|p0|h13054520641540102871|r1024|e1E-05|fTrue|x-10000|y0|z-10000|sx20000|sy1800|sz20000|height1800|river:wf-terrain-024|h15442507159806805794 managed=59125039 native=0 pins=3 retained=False
+  ChannelGraphPublication key=wf-terrain-024:channels managed=29764267 native=0 pins=3 retained=False
+  WorldDrainage key=drainage managed=16777568 native=0 pins=1 retained=False
+  Matrix key=outputs managed=10525152 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-024:0 managed=10525152 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-025:0 managed=10525152 native=0 pins=1 retained=False
+  Matrix key=outputs managed=9946080 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-035:0 managed=9383392 native=0 pins=1 retained=False
+UC_WORLDFIRST_BENCH PEAK t=116.473 peak=462959951 status=Building one 1025 x 1025 grid. This can take minutes. live:
+entries=69 pinned=379231571 eligible=83563888
+  WorldFields key=2da4fe13a2cd408dac857e46bf3df137:2|g1|s4|p0|h13054520641540102871|r1024|e1E-05|fTrue|x-10000|y0|z-10000|sx20000|sy1800|sz20000|height1800|river:wf-terrain-024|h15442507159806805794 managed=59125039 native=0 pins=3 retained=False
+  ChannelGraphPublication key=wf-terrain-024:channels managed=29764267 native=0 pins=2 retained=False
+  Object key= managed=25169920 native=0 pins=1 retained=False
+  WorldDrainage key=drainage managed=16777568 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-036:0 managed=9383392 native=0 pins=1 retained=False
+  Matrix key=outputs managed=9383392 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-025:0 managed=9383392 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-024:0 managed=9383392 native=0 pins=1 retained=False
+UC_WORLDFIRST_BENCH PEAK t=116.682 peak=468223131 status=Building one 1025 x 1025 grid. This can take minutes. live:
+entries=71 pinned=384494751 eligible=83563888
+  WorldFields key=2da4fe13a2cd408dac857e46bf3df137:2|g1|s4|p0|h13054520641540102871|r1024|e1E-05|fTrue|x-10000|y0|z-10000|sx20000|sy1800|sz20000|height1800|river:wf-terrain-024|h15442507159806805794 managed=59125039 native=0 pins=3 retained=False
+  ChannelGraphPublication key=wf-terrain-024:channels managed=29764267 native=0 pins=2 retained=False
+  Object key= managed=25169920 native=0 pins=1 retained=False
+  WorldDrainage key=drainage managed=16777568 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-036:0 managed=9383392 native=0 pins=1 retained=False
+  Matrix key=outputs managed=9383392 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-025:0 managed=9383392 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-024:0 managed=9383392 native=0 pins=1 retained=False
+UC_WORLDFIRST_BENCH PEAK t=116.891 peak=473486311 status=Building one 1025 x 1025 grid. This can take minutes. live:
+entries=73 pinned=389757931 eligible=83563888
+  WorldFields key=2da4fe13a2cd408dac857e46bf3df137:2|g1|s4|p0|h13054520641540102871|r1024|e1E-05|fTrue|x-10000|y0|z-10000|sx20000|sy1800|sz20000|height1800|river:wf-terrain-024|h15442507159806805794 managed=59125039 native=0 pins=3 retained=False
+  ChannelGraphPublication key=wf-terrain-024:channels managed=29764267 native=0 pins=2 retained=False
+  Object key= managed=25169920 native=0 pins=1 retained=False
+  WorldDrainage key=drainage managed=16777568 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-036:0 managed=9383392 native=0 pins=1 retained=False
+  Matrix key=outputs managed=9383392 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-025:0 managed=9383392 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-024:0 managed=9383392 native=0 pins=1 retained=False
+UC_WORLDFIRST_BENCH PEAK t=118.412 peak=474464779 status=Building one 1025 x 1025 grid. This can take minutes. live:
+entries=76 pinned=390900891 eligible=83563888
+  WorldFields key=2da4fe13a2cd408dac857e46bf3df137:2|g1|s4|p0|h13054520641540102871|r1024|e1E-05|fTrue|x-10000|y0|z-10000|sx20000|sy1800|sz20000|height1800|river:wf-terrain-024|h15442507159806805794 managed=59125039 native=0 pins=4 retained=False
+  ChannelGraphPublication key=wf-terrain-024:channels managed=29764267 native=0 pins=2 retained=False
+  WorldDrainage key=drainage managed=16777568 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-024:0 managed=10525152 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-036:0 managed=9383392 native=0 pins=1 retained=False
+  Matrix key=outputs managed=9383392 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-025:0 managed=9383392 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-024:0 managed=9383392 native=0 pins=1 retained=False
+UC_WORLDFIRST_BENCH PEAK t=118.824 peak=484989931 status=Building one 1025 x 1025 grid. This can take minutes. live:
+entries=77 pinned=401426043 eligible=83563888
+  WorldFields key=2da4fe13a2cd408dac857e46bf3df137:2|g1|s4|p0|h13054520641540102871|r1024|e1E-05|fTrue|x-10000|y0|z-10000|sx20000|sy1800|sz20000|height1800|river:wf-terrain-024|h15442507159806805794 managed=59125039 native=0 pins=4 retained=False
+  ChannelGraphPublication key=wf-terrain-024:channels managed=29764267 native=0 pins=2 retained=False
+  WorldDrainage key=drainage managed=16777568 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-025:0 managed=10525152 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-024:0 managed=10525152 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-036:0 managed=9383392 native=0 pins=1 retained=False
+  Matrix key=outputs managed=9383392 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-025:0 managed=9383392 native=0 pins=1 retained=False
+UC_WORLDFIRST_BENCH PEAK t=119.089 peak=494936011 status=Building one 1025 x 1025 grid. This can take minutes. live:
+entries=78 pinned=411372123 eligible=83563888
+  WorldFields key=2da4fe13a2cd408dac857e46bf3df137:2|g1|s4|p0|h13054520641540102871|r1024|e1E-05|fTrue|x-10000|y0|z-10000|sx20000|sy1800|sz20000|height1800|river:wf-terrain-024|h15442507159806805794 managed=59125039 native=0 pins=4 retained=False
+  ChannelGraphPublication key=wf-terrain-024:channels managed=29764267 native=0 pins=2 retained=False
+  WorldDrainage key=drainage managed=16777568 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-025:0 managed=10525152 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-024:0 managed=10525152 native=0 pins=1 retained=False
+  Matrix key=outputs managed=9946080 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-036:0 managed=9383392 native=0 pins=1 retained=False
+  Matrix key=outputs managed=9383392 native=0 pins=1 retained=False
+UC_WORLDFIRST_BENCH PEAK t=121.239 peak=501986731 status=Building one 1025 x 1025 grid. This can take minutes. live:
+entries=80 pinned=418422843 eligible=83563888
+  WorldFields key=2da4fe13a2cd408dac857e46bf3df137:2|g1|s4|p0|h13054520641540102871|r1024|e1E-05|fTrue|x-10000|y0|z-10000|sx20000|sy1800|sz20000|height1800|river:wf-terrain-024|h15442507159806805794 managed=59125039 native=0 pins=4 retained=False
+  ChannelGraphPublication key=wf-terrain-024:channels managed=29764267 native=0 pins=3 retained=False
+  WorldDrainage key=drainage managed=16777568 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-024:0 managed=9946080 native=0 pins=1 retained=False
+  Matrix key=outputs managed=9946080 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-025:0 managed=9946080 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-036:0 managed=9383392 native=0 pins=1 retained=False
+  Matrix key=outputs managed=9383392 native=0 pins=1 retained=False
+UC_WORLDFIRST_BENCH PEAK t=121.704 peak=511370123 status=Building one 1025 x 1025 grid. This can take minutes. live:
+entries=69 pinned=367565255 eligible=83563888
+  WorldFields key=2da4fe13a2cd408dac857e46bf3df137:2|g1|s4|p0|h13054520641540102871|r1024|e1E-05|fTrue|x-10000|y0|z-10000|sx20000|sy1800|sz20000|height1800|river:wf-terrain-024|h15442507159806805794 managed=59125039 native=0 pins=3 retained=False
+  ChannelGraphPublication key=wf-terrain-024:channels managed=29764267 native=0 pins=2 retained=False
+  WorldDrainage key=drainage managed=16777568 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-036:0 managed=9383392 native=0 pins=1 retained=False
+  Matrix key=outputs managed=9383392 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-025:0 managed=9383392 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-024:0 managed=9383392 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-035:0 managed=9383392 native=0 pins=1 retained=False
+UC_WORLDFIRST_BENCH BUILD running elapsedS=122.847 status=Building one 1025 x 1025 grid. This can take minutes. mem=managed=361985571 native=0 resident=361985571 pinned=278421683 peak=511370123 limit=4294967296 evictions=0 processWorkingSet=0 processPrivate=0
+[UC World First] HEAP beforeSave managedNoCollect=1152008192 tileEvalS=66.3
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UniverseCreator.Editor.Windows.UCWorldFirstBuilderWindow/<Build>d__10:MoveNext () (at Assets/UniverseCreator/Core/Editor/Windows/UCWorldFirstBuilderWindow.cs:225)
+System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:InvokeMoveNext (object)
+System.Threading.ExecutionContext:RunInternal (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+System.Threading.ExecutionContext:Run (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:Run ()
+System.Threading.Tasks.SynchronizationContextAwaitTaskContinuation/<>c:<.cctor>b__7_0 (object)
+UnityEngine.UnitySynchronizationContext/WorkRequest:Invoke ()
+UnityEngine.UnitySynchronizationContext:Exec ()
+UnityEngine.UnitySynchronizationContext:ExecuteTasks ()
+
+(Filename: Assets/UniverseCreator/Core/Editor/Windows/UCWorldFirstBuilderWindow.cs Line: 225)
+
+Importing 'GUID: 40d805197a75efa419a6d52ca381b749 - Path: Assets/UniverseCreatorGenerated/WorldFirst/20261226_000125' with importer (DefaultImporter)
+Imported 'GUID: 40d805197a75efa419a6d52ca381b749' -> (Import Result ID: '7eae66b5cc0d28968c7531d4cf903852') in 0.032 seconds [static dependencies only]. Details - ImportResultOutputID=f68bfae05110afffe7a60925a894b261 DependenciesID=71234816f53685b9f1fe558022cf2fd2 StaticDependenciesID=ead26d1ea4eb697bbffc897a0a39039a 
+
+Asset Pipeline Refresh (id=0b9709ca2c06f0241a56e9aac91ade28): Total: 0.396 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+	(Values over 0.05ms)
+	Summary:
+		Imports: total=1 (actual=1, local cache=0, cache server=0)
+		Asset DB Process Time: managed=0 ms, native=378 ms
+		Asset DB Callback time: managed=14 ms, native=2 ms
+		Scripting: domain reloads=0, domain reload time=0 ms, compile time=0 ms, other=0 ms
+		Project Asset Count: scripts=868, non-scripts=3888
+		Asset File Changes: new=1, changed=1, moved=0, deleted=0
+		Scan Filter Count: 4
+	ApplyChangesToAssetFolders: 0.258ms
+	Scan: 89.861ms
+	Collect global state as custom dependencies: 0.248ms
+	OnSourceAssetsModified: 1.675ms
+	ProcessAssetsWithTransientArtifactChanges: 0.098ms
+	CategorizeAssets: 98.439ms
+	ImportOutOfDateAssets: 148.495ms (11.682ms without children)
+		ImportManagerImport: 33.742ms (0.428ms without children)
+		ReloadNativeAssets: 0.069ms
+		UnloadImportedAssets: 0.384ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 1.192ms
+		ImportSchedulerStart: 101.421ms
+	PostProcessAllAssets: 12.745ms
+		XRBuildSystem.XRAssetImported 0.981ms
+		VersionControlSettings.HiddenFilePostprocess 0.087ms
+		MonoPostProcessAllAssets: 11.411ms
+			AssetPostprocessor.OnPostprocessAllAssets 9.847ms
+			AssetChangedListener.OnPostprocessAllAssets 0.365ms
+			RenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 0.243ms
+			ShaderGraphAssetPostProcessor.OnPostprocessAllAssets 0.150ms
+			SyncVS.PostprocessSyncProject 0.103ms
+			PostProcessor.OnPostprocessAllAssets 0.097ms
+			UniversalRenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 0.083ms
+	PostAssetChangesProfiler: 2.168ms
+	GatherAllCurrentPrimaryImportResultRevisions: 0.415ms
+	UnloadStreamsBegin: 2.852ms
+	PersistCurrentRevisions: 0.406ms
+	Untracked: 12.316ms
+
+DisplayProgressbar: World First
+Importing 'GUID: 8f4bfa7a44670c842a1bfd06394ba4b7 - Path: Assets/UniverseCreatorGenerated/WorldFirst/20261226_000125/Terrain_0_0.asset' with importer (NativeFormatImporter)
+Imported 'GUID: 8f4bfa7a44670c842a1bfd06394ba4b7' -> (Import Result ID: '23d6184fc6cc852a2fa150357fc16e65') in 0.003 seconds [static dependencies only]. Details - ImportResultOutputID=7b7cd815a61bf9b3b4186b7c56caf69f DependenciesID=64da9782fffe978b438a84a4ec7bea8a StaticDependenciesID=afd6a5ebfc75d6b39f04d1846467fd01 
+Asset Pipeline Refresh (id=c23085b48066b0849a287ac27308cf4f): Total: 0.243 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: 308da71b433c1c84ab97d51dd1a1dd5b - Path: Assets/UniverseCreatorGenerated/WorldFirst/20261226_000125/Terrain_1_0.asset' with importer (NativeFormatImporter)
+Imported 'GUID: 308da71b433c1c84ab97d51dd1a1dd5b' -> (Import Result ID: 'a7e8710b6c38e562e3ee9f3ecad86388') in 0.004 seconds [static dependencies only]. Details - ImportResultOutputID=ccc6a52bdf1086046cf256f9d1c0161e DependenciesID=ec5211e37ab892657640e81fe33aa7c4 StaticDependenciesID=99b355dbc4830d8319c3ce5d00312389 
+Asset Pipeline Refresh (id=b275cd69498cc8a4595b3ec57669b204): Total: 0.270 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: f5739f596a2742d4ebb00179c1be9062 - Path: Assets/UniverseCreatorGenerated/WorldFirst/20261226_000125/Terrain_0_1.asset' with importer (NativeFormatImporter)
+Imported 'GUID: f5739f596a2742d4ebb00179c1be9062' -> (Import Result ID: 'db6057fb6be56948ba6208c5ddeb3d43') in 0.005 seconds [static dependencies only]. Details - ImportResultOutputID=23881a9490ecd7ef09c8887e41108ca0 DependenciesID=d32377f85b293cf51c44c8dc44cea2bf StaticDependenciesID=74dfe69d4904356121a51ba0a9325c81 
+Asset Pipeline Refresh (id=3f96c25f24141c9459e48c0d98f5f931): Total: 0.240 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: 7aaf869ac83c090478f28534ae8015d5 - Path: Assets/UniverseCreatorGenerated/WorldFirst/20261226_000125/Terrain_1_1.asset' with importer (NativeFormatImporter)
+Imported 'GUID: 7aaf869ac83c090478f28534ae8015d5' -> (Import Result ID: '8c2aa65583dc73d0d784c78b339fc259') in 0.004 seconds [static dependencies only]. Details - ImportResultOutputID=5f6609dc2546e98bb4efa933c0b5ea94 DependenciesID=c512565c1fc6e0064ac1a11f9293d665 StaticDependenciesID=fd84985bb059c9bed7e06e6dbab88b73 
+Asset Pipeline Refresh (id=8f099da392c073347a00a799d1e5eeb6): Total: 0.220 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: 308da71b433c1c84ab97d51dd1a1dd5b - Path: Assets/UniverseCreatorGenerated/WorldFirst/20261226_000125/Terrain_1_0.asset' with importer (NativeFormatImporter)
+Imported 'GUID: 308da71b433c1c84ab97d51dd1a1dd5b' -> (Import Result ID: 'ef5fa86f06bc29c55ecb0c6d7e1028a1') in 0.006 seconds [static dependencies only]. Details - ImportResultOutputID=fb331135b3dfce5ef5920b924fa8f61e DependenciesID=bdd8497e069b68b33aaf7098437a0cc0 StaticDependenciesID=800cf3310ecde5ca562eddc50ecdcee8 
+Importing 'GUID: f5739f596a2742d4ebb00179c1be9062 - Path: Assets/UniverseCreatorGenerated/WorldFirst/20261226_000125/Terrain_0_1.asset' with importer (NativeFormatImporter)
+Imported 'GUID: f5739f596a2742d4ebb00179c1be9062' -> (Import Result ID: '9307486c73cfba1c542bac35fa2f7208') in 0.006 seconds [static dependencies only]. Details - ImportResultOutputID=daa2794aba32387f958e4de409e62a96 DependenciesID=401d52cb313273e76b12d33564214dc6 StaticDependenciesID=6185cf98f33e5a0be2c315477b2d595f 
+Importing 'GUID: 7aaf869ac83c090478f28534ae8015d5 - Path: Assets/UniverseCreatorGenerated/WorldFirst/20261226_000125/Terrain_1_1.asset' with importer (NativeFormatImporter)
+Imported 'GUID: 7aaf869ac83c090478f28534ae8015d5' -> (Import Result ID: '2d742cb61036531f60e294e532730104') in 0.005 seconds [static dependencies only]. Details - ImportResultOutputID=93f19ca34a9742f71222df42a2d9c60b DependenciesID=45e72ec9a4cc035bae8b47d3a8bbe09c StaticDependenciesID=bf62ebda03680c1791eb745f16693e58 
+Importing 'GUID: 8f4bfa7a44670c842a1bfd06394ba4b7 - Path: Assets/UniverseCreatorGenerated/WorldFirst/20261226_000125/Terrain_0_0.asset' with importer (NativeFormatImporter)
+Imported 'GUID: 8f4bfa7a44670c842a1bfd06394ba4b7' -> (Import Result ID: 'a55e94f4325171dcc278223309ed1d24') in 0.005 seconds [static dependencies only]. Details - ImportResultOutputID=753eaf6f708f6432f420aaf017dcde35 DependenciesID=ab5bbf42f867ffef2e8ca0ee4b909e1b StaticDependenciesID=3e82489d1ab87e5db129fbf5bb871b76 
+
+Asset Pipeline Refresh (id=9416bbc912675ba42a8271997b2dccf0): Total: 0.391 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+	(Values over 0.05ms)
+	Summary:
+		Imports: total=4 (actual=4, local cache=0, cache server=0)
+		Asset DB Process Time: managed=0 ms, native=378 ms
+		Asset DB Callback time: managed=3 ms, native=7 ms
+		Scripting: domain reloads=0, domain reload time=0 ms, compile time=0 ms, other=0 ms
+		Project Asset Count: scripts=868, non-scripts=3892
+		Asset File Changes: new=0, changed=4, moved=0, deleted=0
+		Scan Filter Count: 8
+	ApplyChangesToAssetFolders: 0.126ms
+	Scan: 76.144ms
+	Collect global state as custom dependencies: 0.101ms
+	OnSourceAssetsModified: 0.120ms
+	CategorizeAssets: 64.517ms
+	ImportOutOfDateAssets: 230.753ms (12.901ms without children)
+		ImportManagerImport: 92.724ms (66.942ms without children)
+			UpdateCategorizedAssets: 0.087ms
+		ReloadNativeAssets: 0.088ms
+		UnloadImportedAssets: 0.384ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 1.445ms
+		ImportSchedulerStart: 123.193ms
+	PostProcessAllAssets: 4.170ms
+		XRBuildSystem.XRAssetImported 0.367ms
+		MonoPostProcessAllAssets: 2.794ms
+			AssetChangedListener.OnPostprocessAllAssets 0.609ms
+			ShaderGraphAssetPostProcessor.OnPostprocessAllAssets 0.609ms
+			RenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 0.285ms
+			AssetPostprocessor.OnPostprocessAllAssets 0.230ms
+			PostProcessor.OnPostprocessAllAssets 0.155ms
+			SyncVS.PostprocessSyncProject 0.132ms
+			MaterialPostprocessor.OnPostprocessAllAssets 0.070ms
+			TextAssetPostProcessor.OnPostprocessAllAssets 0.053ms
+	PostAssetChangesProfiler: 7.022ms
+	GatherAllCurrentPrimaryImportResultRevisions: 0.301ms
+	PersistCurrentRevisions: 0.589ms
+	UnloadStreamsEnd: 0.289ms
+	Untracked: 6.518ms
+
+[UC World First] Done: 4 tiles. Graph 123.1 s (probe 0.0 s skipped, drainage 56.5 s, tile 66.7 s), total 127.3 s. Saved in Assets/UniverseCreatorGenerated/WorldFirst/20261226_000125. Hide the old chunk terrains to compare.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UniverseCreator.Editor.Windows.UCWorldFirstBuilderWindow/<Build>d__10:MoveNext () (at Assets/UniverseCreator/Core/Editor/Windows/UCWorldFirstBuilderWindow.cs:247)
+System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:InvokeMoveNext (object)
+System.Threading.ExecutionContext:RunInternal (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+System.Threading.ExecutionContext:Run (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:Run ()
+System.Threading.Tasks.SynchronizationContextAwaitTaskContinuation/<>c:<.cctor>b__7_0 (object)
+UnityEngine.UnitySynchronizationContext/WorkRequest:Invoke ()
+UnityEngine.UnitySynchronizationContext:Exec ()
+UnityEngine.UnitySynchronizationContext:ExecuteTasks ()
+
+(Filename: Assets/UniverseCreator/Core/Editor/Windows/UCWorldFirstBuilderWindow.cs Line: 247)
+
+[UC World First] TIMING probeMs=0.0 warmUpMs=56490.3 tileMs=66650.8 saveMs=4185.4 probeSkipped=True tileEvalMs=66271.1 heapAfterSave=1199267840
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UniverseCreator.Editor.Windows.UCWorldFirstBuilderWindow/<Build>d__10:MoveNext () (at Assets/UniverseCreator/Core/Editor/Windows/UCWorldFirstBuilderWindow.cs:248)
+System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:InvokeMoveNext (object)
+System.Threading.ExecutionContext:RunInternal (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+System.Threading.ExecutionContext:Run (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:Run ()
+System.Threading.Tasks.SynchronizationContextAwaitTaskContinuation/<>c:<.cctor>b__7_0 (object)
+UnityEngine.UnitySynchronizationContext/WorkRequest:Invoke ()
+UnityEngine.UnitySynchronizationContext:Exec ()
+UnityEngine.UnitySynchronizationContext:ExecuteTasks ()
+
+(Filename: Assets/UniverseCreator/Core/Editor/Windows/UCWorldFirstBuilderWindow.cs Line: 248)
+
+[UC World First] HEAP afterRelease managedNoCollect=1199276032 managedForced=541417472 monoUsed=541417472 monoHeap=1691713536 unityAllocated=438229518 unityReserved=748503040
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UniverseCreator.Editor.Windows.UCWorldFirstBuilderWindow/<Build>d__10:MoveNext () (at Assets/UniverseCreator/Core/Editor/Windows/UCWorldFirstBuilderWindow.cs:267)
+System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:InvokeMoveNext (object)
+System.Threading.ExecutionContext:RunInternal (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+System.Threading.ExecutionContext:Run (System.Threading.ExecutionContext,System.Threading.ContextCallback,object,bool)
+System.Runtime.CompilerServices.AsyncMethodBuilderCore/MoveNextRunner:Run ()
+System.Threading.Tasks.SynchronizationContextAwaitTaskContinuation/<>c:<.cctor>b__7_0 (object)
+UnityEngine.UnitySynchronizationContext/WorkRequest:Invoke ()
+UnityEngine.UnitySynchronizationContext:Exec ()
+UnityEngine.UnitySynchronizationContext:ExecuteTasks ()
+
+(Filename: Assets/UniverseCreator/Core/Editor/Windows/UCWorldFirstBuilderWindow.cs Line: 267)
+
+UC_WORLDFIRST_BENCH BUILD done=True wallMs=128506.971 status=Done: 4 tiles. Graph 123.1 s (probe 0.0 s skipped, drainage 56.5 s, tile 66.7 s), total 127.3 s. Saved in Assets/UniverseCreatorGenerated/WorldFirst/20261226_000125. Hide the old chunk terrains to compare.
+UC_WORLDFIRST_BENCH MEM after=managed=139353 native=0 resident=139353 pinned=139353 peak=511370123 limit=4294967296 evictions=0
+UC_WORLDFIRST_BENCH HEAP afterBuild managedForced=541409280 managedNoCollect=541409280 monoUsed=541409280 monoHeap=1691713536 unityAllocated=450445184 unityReserved=767377408
+UC_WORLDFIRST_BENCH PROCESS observedMax workingSet=0 privateBytes=0
+UC_WORLDFIRST_BENCH PROCESS after workingSet=0 privateBytes=0 peakWorkingSet=0 peakPaged=0 peakVirtual=0 managedHeap=541409280
+UC_WORLDFIRST_BENCH NATIVE after status=Active for opted-in Editor builds acceptedPasses=252 passesThisBuild=252
+UC_WORLDFIRST_BENCH NODES WF_2x2_513 run=2da4fe13a2cd408dac857e46bf3df137:2 recorded=39 notPulledOrUnrecorded=0 graphNodes=39
+UC_WORLDFIRST_BENCH NODE WF_2x2_513 id=wf-terrain-028 name=Water Bank Seat type=WaterBankSeatNode computes=6 localHits=2 retainedHits=0 inclusiveMs=57230.234 exclusiveMs=2544.577
+UC_WORLDFIRST_BENCH NODE WF_2x2_513 id=wf-terrain-025 name=River Banks type=RiverBanksNode computes=14 localHits=6 retainedHits=0 inclusiveMs=53241.427 exclusiveMs=4795.132
+UC_WORLDFIRST_BENCH NODE WF_2x2_513 id=wf-terrain-024 name=River Network type=RiverNetworkNode computes=28 localHits=14 retainedHits=0 inclusiveMs=48446.294 exclusiveMs=7746.465
+UC_WORLDFIRST_BENCH NODE WF_2x2_513 id=wf-terrain-027 name=Water Bank Seat type=WaterBankSeatNode computes=6 localHits=0 retainedHits=0 inclusiveMs=41863.199 exclusiveMs=2931.919
+UC_WORLDFIRST_BENCH NODE WF_2x2_513 id=wf-terrain-023 name=Lake Basin type=LakeBasinNode computes=14 localHits=14 retainedHits=0 inclusiveMs=40699.829 exclusiveMs=5163.066
+UC_WORLDFIRST_BENCH NODE WF_2x2_513 id=wf-terrain-038 name=Biome Splat Output type=BiomeSplatOutputNode computes=1 localHits=0 retainedHits=0 inclusiveMs=33985.698 exclusiveMs=1590.927
+UC_WORLDFIRST_BENCH NODE WF_2x2_513 id=wf-terrain-037 name=Biome Classifier type=BiomeClassifierNode computes=4 localHits=0 retainedHits=0 inclusiveMs=32394.77 exclusiveMs=620.446
+UC_WORLDFIRST_BENCH NODE WF_2x2_513 id=wf-terrain-030 name=Height Output type=HeightOutputNode computes=1 localHits=0 retainedHits=0 inclusiveMs=32156.904 exclusiveMs=1090.258
+UC_WORLDFIRST_BENCH NODE WF_2x2_513 id=wf-terrain-029 name=World Edge Falloff type=WorldEdgeFalloffNode computes=1 localHits=55 retainedHits=0 inclusiveMs=26138.48 exclusiveMs=224.349
+UC_WORLDFIRST_BENCH NODE WF_2x2_513 id=wf-terrain-020 name=Coastal Shelf Shaper type=CoastalShelfShaperNode computes=1 localHits=0 retainedHits=0 inclusiveMs=25914.132 exclusiveMs=5.91
+UC_WORLDFIRST_BENCH NODE WF_2x2_513 id=wf-terrain-019 name=Blend type=BlendNode computes=1 localHits=0 retainedHits=0 inclusiveMs=25908.222 exclusiveMs=48.307
+UC_WORLDFIRST_BENCH NODE WF_2x2_513 id=wf-terrain-016 name=Thermal Erosion type=ThermalErosionNode computes=1 localHits=2 retainedHits=0 inclusiveMs=25411.638 exclusiveMs=2851.742
+UC_WORLDFIRST_BENCH NODE WF_2x2_513 id=wf-terrain-015 name=Droplet Erosion type=DropletErosionNode computes=1 localHits=0 retainedHits=0 inclusiveMs=22559.896 exclusiveMs=11141.34
+UC_WORLDFIRST_BENCH NODE WF_2x2_513 id=wf-terrain-026 name=River Fill type=RiverFillNode computes=14 localHits=0 retainedHits=0 inclusiveMs=16451.54 exclusiveMs=2141.393
+UC_WORLDFIRST_BENCH NODE WF_2x2_513 id=wf-terrain-036 name=Blend type=BlendNode computes=2 localHits=2 retainedHits=0 inclusiveMs=11731.733 exclusiveMs=75.061
+UC_WORLDFIRST_BENCH NODE WF_2x2_513 id=wf-terrain-033 name=Moisture Map type=MoistureMapNode computes=2 localHits=0 retainedHits=0 inclusiveMs=11464.271 exclusiveMs=592.92
+UC_WORLDFIRST_BENCH NODE WF_2x2_513 id=wf-terrain-014 name=Glacial Carve type=GlacialCarveNode computes=1 localHits=0 retainedHits=0 inclusiveMs=11418.557 exclusiveMs=4726.51
+UC_WORLDFIRST_BENCH NODE WF_2x2_513 id=wf-terrain-035 name=Blend type=BlendNode computes=2 localHits=2 retainedHits=0 inclusiveMs=11102.194 exclusiveMs=85.215
+UC_WORLDFIRST_BENCH NODE WF_2x2_513 id=wf-terrain-032 name=Temperature Map type=TemperatureMapNode computes=2 localHits=0 retainedHits=0 inclusiveMs=10653.937 exclusiveMs=558.025
+UC_WORLDFIRST_BENCH NODE WF_2x2_513 id=wf-terrain-022 name=Lake Fill type=LakeFillNode computes=28 localHits=14 retainedHits=0 inclusiveMs=9398.283 exclusiveMs=6219.017
+UC_WORLDFIRST_BENCH NODE WF_2x2_513 id=wf-terrain-034 name=Water Mask type=WaterMaskNode computes=2 localHits=3 retainedHits=0 inclusiveMs=8940.397 exclusiveMs=62.551
+UC_WORLDFIRST_BENCH NODE WF_2x2_513 id=wf-terrain-013 name=Blend type=BlendNode computes=1 localHits=0 retainedHits=0 inclusiveMs=6692.047 exclusiveMs=31.289
+UC_WORLDFIRST_BENCH NODE WF_2x2_513 id=wf-terrain-012 name=Blend type=BlendNode computes=1 localHits=0 retainedHits=0 inclusiveMs=6127.489 exclusiveMs=28.294
+UC_WORLDFIRST_BENCH NODE WF_2x2_513 id=wf-terrain-009 name=Blend type=BlendNode computes=1 localHits=0 retainedHits=0 inclusiveMs=5501.913 exclusiveMs=30.442
+UC_WORLDFIRST_BENCH NODE WF_2x2_513 id=wf-terrain-031 name=Ocean Level type=OceanLevelNode computes=2 localHits=0 retainedHits=0 inclusiveMs=5248.765 exclusiveMs=52.439
+UC_WORLDFIRST_BENCH NODE WF_2x2_513 id=wf-terrain-008 name=Blend type=BlendNode computes=1 localHits=0 retainedHits=0 inclusiveMs=3613.914 exclusiveMs=32.376
+UC_WORLDFIRST_BENCH NODE WF_2x2_513 id=wf-terrain-021 name=Hydrology Spawner type=HydrologyNode computes=14 localHits=14 retainedHits=0 inclusiveMs=3179.266 exclusiveMs=3179.266
+UC_WORLDFIRST_BENCH NODE WF_2x2_513 id=wf-terrain-005 name=Simplex Noise type=SimplexNoiseNode computes=1 localHits=0 retainedHits=0 inclusiveMs=1857.558 exclusiveMs=1857.558
+UC_WORLDFIRST_BENCH NODE WF_2x2_513 id=wf-terrain-007 name=Blend type=BlendNode computes=1 localHits=0 retainedHits=0 inclusiveMs=1826.937 exclusiveMs=27.868
+UC_WORLDFIRST_BENCH NODE WF_2x2_513 id=wf-terrain-004 name=Simplex Noise type=SimplexNoiseNode computes=1 localHits=0 retainedHits=0 inclusiveMs=1754.601 exclusiveMs=1754.601
+UC_WORLDFIRST_BENCH NODE WF_2x2_513 id=wf-terrain-003 name=Levels type=LevelsNode computes=1 localHits=0 retainedHits=0 inclusiveMs=1448.589 exclusiveMs=154.001
+UC_WORLDFIRST_BENCH NODE WF_2x2_513 id=wf-terrain-002 name=Tectonic Plate Seed type=TectonicPlateSeedNode computes=1 localHits=0 retainedHits=0 inclusiveMs=1294.588 exclusiveMs=1294.588
+UC_WORLDFIRST_BENCH NODE WF_2x2_513 id=wf-terrain-011 name=Clamp type=ClampNode computes=1 localHits=0 retainedHits=0 inclusiveMs=597.282 exclusiveMs=43.228
+UC_WORLDFIRST_BENCH NODE WF_2x2_513 id=wf-terrain-006 name=Climate Baseline Input type=ClimateBaselineInputNode computes=4 localHits=0 retainedHits=0 inclusiveMs=555.443 exclusiveMs=555.443
+UC_WORLDFIRST_BENCH NODE WF_2x2_513 id=wf-terrain-010 name=Voronoi type=VoronoiNode computes=1 localHits=0 retainedHits=0 inclusiveMs=554.054 exclusiveMs=554.054
+UC_WORLDFIRST_BENCH NODE WF_2x2_513 id=wf-terrain-000 name=Continental Shape Mask type=ContinentalShapeMaskNode computes=1 localHits=0 retainedHits=0 inclusiveMs=533.269 exclusiveMs=533.269
+UC_WORLDFIRST_BENCH NODE WF_2x2_513 id=wf-terrain-017 name=Slope type=SlopeSelectorNode computes=1 localHits=0 retainedHits=0 inclusiveMs=441.741 exclusiveMs=441.741
+UC_WORLDFIRST_BENCH NODE WF_2x2_513 id=wf-terrain-001 name=Ridged Multifractal type=RidgedMultifractalNode computes=1 localHits=0 retainedHits=0 inclusiveMs=350.48 exclusiveMs=350.48
+UC_WORLDFIRST_BENCH NODE WF_2x2_513 id=wf-terrain-018 name=Coastal Erosion type=CoastalErosionNode computes=1 localHits=0 retainedHits=0 inclusiveMs=6.536 exclusiveMs=6.536
+UC_WORLDFIRST_BENCH NODES WF_2x2_513 TOTAL computes=167 localHits=128 retainedHits=0 inclusiveMs=598696.104 exclusiveMs=66142.602
+UC_WORLDFIRST_BENCH RUNREPORT WF_2x2_513 run=2da4fe13a2cd408dac857e46bf3df137:2 profile=graph=E2810AF49BA5EFE1;seed=55117;worldRes=513;origin=-10000,-10000;size=20000,20000;height=1800 workers=2 cancelled=0 failed=0 computes=167 localHits=128 retainedHits=0 drainageSolves=0 workerAllocBytes=0 observedResidentBytes=419214677 worldPeakBytes=511370123 elapsedMs=123093.841 genP50=56454.848 genMax=66222.415 queueP50=0.059
+UC_WORLDFIRST_BENCH FOLDER C:\Users\Admin\Desktop\Universe Builder\.work\UC_window_v2_test_20261225\Assets\UniverseCreatorGenerated\WorldFirst\20261226_000125
+UC_WORLDFIRST_BENCH TILE 0,0 res=513 size=2000,1800,2000 layers=8 alphamapRes=512 minM=909.779 maxM=1315.144 meanM=1132.634 hash=4D922261C0325D25
+UC_WORLDFIRST_BENCH TILE 1,0 res=513 size=2000,1800,2000 layers=8 alphamapRes=512 minM=1005.86 maxM=1531.588 meanM=1189.731 hash=464C52EFC56CB081
+UC_WORLDFIRST_BENCH TILE 0,1 res=513 size=2000,1800,2000 layers=8 alphamapRes=512 minM=981.084 maxM=1359.366 meanM=1165.918 hash=627913311D47B99D
+UC_WORLDFIRST_BENCH TILE 1,1 res=513 size=2000,1800,2000 layers=8 alphamapRes=512 minM=1011.463 maxM=1480.608 meanM=1215.39 hash=05AD94C514FEF059
+UC_WORLDFIRST_BENCH SEAM EW (0,0)|(1,0) maxDiffNorm=0 maxDiffM=0 nonzero=0 samples=513
+UC_WORLDFIRST_BENCH SEAM NS (0,0)|(0,1) maxDiffNorm=0 maxDiffM=0 nonzero=0 samples=513
+UC_WORLDFIRST_BENCH SEAM NS (1,0)|(1,1) maxDiffNorm=0 maxDiffM=0 nonzero=0 samples=513
+UC_WORLDFIRST_BENCH SEAM EW (0,1)|(1,1) maxDiffNorm=0 maxDiffM=0 nonzero=0 samples=513
+UC_WORLDFIRST_BENCH ROOT name=UC World First 2x2 children=4 pos=0,0,0
+UC_WORLDFIRST_BENCH ROOT child Tile 0,0 pos=-2000,0,-2000 size=2000,1800,2000 material=UC_DefaultTerrain(asset) groupingID=57981524 autoConnect=True neighbors L=False R=True B=False T=True
+UC_WORLDFIRST_BENCH ROOT child Tile 1,0 pos=0,0,-2000 size=2000,1800,2000 material=UC_DefaultTerrain(asset) groupingID=57981524 autoConnect=True neighbors L=True R=False B=False T=True
+UC_WORLDFIRST_BENCH ROOT child Tile 0,1 pos=-2000,0,0 size=2000,1800,2000 material=UC_DefaultTerrain(asset) groupingID=57981524 autoConnect=True neighbors L=False R=True B=True T=False
+UC_WORLDFIRST_BENCH ROOT child Tile 1,1 pos=0,0,0 size=2000,1800,2000 material=UC_DefaultTerrain(asset) groupingID=57981524 autoConnect=True neighbors L=True R=False B=True T=False
+UC_WORLDFIRST_BENCH ADJ EW (0,0)|(1,0) xGapM=0 zDeltaM=0
+UC_WORLDFIRST_BENCH ADJ NS (0,0)|(0,1) zGapM=0 xDeltaM=0
+UC_WORLDFIRST_BENCH ADJ NS (1,0)|(1,1) zGapM=0 xDeltaM=0
+UC_WORLDFIRST_BENCH ADJ EW (0,1)|(1,1) xGapM=0 zDeltaM=0
+Importing 'GUID: ebb8b73f25e5bf14c8ba3ff9cb33853b - Path: Assets/UniverseCreatorGenerated/WorldFirst/WorldFirstScene.unity' with importer (DefaultImporter)
+Imported 'GUID: ebb8b73f25e5bf14c8ba3ff9cb33853b' -> (Import Result ID: '93b18efcb4d5627602028a529b50a76c') in 0.008 seconds [static dependencies only]. Details - ImportResultOutputID=a324b6da021929890cf15d2924a1b56a DependenciesID=28ba8260c1408be04de4aac02d03a08b StaticDependenciesID=b5f7ab2af7c4a21cff6859d14cf07cc7 
+Asset Pipeline Refresh (id=91fd0bf0dd57fb8449e03df9bbec4444): Total: 0.199 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+UC_WORLDFIRST_BENCH SCENE saved=True path=Assets/UniverseCreatorGenerated/WorldFirst/WorldFirstScene.unity
+UC_WORLDFIRST_BENCH SHOTS gfx=Direct3D12 shader=UniverseCreator/TerrainLit terrains=4
+UC_WORLDFIRST_BENCH SHOTS cornerGroundY=1230.818
+UC_WORLDFIRST_BENCH SHOT top rendered=True file=C:\Users\Admin\Desktop\Universe Builder\.work\UC_window_v2_test_20261225\Logs\worldfirst_build_top.png pos=0,8030.818,0 lookAt=0,1230.818,0 fov=38
+UC_WORLDFIRST_BENCH SHOT tilt rendered=True file=C:\Users\Admin\Desktop\Universe Builder\.work\UC_window_v2_test_20261225\Logs\worldfirst_build_tilt.png pos=-2600,3530.818,-3400 lookAt=0,1530.818,0 fov=45
+UC_WORLDFIRST_BENCH SHOT corner rendered=True file=C:\Users\Admin\Desktop\Universe Builder\.work\UC_window_v2_test_20261225\Logs\worldfirst_build_corner.png pos=-420,1490.818,-420 lookAt=0,1230.818,0 fov=55
+UC_WORLDFIRST_BENCH SHOT edge rendered=True file=C:\Users\Admin\Desktop\Universe Builder\.work\UC_window_v2_test_20261225\Logs\worldfirst_build_edge.png pos=0,1410.818,-700 lookAt=0,1230.818,0 fov=55
+UC_WORLDFIRST_BENCH RESULT ok=True
+MonoPathRemapper: Attempts to remap: 26883; Successful remaps: 8632
+Serialized file version minimum: 22, current 23
+Killing ADB server in 2.1501594 seconds.
+[Physics::Module] Cleanup current backend.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input Polling Thread exited.
+Input System module state changed to: Shutdown.
+[Licensing::IpcConnector] LicenseClient-Admin-notifications channel disconnected successfully.
+[Licensing::IpcConnector] LicenseClient-Admin channel disconnected successfully.
+AcceleratorClientConnectionCallback - disconnected - :0
+Cleanup mono
+CodeReloadManager destroyed
+Checking for leaked weakptr:
+  Found no leaked weakptrs.
+[Package Manager] Server process was shutdown
+##utp:{"type":"MemoryLeaks","version":2,"phase":"Immediate","time":1798232499069,"processId":6604,"allocatedMemory":17740089,"memoryLabels":[{"Default":227595},{"Permanent":15516},{"NewDelete":66763},{"Thread":4205176},{"Manager":819237},{"VertexData":8},{"Geometry":816},{"Texture":24},{"Shader":844003},{"Material":24},{"GfxDevice":57776},{"Animation":952},{"Audio":1544},{"FreeType":8},{"FontEngine":736},{"Physics":2146},{"Physics2D":16},{"Serialization":568},{"Input":42840},{"JobScheduler":256},{"TextLib":280},{"Mono":48},{"MonoCode":320},{"ScriptingNativeRuntime":1584684},{"BaseObject":1622088},{"Resource":1208},{"Renderer":3080},{"Transform":4685},{"File":9939},{"WebCam":616},{"Culling":32},{"Terrain":11442},{"Wind":24},{"STL":40},{"String":13920},{"StaticString":3808},{"Utility":2673238},{"Curl":2676},{"PoolAlloc":2360},{"AI":80},{"TypeTree":25117},{"CodeReload":448},{"RuntimeInitializeOnLoadManager":64},{"Sprites":102},{"SpriteAtlas":120},{"GI":7816},{"Director":8296},{"CloudService":6952},{"WebRequest":5559},{"VR":47114},{"SceneManager":608},{"Video":208},{"LazyScriptCache":32},{"Camera":17},{"Secure":2377},{"SerializationCache":1576},{"APIUpdating":10320},{"Subsystems":336},{"VirtualTexturing":57888},{"StaticSafetyDebugInfo":278528},{"Analytics":728},{"Hierarchy":1176},{"UIElements":72},{"CoreStats":13688},{"Identifiers":6768},{"Gui":128},{"EditorUtility":127556},{"VersionControl":8},{"Undo":931},{"AssetDatabase":4858906},{"AssetImporter":40},{"EditorGi":328},{"UnityConnect":38976},{"Upm":1912},{"UpmDiagnostics":8},{"AssetCompliance":64},{"DrivenProperties":72},{"LocalIPC":260},{"ProfilerEditor":9746},{"CoreBusinessMetrics":3480},{"Windowing":456},{"Licensing":776},{"AssetReference":32},{"IPCStream":32}]}

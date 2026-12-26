@@ -192,7 +192,16 @@ namespace UniverseCreator.Nodes
             // forever - the same bail Graph.Validate / the evaluator use for a bad edge.
             if (!visiting.Add(node.id)) return 0UL;
 
+            // Phase 4.2: in the Editor, EditorJsonUtility writes persistent asset references as
+            // fileID/guid/type instead of a per-session instanceID (JsonUtility.ToJson embeds
+            // {"instanceID": N} for every Texture2D field, which changes on every Editor run and made
+            // the node hash - and the margin cache key built from it - differ between cold and warm
+            // builds). Player builds keep JsonUtility; instance IDs are stable within a session.
+#if UNITY_EDITOR
+            ulong combined = FnvString(UnityEditor.EditorJsonUtility.ToJson(node));
+#else
             ulong combined = FnvString(JsonUtility.ToJson(node));
+#endif
             // UC-T01-07: ecology settings/profiles invalidate their consumers and downstream only.
             if (node.preparedContextHash != 0UL) combined = Mix(combined, node.preparedContextHash);
             // UC-O01 / UC-A03: scene-prepared data is deliberately absent from node JSON.

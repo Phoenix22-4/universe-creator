@@ -1,0 +1,613 @@
+START unity=6000.5.2f1 project=C:\Users\Admin\Desktop\Universe Builder\.work\UC_window_v2_test_20261225 batch=True gfx=Direct3D12 data=C:\Users\Admin\Desktop\Universe Builder\.work\UC_window_v2_test_20261225\Logs\UC_WORLDFIRST_BENCH_20261225_223333_DATA.txt
+HOST cores=12 ramMiB=15681 globalWorkerLimit=4
+GRAPHS lightingNodes=8 terrainNodes=39 terrainWires=57 requiresTerrainClimate=True
+WATER pushed=8 waterLayer=4 seaLevel=0.26
+BUDGET recommendedMiB=1201 budgetMiB=4096 mem=managed=0 native=0 resident=0 pinned=0 peak=0 limit=4294967296 evictions=0
+GRID cells=0,0 size=10x10 anchor=-10000,0,-10000 cellSize=2000 chunkRes=513 chunkSize=2000 worldSize=20000,1800,20000 maxHeight=1800
+BUILD invoke tiles=2 tileSamples=513 UC_SEAM_FADE_METRES=(unset) memBefore=managed=0 native=0 resident=0 pinned=0 peak=0 limit=4294967296 evictions=0
+PROCESS before workingSet=0 privateBytes=0 peakWorkingSet=0 peakPaged=0 peakVirtual=0 managedHeap=658509824
+NATIVE before status=Managed until the next opted-in rebuild acceptedPasses=0 dllExists=True shaExists=True arch=X64
+PEAK t=0.615 peak=278997 status=Measuring borders... live:
+entries=2 pinned=141025 eligible=0
+  OutputBag key=outputs managed=139353 native=0 pins=1 retained=False
+  ClimateBaselineProduct key=captured-climate-baseline managed=1672 native=0 pins=1 retained=False
+PEAK t=1.119 peak=3662897 status=Measuring borders... live:
+entries=15 pinned=3003665 eligible=659232
+  Matrix key=wf-terrain-010:0 managed=329616 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-002:0 managed=329616 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-012:0 managed=260240 native=0 pins=1 retained=False
+  Matrix key=outputs managed=260240 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-009:0 managed=260240 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-005:0 managed=260240 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-008:0 managed=260240 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-004:0 managed=260240 native=0 pins=1 retained=False
+PEAK t=1.335 peak=3865537 status=Measuring borders... live:
+entries=9 pinned=343665 eligible=1700192
+  Matrix key=wf-terrain-010:0 managed=329616 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-002:0 managed=329616 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-012:0 managed=260240 native=0 pins=0 retained=False
+  Matrix key=outputs managed=260240 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-000:0 managed=260240 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-013:0 managed=260240 native=0 pins=0 retained=False
+  Matrix key=outputs managed=202640 native=0 pins=1 retained=False
+  OutputBag key=outputs managed=139353 native=0 pins=1 retained=False
+PEAK t=3.379 peak=13657593 status=Measuring borders... live:
+entries=18 pinned=5497869 eligible=8159724
+  Matrix key=wf-terrain-002:0 managed=5588636 native=0 pins=0 retained=False
+  Matrix key=outputs managed=5290140 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-010:0 managed=329616 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-002:0 managed=329616 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-012:0 managed=260240 native=0 pins=0 retained=False
+  Matrix key=outputs managed=260240 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-000:0 managed=260240 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-013:0 managed=260240 native=0 pins=0 retained=False
+PEAK t=3.796 peak=24237873 status=Measuring borders... live:
+entries=20 pinned=16078149 eligible=8159724
+  Matrix key=wf-terrain-002:0 managed=5588636 native=0 pins=0 retained=False
+  Matrix key=outputs managed=5290140 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-001:0 managed=5290140 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-007:0 managed=5290140 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-010:0 managed=329616 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-002:0 managed=329616 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-012:0 managed=260240 native=0 pins=0 retained=False
+  Matrix key=outputs managed=260240 native=0 pins=0 retained=False
+PEAK t=5.348 peak=34818153 status=Measuring borders... live:
+entries=22 pinned=26658429 eligible=8159724
+  Matrix key=wf-terrain-002:0 managed=5588636 native=0 pins=0 retained=False
+  Matrix key=outputs managed=5290140 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-001:0 managed=5290140 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-007:0 managed=5290140 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-004:0 managed=5290140 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-008:0 managed=5290140 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-010:0 managed=329616 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-002:0 managed=329616 native=0 pins=0 retained=False
+PEAK t=6.814 peak=45398433 status=Measuring borders... live:
+entries=24 pinned=37238709 eligible=8159724
+  Matrix key=wf-terrain-002:0 managed=5588636 native=0 pins=0 retained=False
+  Matrix key=outputs managed=5290140 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-001:0 managed=5290140 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-007:0 managed=5290140 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-004:0 managed=5290140 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-008:0 managed=5290140 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-005:0 managed=5290140 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-009:0 managed=5290140 native=0 pins=1 retained=False
+PEAK t=7.274 peak=61567349 status=Measuring borders... live:
+entries=27 pinned=47818989 eligible=13748360
+  Matrix key=wf-terrain-002:0 managed=5588636 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-010:0 managed=5588636 native=0 pins=0 retained=False
+  Matrix key=outputs managed=5290140 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-001:0 managed=5290140 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-007:0 managed=5290140 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-004:0 managed=5290140 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-008:0 managed=5290140 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-005:0 managed=5290140 native=0 pins=1 retained=False
+PEAK t=7.69 peak=72147629 status=Measuring borders... live:
+entries=29 pinned=58399269 eligible=13748360
+  Matrix key=wf-terrain-002:0 managed=5588636 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-010:0 managed=5588636 native=0 pins=0 retained=False
+  Matrix key=outputs managed=5290140 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-001:0 managed=5290140 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-007:0 managed=5290140 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-004:0 managed=5290140 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-008:0 managed=5290140 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-005:0 managed=5290140 native=0 pins=1 retained=False
+PEAK t=11.59 peak=77165369 status=Measuring borders... live:
+entries=23 pinned=5225469 eligible=34908920
+  Matrix key=wf-terrain-002:0 managed=5588636 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-010:0 managed=5588636 native=0 pins=0 retained=False
+  Matrix key=outputs managed=5290140 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-012:0 managed=5290140 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-000:0 managed=5290140 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-013:0 managed=5290140 native=0 pins=0 retained=False
+  Matrix key=outputs managed=5017740 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-010:0 managed=329616 native=0 pins=0 retained=False
+BUILD running elapsedS=11.59 status=Measuring borders... mem=managed=40134389 native=0 resident=40134389 pinned=5225469 peak=77165369 limit=4294967296 evictions=0 processWorkingSet=0 processPrivate=0
+PEAK t=20.254 peak=104921865 status=Measuring borders... live:
+entries=31 pinned=37956669 eligible=66965196
+  Object key= managed=33554496 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-002:0 managed=5588636 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-010:0 managed=5588636 native=0 pins=0 retained=False
+  Matrix key=outputs managed=5290140 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-012:0 managed=5290140 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-000:0 managed=5290140 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-013:0 managed=5290140 native=0 pins=0 retained=False
+  Matrix key=outputs managed=5017740 native=0 pins=0 retained=False
+PEAK t=20.932 peak=113310745 status=Measuring borders... live:
+entries=35 pinned=38159997 eligible=66965196
+  Object key= managed=25169920 native=0 pins=1 retained=False
+  WorldDrainage key=drainage managed=8388880 native=0 pins=3 retained=False
+  Matrix key=wf-terrain-002:0 managed=5588636 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-010:0 managed=5588636 native=0 pins=0 retained=False
+  Matrix key=outputs managed=5290140 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-012:0 managed=5290140 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-000:0 managed=5290140 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-013:0 managed=5290140 native=0 pins=0 retained=False
+PEAK t=21.557 peak=113978229 status=Measuring borders... live:
+entries=43 pinned=46881921 eligible=66965196
+  Object key= managed=25169920 native=0 pins=1 retained=False
+  WorldDrainage key=drainage managed=8388880 native=0 pins=3 retained=False
+  Matrix key=wf-terrain-002:0 managed=5588636 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-010:0 managed=5588636 native=0 pins=0 retained=False
+  Matrix key=outputs managed=5290140 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-012:0 managed=5290140 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-000:0 managed=5290140 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-013:0 managed=5290140 native=0 pins=0 retained=False
+PEAK t=21.816 peak=118304389 status=Measuring borders... live:
+entries=45 pinned=30232605 eligible=66965196
+  WorldDrainage key=drainage managed=8388880 native=0 pins=3 retained=False
+  Matrix key=wf-terrain-002:0 managed=5588636 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-010:0 managed=5588636 native=0 pins=0 retained=False
+  Matrix key=outputs managed=5290140 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-012:0 managed=5290140 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-000:0 managed=5290140 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-013:0 managed=5290140 native=0 pins=0 retained=False
+  Matrix key=outputs managed=5017740 native=0 pins=0 retained=False
+PEAK t=22.229 peak=134946741 status=Measuring borders... live:
+entries=47 pinned=67981545 eligible=66965196
+  Object key= managed=33554496 native=0 pins=1 retained=False
+  WorldDrainage key=drainage managed=8388880 native=0 pins=3 retained=False
+  Matrix key=wf-terrain-002:0 managed=5588636 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-010:0 managed=5588636 native=0 pins=0 retained=False
+  Matrix key=outputs managed=5290140 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-012:0 managed=5290140 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-000:0 managed=5290140 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-013:0 managed=5290140 native=0 pins=0 retained=False
+BUILD running elapsedS=22.483 status=Measuring borders... mem=managed=134946741 native=0 resident=134946741 pinned=67981545 peak=134946741 limit=4294967296 evictions=0 processWorkingSet=0 processPrivate=0
+PEAK t=22.898 peak=268777241 status=Measuring borders... live:
+entries=42 pinned=201812045 eligible=66965196
+  Object key= managed=142610432 native=0 pins=1 retained=False
+  Object key= managed=25169920 native=0 pins=1 retained=False
+  WorldDrainage key=drainage managed=16777568 native=0 pins=2 retained=False
+  WorldDrainage key=drainage managed=8388880 native=0 pins=3 retained=False
+  Matrix key=wf-terrain-002:0 managed=5588636 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-010:0 managed=5588636 native=0 pins=0 retained=False
+  Matrix key=outputs managed=5290140 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-012:0 managed=5290140 native=0 pins=0 retained=False
+PEAK t=23.155 peak=273366229 status=Measuring borders... live:
+entries=45 pinned=206269921 eligible=66965196
+  Object key= managed=142610432 native=0 pins=1 retained=False
+  Object key= managed=25169920 native=0 pins=1 retained=False
+  WorldDrainage key=drainage managed=16777568 native=0 pins=2 retained=False
+  WorldDrainage key=drainage managed=8388880 native=0 pins=3 retained=False
+  Matrix key=wf-terrain-002:0 managed=5588636 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-010:0 managed=5588636 native=0 pins=0 retained=False
+  Matrix key=outputs managed=5290140 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-012:0 managed=5290140 native=0 pins=0 retained=False
+PEAK t=23.364 peak=277692389 status=Measuring borders... live:
+entries=47 pinned=210596081 eligible=66965196
+  Object key= managed=142610432 native=0 pins=1 retained=False
+  Object key= managed=25169920 native=0 pins=1 retained=False
+  WorldDrainage key=drainage managed=16777568 native=0 pins=2 retained=False
+  WorldDrainage key=drainage managed=8388880 native=0 pins=3 retained=False
+  Matrix key=wf-terrain-002:0 managed=5588636 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-010:0 managed=5588636 native=0 pins=0 retained=False
+  Matrix key=outputs managed=5290140 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-012:0 managed=5290140 native=0 pins=0 retained=False
+PEAK t=23.826 peak=294334741 status=Measuring borders... live:
+entries=49 pinned=227369545 eligible=66965196
+  Object key= managed=142610432 native=0 pins=1 retained=False
+  Object key= managed=33554496 native=0 pins=1 retained=False
+  WorldDrainage key=drainage managed=16777568 native=0 pins=2 retained=False
+  WorldDrainage key=drainage managed=8388880 native=0 pins=3 retained=False
+  Matrix key=wf-terrain-002:0 managed=5588636 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-010:0 managed=5588636 native=0 pins=0 retained=False
+  Matrix key=outputs managed=5290140 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-012:0 managed=5290140 native=0 pins=0 retained=False
+PEAK t=24.241 peak=302723621 status=Measuring borders... live:
+entries=42 pinned=180836561 eligible=71159640
+  Object key= managed=142610432 native=0 pins=1 retained=False
+  WorldDrainage key=drainage managed=16777568 native=0 pins=2 retained=False
+  WorldDrainage key=drainage managed=8388880 native=0 pins=2 retained=False
+  WorldDrainage key=drainage managed=8388880 native=0 pins=2 retained=False
+  Matrix key=wf-terrain-002:0 managed=5588636 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-010:0 managed=5588636 native=0 pins=0 retained=False
+  Matrix key=outputs managed=5290140 native=0 pins=0 retained=False
+  Matrix key=wf-terrain-012:0 managed=5290140 native=0 pins=0 retained=False
+BUILD running elapsedS=33.557 status=Measuring borders... mem=managed=205142259 native=0 resident=205142259 pinned=132186879 peak=302723621 limit=4294967296 evictions=0 processWorkingSet=0 processPrivate=0
+BUILD running elapsedS=44.573 status=Measuring borders... mem=managed=225355239 native=0 resident=225355239 pinned=130467407 peak=302723621 limit=4294967296 evictions=0 processWorkingSet=0 processPrivate=0
+BUILD running elapsedS=55.499 status=Measuring borders... mem=managed=229670175 native=0 resident=229670175 pinned=131474215 peak=302723621 limit=4294967296 evictions=0 processWorkingSet=0 processPrivate=0
+[UC World First] PROBE node id=wf-terrain-028 name=Water Bank Seat type=WaterBankSeatNode computes=8 localHits=2 retainedHits=0 inclusiveMs=59685.1 exclusiveMs=657.8
+[UC World First] PROBE node id=wf-terrain-025 name=River Banks type=RiverBanksNode computes=19 localHits=8 retainedHits=0 inclusiveMs=58796.2 exclusiveMs=250.9
+[UC World First] PROBE node id=wf-terrain-024 name=River Network type=RiverNetworkNode computes=38 localHits=18 retainedHits=0 inclusiveMs=58545.3 exclusiveMs=12423.3
+[UC World First] PROBE node id=wf-terrain-030 name=Height Output type=HeightOutputNode computes=1 localHits=0 retainedHits=0 inclusiveMs=49124.4 exclusiveMs=110.3
+[UC World First] PROBE node id=wf-terrain-023 name=Lake Basin type=LakeBasinNode computes=21 localHits=19 retainedHits=0 inclusiveMs=46122.0 exclusiveMs=915.7
+[UC World First] PROBE node id=wf-terrain-027 name=Water Bank Seat type=WaterBankSeatNode computes=8 localHits=0 retainedHits=0 inclusiveMs=45649.8 exclusiveMs=741.6
+[UC World First] PROBE node id=wf-terrain-029 name=World Edge Falloff type=WorldEdgeFalloffNode computes=6 localHits=80 retainedHits=0 inclusiveMs=38706.2 exclusiveMs=386.0
+[UC World First] PROBE node id=wf-terrain-020 name=Coastal Shelf Shaper type=CoastalShelfShaperNode computes=6 localHits=0 retainedHits=0 inclusiveMs=38320.2 exclusiveMs=161.0
+[UC World First] PROBE node id=wf-terrain-019 name=Blend type=BlendNode computes=6 localHits=0 retainedHits=0 inclusiveMs=38159.2 exclusiveMs=53.6
+[UC World First] PROBE node id=wf-terrain-016 name=Thermal Erosion type=ThermalErosionNode computes=6 localHits=12 retainedHits=0 inclusiveMs=37610.4 exclusiveMs=3116.4
+[UC World First] PROBE node id=wf-terrain-015 name=Droplet Erosion type=DropletErosionNode computes=6 localHits=0 retainedHits=0 inclusiveMs=34494.0 exclusiveMs=18539.2
+[UC World First] PROBE node id=wf-terrain-022 name=Lake Fill type=LakeFillNode computes=42 localHits=18 retainedHits=0 inclusiveMs=24777.1 exclusiveMs=3720.8
+[UC World First] PROBE node id=wf-terrain-021 name=Hydrology Spawner type=HydrologyNode computes=22 localHits=21 retainedHits=0 inclusiveMs=21056.3 exclusiveMs=2779.3
+[UC World First] PROBE node id=wf-terrain-014 name=Glacial Carve type=GlacialCarveNode computes=6 localHits=0 retainedHits=0 inclusiveMs=15954.8 exclusiveMs=6316.1
+[UC World First] PROBE node id=wf-terrain-026 name=River Fill type=RiverFillNode computes=18 localHits=0 retainedHits=0 inclusiveMs=14078.4 exclusiveMs=190.3
+[UC World First] PROBE node id=wf-terrain-038 name=Biome Splat Output type=BiomeSplatOutputNode computes=1 localHits=0 retainedHits=0 inclusiveMs=11613.1 exclusiveMs=111.4
+[UC World First] PROBE node id=wf-terrain-037 name=Biome Classifier type=BiomeClassifierNode computes=4 localHits=0 retainedHits=0 inclusiveMs=10280.9 exclusiveMs=9.4
+[UC World First] PROBE node id=wf-terrain-013 name=Blend type=BlendNode computes=6 localHits=0 retainedHits=0 inclusiveMs=9638.8 exclusiveMs=37.3
+[UC World First] PROBE node id=wf-terrain-012 name=Blend type=BlendNode computes=6 localHits=0 retainedHits=0 inclusiveMs=8850.4 exclusiveMs=36.8
+[UC World First] PROBE node id=wf-terrain-009 name=Blend type=BlendNode computes=6 localHits=0 retainedHits=0 inclusiveMs=7927.6 exclusiveMs=61.8
+[UC World First] PROBE node id=wf-terrain-035 name=Blend type=BlendNode computes=2 localHits=2 retainedHits=0 inclusiveMs=6419.6 exclusiveMs=0.9
+[UC World First] PROBE node id=wf-terrain-032 name=Temperature Map type=TemperatureMapNode computes=2 localHits=0 retainedHits=0 inclusiveMs=6411.2 exclusiveMs=84.0
+[UC World First] PROBE node id=wf-terrain-008 name=Blend type=BlendNode computes=6 localHits=0 retainedHits=0 inclusiveMs=5537.1 exclusiveMs=44.6
+[UC World First] PROBE node id=wf-terrain-007 name=Blend type=BlendNode computes=6 localHits=0 retainedHits=0 inclusiveMs=3207.7 exclusiveMs=47.1
+[UC World First] PROBE node id=wf-terrain-003 name=Levels type=LevelsNode computes=6 localHits=0 retainedHits=0 inclusiveMs=2637.2 exclusiveMs=224.1
+[UC World First] PROBE node id=wf-terrain-002 name=Tectonic Plate Seed type=TectonicPlateSeedNode computes=6 localHits=0 retainedHits=0 inclusiveMs=2413.1 exclusiveMs=2413.1
+[UC World First] PROBE node id=wf-terrain-005 name=Simplex Noise type=SimplexNoiseNode computes=6 localHits=0 retainedHits=0 inclusiveMs=2328.7 exclusiveMs=2328.7
+[UC World First] PROBE node id=wf-terrain-004 name=Simplex Noise type=SimplexNoiseNode computes=6 localHits=0 retainedHits=0 inclusiveMs=2284.8 exclusiveMs=2284.8
+[UC World First] PROBE node id=wf-terrain-034 name=Water Mask type=WaterMaskNode computes=2 localHits=3 retainedHits=0 inclusiveMs=2043.3 exclusiveMs=2.4
+[UC World First] PROBE node id=wf-terrain-036 name=Blend type=BlendNode computes=2 localHits=2 retainedHits=0 inclusiveMs=1808.6 exclusiveMs=0.9
+[UC World First] PROBE node id=wf-terrain-033 name=Moisture Map type=MoistureMapNode computes=2 localHits=0 retainedHits=0 inclusiveMs=1804.4 exclusiveMs=16.8
+[UC World First] PROBE node id=wf-terrain-031 name=Ocean Level type=OceanLevelNode computes=2 localHits=0 retainedHits=0 inclusiveMs=1340.1 exclusiveMs=4.6
+[UC World First] PROBE node id=wf-terrain-011 name=Clamp type=ClampNode computes=6 localHits=0 retainedHits=0 inclusiveMs=886.0 exclusiveMs=57.9
+[UC World First] PROBE node id=wf-terrain-010 name=Voronoi type=VoronoiNode computes=6 localHits=0 retainedHits=0 inclusiveMs=828.1 exclusiveMs=828.1
+[UC World First] PROBE node id=wf-terrain-000 name=Continental Shape Mask type=ContinentalShapeMaskNode computes=6 localHits=0 retainedHits=0 inclusiveMs=751.1 exclusiveMs=751.1
+[UC World First] PROBE node id=wf-terrain-001 name=Ridged Multifractal type=RidgedMultifractalNode computes=6 localHits=0 retainedHits=0 inclusiveMs=523.4 exclusiveMs=523.4
+[UC World First] PROBE node id=wf-terrain-017 name=Slope type=SlopeSelectorNode computes=6 localHits=0 retainedHits=0 inclusiveMs=487.0 exclusiveMs=487.0
+[UC World First] PROBE node id=wf-terrain-006 name=Climate Baseline Input type=ClimateBaselineInputNode computes=4 localHits=0 retainedHits=0 inclusiveMs=10.8 exclusiveMs=10.8
+[UC World First] PROBE node id=wf-terrain-018 name=Coastal Erosion type=CoastalErosionNode computes=6 localHits=0 retainedHits=0 inclusiveMs=8.3 exclusiveMs=8.3
+[UC World First] PROBE TOTAL nodes=39 computes=324 localHits=185 retainedHits=0 exclusiveMs=60737.5 probeWallMs=60853.7
+[UC World First] MARGINS learned=21 key=UC.WorldFirst.Margins.E2810AF49BA5EFE1.3906 source=probe probeS=60.9
+[UC World First] HEAP afterEvaluate managedNoCollect=791769088 managedForced=624517120 monoUsed=624517120 monoHeap=1121947648 productMemory=101473380 peak=302723621
+BUILD running elapsedS=66.544 status=Building one 1025 x 1025 grid. This can take minutes. mem=managed=142684996 native=0 resident=142684996 pinned=135534580 peak=302723621 limit=4294967296 evictions=0 processWorkingSet=0 processPrivate=0
+BUILD running elapsedS=77.791 status=Building one 1025 x 1025 grid. This can take minutes. mem=managed=149525812 native=0 resident=149525812 pinned=107976020 peak=302723621 limit=4294967296 evictions=0 processWorkingSet=0 processPrivate=0
+BUILD running elapsedS=88.598 status=Building one 1025 x 1025 grid. This can take minutes. mem=managed=230000776 native=0 resident=230000776 pinned=146436888 peak=302723621 limit=4294967296 evictions=0 processWorkingSet=0 processPrivate=0
+PEAK t=99.144 peak=308323379 status=Building one 1025 x 1025 grid. This can take minutes. live:
+entries=28 pinned=152783839 eligible=89124192
+  WorldFields key=0ab74e72753f45b4b07366a568cd7b5b:2|g1|s4|p0|h13054520641540102871|r1024|e1E-05|fTrue|x-10000|y0|z-10000|sx20000|sy1800|sz20000|height1800|river:wf-terrain-024|h15442507159806805794 managed=59125039 native=0 pins=1 retained=False
+  ChannelGraphPublication key=wf-terrain-024:channels managed=29764267 native=0 pins=2 retained=False
+  WorldDrainage key=drainage managed=16777568 native=0 pins=1 retained=False
+  Matrix key=outputs managed=8938272 native=0 pins=1 retained=False
+  Matrix key=outputs managed=8405280 native=0 pins=1 retained=False
+  WorldDrainage key=drainage managed=8388880 native=0 pins=1 retained=False
+  WorldDrainage key=drainage managed=8388880 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-010:0 managed=7150416 native=0 pins=0 retained=False
+BUILD running elapsedS=99.615 status=Building one 1025 x 1025 grid. This can take minutes. mem=managed=289207495 native=0 resident=289207495 pinned=205643607 peak=308323379 limit=4294967296 evictions=0 processWorkingSet=0 processPrivate=0
+PEAK t=101.584 peak=313739459 status=Building one 1025 x 1025 grid. This can take minutes. live:
+entries=34 pinned=209821067 eligible=83563888
+  WorldFields key=0ab74e72753f45b4b07366a568cd7b5b:2|g1|s4|p0|h13054520641540102871|r1024|e1E-05|fTrue|x-10000|y0|z-10000|sx20000|sy1800|sz20000|height1800|river:wf-terrain-024|h15442507159806805794 managed=59125039 native=0 pins=1 retained=False
+  ChannelGraphPublication key=wf-terrain-024:channels managed=29764267 native=0 pins=2 retained=False
+  Object key= managed=25169920 native=0 pins=1 retained=False
+  WorldDrainage key=drainage managed=16777568 native=0 pins=1 retained=False
+  Matrix key=outputs managed=9487648 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-035:0 managed=8405280 native=0 pins=1 retained=False
+  Matrix key=outputs managed=8405280 native=0 pins=1 retained=False
+  Matrix key=outputs managed=8405280 native=0 pins=1 retained=False
+PEAK t=103.353 peak=315654483 status=Building one 1025 x 1025 grid. This can take minutes. live:
+entries=43 pinned=232090595 eligible=83563888
+  WorldFields key=0ab74e72753f45b4b07366a568cd7b5b:2|g1|s4|p0|h13054520641540102871|r1024|e1E-05|fTrue|x-10000|y0|z-10000|sx20000|sy1800|sz20000|height1800|river:wf-terrain-024|h15442507159806805794 managed=59125039 native=0 pins=2 retained=False
+  ChannelGraphPublication key=wf-terrain-024:channels managed=29764267 native=0 pins=2 retained=False
+  WorldDrainage key=drainage managed=16777568 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-025:0 managed=9487648 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-024:0 managed=9487648 native=0 pins=1 retained=False
+  Matrix key=outputs managed=9487648 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-035:0 managed=8405280 native=0 pins=1 retained=False
+  Matrix key=outputs managed=8405280 native=0 pins=1 retained=False
+PEAK t=103.566 peak=320398307 status=Building one 1025 x 1025 grid. This can take minutes. live:
+entries=44 pinned=236834419 eligible=83563888
+  WorldFields key=0ab74e72753f45b4b07366a568cd7b5b:2|g1|s4|p0|h13054520641540102871|r1024|e1E-05|fTrue|x-10000|y0|z-10000|sx20000|sy1800|sz20000|height1800|river:wf-terrain-024|h15442507159806805794 managed=59125039 native=0 pins=2 retained=False
+  ChannelGraphPublication key=wf-terrain-024:channels managed=29764267 native=0 pins=2 retained=False
+  WorldDrainage key=drainage managed=16777568 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-025:0 managed=9487648 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-024:0 managed=9487648 native=0 pins=1 retained=False
+  Matrix key=outputs managed=9487648 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-035:0 managed=8405280 native=0 pins=1 retained=False
+  Matrix key=outputs managed=8405280 native=0 pins=1 retained=False
+PEAK t=103.774 peak=329336579 status=Building one 1025 x 1025 grid. This can take minutes. live:
+entries=45 pinned=245772691 eligible=83563888
+  WorldFields key=0ab74e72753f45b4b07366a568cd7b5b:2|g1|s4|p0|h13054520641540102871|r1024|e1E-05|fTrue|x-10000|y0|z-10000|sx20000|sy1800|sz20000|height1800|river:wf-terrain-024|h15442507159806805794 managed=59125039 native=0 pins=2 retained=False
+  ChannelGraphPublication key=wf-terrain-024:channels managed=29764267 native=0 pins=2 retained=False
+  WorldDrainage key=drainage managed=16777568 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-025:0 managed=9487648 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-024:0 managed=9487648 native=0 pins=1 retained=False
+  Matrix key=outputs managed=9487648 native=0 pins=1 retained=False
+  Matrix key=outputs managed=8938272 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-035:0 managed=8405280 native=0 pins=1 retained=False
+PEAK t=106.498 peak=333834931 status=Building one 1025 x 1025 grid. This can take minutes. live:
+entries=48 pinned=250271043 eligible=83563888
+  WorldFields key=0ab74e72753f45b4b07366a568cd7b5b:2|g1|s4|p0|h13054520641540102871|r1024|e1E-05|fTrue|x-10000|y0|z-10000|sx20000|sy1800|sz20000|height1800|river:wf-terrain-024|h15442507159806805794 managed=59125039 native=0 pins=2 retained=False
+  ChannelGraphPublication key=wf-terrain-024:channels managed=29764267 native=0 pins=1 retained=False
+  WorldDrainage key=drainage managed=16777568 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-035:0 managed=8405280 native=0 pins=1 retained=False
+  Matrix key=outputs managed=8405280 native=0 pins=1 retained=False
+  Matrix key=outputs managed=8405280 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-036:0 managed=8405280 native=0 pins=1 retained=False
+  Matrix key=outputs managed=8405280 native=0 pins=1 retained=False
+PEAK t=106.707 peak=363870947 status=Building one 1025 x 1025 grid. This can take minutes. live:
+entries=51 pinned=280133263 eligible=83563888
+  WorldFields key=0ab74e72753f45b4b07366a568cd7b5b:2|g1|s4|p0|h13054520641540102871|r1024|e1E-05|fTrue|x-10000|y0|z-10000|sx20000|sy1800|sz20000|height1800|river:wf-terrain-024|h15442507159806805794 managed=59125039 native=0 pins=2 retained=False
+  ChannelGraphPublication key=wf-terrain-024:channels managed=29764267 native=0 pins=1 retained=False
+  Object key= managed=25169920 native=0 pins=1 retained=False
+  WorldDrainage key=drainage managed=16777568 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-035:0 managed=8405280 native=0 pins=1 retained=False
+  Matrix key=outputs managed=8405280 native=0 pins=1 retained=False
+  Matrix key=outputs managed=8405280 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-036:0 managed=8405280 native=0 pins=1 retained=False
+PEAK t=106.915 peak=369431855 status=Building one 1025 x 1025 grid. This can take minutes. live:
+entries=53 pinned=285694171 eligible=83563888
+  WorldFields key=0ab74e72753f45b4b07366a568cd7b5b:2|g1|s4|p0|h13054520641540102871|r1024|e1E-05|fTrue|x-10000|y0|z-10000|sx20000|sy1800|sz20000|height1800|river:wf-terrain-024|h15442507159806805794 managed=59125039 native=0 pins=2 retained=False
+  ChannelGraphPublication key=wf-terrain-024:channels managed=29764267 native=0 pins=1 retained=False
+  Object key= managed=25169920 native=0 pins=1 retained=False
+  WorldDrainage key=drainage managed=16777568 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-035:0 managed=8405280 native=0 pins=1 retained=False
+  Matrix key=outputs managed=8405280 native=0 pins=1 retained=False
+  Matrix key=outputs managed=8405280 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-036:0 managed=8405280 native=0 pins=1 retained=False
+PEAK t=107.123 peak=374992763 status=Building one 1025 x 1025 grid. This can take minutes. live:
+entries=55 pinned=291255079 eligible=83563888
+  WorldFields key=0ab74e72753f45b4b07366a568cd7b5b:2|g1|s4|p0|h13054520641540102871|r1024|e1E-05|fTrue|x-10000|y0|z-10000|sx20000|sy1800|sz20000|height1800|river:wf-terrain-024|h15442507159806805794 managed=59125039 native=0 pins=2 retained=False
+  ChannelGraphPublication key=wf-terrain-024:channels managed=29764267 native=0 pins=1 retained=False
+  Object key= managed=25169920 native=0 pins=1 retained=False
+  WorldDrainage key=drainage managed=16777568 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-035:0 managed=8405280 native=0 pins=1 retained=False
+  Matrix key=outputs managed=8405280 native=0 pins=1 retained=False
+  Matrix key=outputs managed=8405280 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-036:0 managed=8405280 native=0 pins=1 retained=False
+PEAK t=108.154 peak=377450567 status=Building one 1025 x 1025 grid. This can take minutes. live:
+entries=58 pinned=293886679 eligible=83563888
+  WorldFields key=0ab74e72753f45b4b07366a568cd7b5b:2|g1|s4|p0|h13054520641540102871|r1024|e1E-05|fTrue|x-10000|y0|z-10000|sx20000|sy1800|sz20000|height1800|river:wf-terrain-024|h15442507159806805794 managed=59125039 native=0 pins=3 retained=False
+  ChannelGraphPublication key=wf-terrain-024:channels managed=29764267 native=0 pins=1 retained=False
+  WorldDrainage key=drainage managed=16777568 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-024:0 managed=11120608 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-035:0 managed=8405280 native=0 pins=1 retained=False
+  Matrix key=outputs managed=8405280 native=0 pins=1 retained=False
+  Matrix key=outputs managed=8405280 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-036:0 managed=8405280 native=0 pins=1 retained=False
+PEAK t=108.573 peak=388571175 status=Building one 1025 x 1025 grid. This can take minutes. live:
+entries=59 pinned=305007287 eligible=83563888
+  WorldFields key=0ab74e72753f45b4b07366a568cd7b5b:2|g1|s4|p0|h13054520641540102871|r1024|e1E-05|fTrue|x-10000|y0|z-10000|sx20000|sy1800|sz20000|height1800|river:wf-terrain-024|h15442507159806805794 managed=59125039 native=0 pins=3 retained=False
+  ChannelGraphPublication key=wf-terrain-024:channels managed=29764267 native=0 pins=1 retained=False
+  WorldDrainage key=drainage managed=16777568 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-024:0 managed=11120608 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-025:0 managed=11120608 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-035:0 managed=8405280 native=0 pins=1 retained=False
+  Matrix key=outputs managed=8405280 native=0 pins=1 retained=False
+  Matrix key=outputs managed=8405280 native=0 pins=1 retained=False
+PEAK t=109.046 peak=399096327 status=Building one 1025 x 1025 grid. This can take minutes. live:
+entries=53 pinned=295920991 eligible=83563888
+  WorldFields key=0ab74e72753f45b4b07366a568cd7b5b:2|g1|s4|p0|h13054520641540102871|r1024|e1E-05|fTrue|x-10000|y0|z-10000|sx20000|sy1800|sz20000|height1800|river:wf-terrain-024|h15442507159806805794 managed=59125039 native=0 pins=2 retained=False
+  ChannelGraphPublication key=wf-terrain-024:channels managed=29764267 native=0 pins=2 retained=False
+  Object key= managed=25169920 native=0 pins=1 retained=False
+  WorldDrainage key=drainage managed=16777568 native=0 pins=1 retained=False
+  Matrix key=outputs managed=10525152 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-035:0 managed=8405280 native=0 pins=1 retained=False
+  Matrix key=outputs managed=8405280 native=0 pins=1 retained=False
+  Matrix key=outputs managed=8405280 native=0 pins=1 retained=False
+BUILD running elapsedS=110.787 status=Building one 1025 x 1025 grid. This can take minutes. mem=managed=375366471 native=0 resident=375366471 pinned=291802583 peak=399096327 limit=4294967296 evictions=0 processWorkingSet=0 processPrivate=0
+PEAK t=111.407 peak=406941927 status=Building one 1025 x 1025 grid. This can take minutes. live:
+entries=62 pinned=323378039 eligible=83563888
+  WorldFields key=0ab74e72753f45b4b07366a568cd7b5b:2|g1|s4|p0|h13054520641540102871|r1024|e1E-05|fTrue|x-10000|y0|z-10000|sx20000|sy1800|sz20000|height1800|river:wf-terrain-024|h15442507159806805794 managed=59125039 native=0 pins=3 retained=False
+  ChannelGraphPublication key=wf-terrain-024:channels managed=29764267 native=0 pins=2 retained=False
+  WorldDrainage key=drainage managed=16777568 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-024:0 managed=10525152 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-025:0 managed=10525152 native=0 pins=1 retained=False
+  Matrix key=outputs managed=10525152 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-035:0 managed=8405280 native=0 pins=1 retained=False
+  Matrix key=outputs managed=8405280 native=0 pins=1 retained=False
+PEAK t=111.611 peak=412204503 status=Building one 1025 x 1025 grid. This can take minutes. live:
+entries=63 pinned=328640615 eligible=83563888
+  WorldFields key=0ab74e72753f45b4b07366a568cd7b5b:2|g1|s4|p0|h13054520641540102871|r1024|e1E-05|fTrue|x-10000|y0|z-10000|sx20000|sy1800|sz20000|height1800|river:wf-terrain-024|h15442507159806805794 managed=59125039 native=0 pins=3 retained=False
+  ChannelGraphPublication key=wf-terrain-024:channels managed=29764267 native=0 pins=2 retained=False
+  WorldDrainage key=drainage managed=16777568 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-024:0 managed=10525152 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-025:0 managed=10525152 native=0 pins=1 retained=False
+  Matrix key=outputs managed=10525152 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-035:0 managed=8405280 native=0 pins=1 retained=False
+  Matrix key=outputs managed=8405280 native=0 pins=1 retained=False
+PEAK t=112.125 peak=422150583 status=Building one 1025 x 1025 grid. This can take minutes. live:
+entries=50 pinned=264908819 eligible=83563888
+  WorldFields key=0ab74e72753f45b4b07366a568cd7b5b:2|g1|s4|p0|h13054520641540102871|r1024|e1E-05|fTrue|x-10000|y0|z-10000|sx20000|sy1800|sz20000|height1800|river:wf-terrain-024|h15442507159806805794 managed=59125039 native=0 pins=2 retained=False
+  ChannelGraphPublication key=wf-terrain-024:channels managed=29764267 native=0 pins=2 retained=False
+  WorldDrainage key=drainage managed=16777568 native=0 pins=1 retained=False
+  Matrix key=outputs managed=9946080 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-035:0 managed=8405280 native=0 pins=1 retained=False
+  Matrix key=outputs managed=8405280 native=0 pins=1 retained=False
+  Matrix key=outputs managed=8405280 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-036:0 managed=8405280 native=0 pins=1 retained=False
+PEAK t=114.769 peak=422554807 status=Building one 1025 x 1025 grid. This can take minutes. live:
+entries=63 pinned=338990919 eligible=83563888
+  WorldFields key=0ab74e72753f45b4b07366a568cd7b5b:2|g1|s4|p0|h13054520641540102871|r1024|e1E-05|fTrue|x-10000|y0|z-10000|sx20000|sy1800|sz20000|height1800|river:wf-terrain-024|h15442507159806805794 managed=59125039 native=0 pins=3 retained=False
+  ChannelGraphPublication key=wf-terrain-024:channels managed=29764267 native=0 pins=2 retained=False
+  WorldDrainage key=drainage managed=16777568 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-025:0 managed=11120608 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-024:0 managed=11120608 native=0 pins=1 retained=False
+  Matrix key=outputs managed=10525152 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-035:0 managed=9383392 native=0 pins=1 retained=False
+  Matrix key=outputs managed=9383392 native=0 pins=1 retained=False
+PEAK t=117.242 peak=430400407 status=Building one 1025 x 1025 grid. This can take minutes. live:
+entries=65 pinned=346836519 eligible=83563888
+  WorldFields key=0ab74e72753f45b4b07366a568cd7b5b:2|g1|s4|p0|h13054520641540102871|r1024|e1E-05|fTrue|x-10000|y0|z-10000|sx20000|sy1800|sz20000|height1800|river:wf-terrain-024|h15442507159806805794 managed=59125039 native=0 pins=3 retained=False
+  ChannelGraphPublication key=wf-terrain-024:channels managed=29764267 native=0 pins=3 retained=False
+  WorldDrainage key=drainage managed=16777568 native=0 pins=1 retained=False
+  Matrix key=outputs managed=10525152 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-024:0 managed=10525152 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-025:0 managed=10525152 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-035:0 managed=9383392 native=0 pins=1 retained=False
+  Matrix key=outputs managed=9383392 native=0 pins=1 retained=False
+PEAK t=117.451 peak=435662983 status=Building one 1025 x 1025 grid. This can take minutes. live:
+entries=66 pinned=352099095 eligible=83563888
+  WorldFields key=0ab74e72753f45b4b07366a568cd7b5b:2|g1|s4|p0|h13054520641540102871|r1024|e1E-05|fTrue|x-10000|y0|z-10000|sx20000|sy1800|sz20000|height1800|river:wf-terrain-024|h15442507159806805794 managed=59125039 native=0 pins=3 retained=False
+  ChannelGraphPublication key=wf-terrain-024:channels managed=29764267 native=0 pins=3 retained=False
+  WorldDrainage key=drainage managed=16777568 native=0 pins=1 retained=False
+  Matrix key=outputs managed=10525152 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-024:0 managed=10525152 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-025:0 managed=10525152 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-035:0 managed=9383392 native=0 pins=1 retained=False
+  Matrix key=outputs managed=9383392 native=0 pins=1 retained=False
+PEAK t=117.863 peak=445609063 status=Building one 1025 x 1025 grid. This can take minutes. live:
+entries=53 pinned=288367299 eligible=83563888
+  WorldFields key=0ab74e72753f45b4b07366a568cd7b5b:2|g1|s4|p0|h13054520641540102871|r1024|e1E-05|fTrue|x-10000|y0|z-10000|sx20000|sy1800|sz20000|height1800|river:wf-terrain-024|h15442507159806805794 managed=59125039 native=0 pins=2 retained=False
+  ChannelGraphPublication key=wf-terrain-024:channels managed=29764267 native=0 pins=3 retained=False
+  WorldDrainage key=drainage managed=16777568 native=0 pins=1 retained=False
+  Matrix key=outputs managed=9946080 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-035:0 managed=9383392 native=0 pins=1 retained=False
+  Matrix key=outputs managed=9383392 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-035:0 managed=8405280 native=0 pins=1 retained=False
+  Matrix key=outputs managed=8405280 native=0 pins=1 retained=False
+PEAK t=119.949 peak=462959951 status=Building one 1025 x 1025 grid. This can take minutes. live:
+entries=69 pinned=379231571 eligible=83563888
+  WorldFields key=0ab74e72753f45b4b07366a568cd7b5b:2|g1|s4|p0|h13054520641540102871|r1024|e1E-05|fTrue|x-10000|y0|z-10000|sx20000|sy1800|sz20000|height1800|river:wf-terrain-024|h15442507159806805794 managed=59125039 native=0 pins=3 retained=False
+  ChannelGraphPublication key=wf-terrain-024:channels managed=29764267 native=0 pins=2 retained=False
+  Object key= managed=25169920 native=0 pins=1 retained=False
+  WorldDrainage key=drainage managed=16777568 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-036:0 managed=9383392 native=0 pins=1 retained=False
+  Matrix key=outputs managed=9383392 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-025:0 managed=9383392 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-024:0 managed=9383392 native=0 pins=1 retained=False
+PEAK t=120.156 peak=468223131 status=Building one 1025 x 1025 grid. This can take minutes. live:
+entries=71 pinned=384494751 eligible=83563888
+  WorldFields key=0ab74e72753f45b4b07366a568cd7b5b:2|g1|s4|p0|h13054520641540102871|r1024|e1E-05|fTrue|x-10000|y0|z-10000|sx20000|sy1800|sz20000|height1800|river:wf-terrain-024|h15442507159806805794 managed=59125039 native=0 pins=3 retained=False
+  ChannelGraphPublication key=wf-terrain-024:channels managed=29764267 native=0 pins=2 retained=False
+  Object key= managed=25169920 native=0 pins=1 retained=False
+  WorldDrainage key=drainage managed=16777568 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-036:0 managed=9383392 native=0 pins=1 retained=False
+  Matrix key=outputs managed=9383392 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-025:0 managed=9383392 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-024:0 managed=9383392 native=0 pins=1 retained=False
+PEAK t=120.363 peak=473486311 status=Building one 1025 x 1025 grid. This can take minutes. live:
+entries=73 pinned=389757931 eligible=83563888
+  WorldFields key=0ab74e72753f45b4b07366a568cd7b5b:2|g1|s4|p0|h13054520641540102871|r1024|e1E-05|fTrue|x-10000|y0|z-10000|sx20000|sy1800|sz20000|height1800|river:wf-terrain-024|h15442507159806805794 managed=59125039 native=0 pins=3 retained=False
+  ChannelGraphPublication key=wf-terrain-024:channels managed=29764267 native=0 pins=2 retained=False
+  Object key= managed=25169920 native=0 pins=1 retained=False
+  WorldDrainage key=drainage managed=16777568 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-036:0 managed=9383392 native=0 pins=1 retained=False
+  Matrix key=outputs managed=9383392 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-025:0 managed=9383392 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-024:0 managed=9383392 native=0 pins=1 retained=False
+PEAK t=121.443 peak=474464779 status=Building one 1025 x 1025 grid. This can take minutes. live:
+entries=76 pinned=390900891 eligible=83563888
+  WorldFields key=0ab74e72753f45b4b07366a568cd7b5b:2|g1|s4|p0|h13054520641540102871|r1024|e1E-05|fTrue|x-10000|y0|z-10000|sx20000|sy1800|sz20000|height1800|river:wf-terrain-024|h15442507159806805794 managed=59125039 native=0 pins=4 retained=False
+  ChannelGraphPublication key=wf-terrain-024:channels managed=29764267 native=0 pins=2 retained=False
+  WorldDrainage key=drainage managed=16777568 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-024:0 managed=10525152 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-036:0 managed=9383392 native=0 pins=1 retained=False
+  Matrix key=outputs managed=9383392 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-025:0 managed=9383392 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-024:0 managed=9383392 native=0 pins=1 retained=False
+BUILD running elapsedS=121.736 status=Building one 1025 x 1025 grid. This can take minutes. mem=managed=474464779 native=0 resident=474464779 pinned=390900891 peak=474464779 limit=4294967296 evictions=0 processWorkingSet=0 processPrivate=0
+PEAK t=122.095 peak=484989931 status=Building one 1025 x 1025 grid. This can take minutes. live:
+entries=77 pinned=401426043 eligible=83563888
+  WorldFields key=0ab74e72753f45b4b07366a568cd7b5b:2|g1|s4|p0|h13054520641540102871|r1024|e1E-05|fTrue|x-10000|y0|z-10000|sx20000|sy1800|sz20000|height1800|river:wf-terrain-024|h15442507159806805794 managed=59125039 native=0 pins=4 retained=False
+  ChannelGraphPublication key=wf-terrain-024:channels managed=29764267 native=0 pins=2 retained=False
+  WorldDrainage key=drainage managed=16777568 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-025:0 managed=10525152 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-024:0 managed=10525152 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-036:0 managed=9383392 native=0 pins=1 retained=False
+  Matrix key=outputs managed=9383392 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-025:0 managed=9383392 native=0 pins=1 retained=False
+PEAK t=122.609 peak=494936011 status=Building one 1025 x 1025 grid. This can take minutes. live:
+entries=69 pinned=388887511 eligible=83563888
+  WorldFields key=0ab74e72753f45b4b07366a568cd7b5b:2|g1|s4|p0|h13054520641540102871|r1024|e1E-05|fTrue|x-10000|y0|z-10000|sx20000|sy1800|sz20000|height1800|river:wf-terrain-024|h15442507159806805794 managed=59125039 native=0 pins=3 retained=False
+  ChannelGraphPublication key=wf-terrain-024:channels managed=29764267 native=0 pins=3 retained=False
+  Object key= managed=25169920 native=0 pins=1 retained=False
+  WorldDrainage key=drainage managed=16777568 native=0 pins=1 retained=False
+  Matrix key=outputs managed=9946080 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-036:0 managed=9383392 native=0 pins=1 retained=False
+  Matrix key=outputs managed=9383392 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-025:0 managed=9383392 native=0 pins=1 retained=False
+PEAK t=124.579 peak=497013691 status=Building one 1025 x 1025 grid. This can take minutes. live:
+entries=79 pinned=413449803 eligible=83563888
+  WorldFields key=0ab74e72753f45b4b07366a568cd7b5b:2|g1|s4|p0|h13054520641540102871|r1024|e1E-05|fTrue|x-10000|y0|z-10000|sx20000|sy1800|sz20000|height1800|river:wf-terrain-024|h15442507159806805794 managed=59125039 native=0 pins=4 retained=False
+  ChannelGraphPublication key=wf-terrain-024:channels managed=29764267 native=0 pins=3 retained=False
+  WorldDrainage key=drainage managed=16777568 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-024:0 managed=9946080 native=0 pins=1 retained=False
+  Matrix key=outputs managed=9946080 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-025:0 managed=9946080 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-036:0 managed=9383392 native=0 pins=1 retained=False
+  Matrix key=outputs managed=9383392 native=0 pins=1 retained=False
+PEAK t=124.786 peak=501986731 status=Building one 1025 x 1025 grid. This can take minutes. live:
+entries=80 pinned=418422843 eligible=83563888
+  WorldFields key=0ab74e72753f45b4b07366a568cd7b5b:2|g1|s4|p0|h13054520641540102871|r1024|e1E-05|fTrue|x-10000|y0|z-10000|sx20000|sy1800|sz20000|height1800|river:wf-terrain-024|h15442507159806805794 managed=59125039 native=0 pins=4 retained=False
+  ChannelGraphPublication key=wf-terrain-024:channels managed=29764267 native=0 pins=3 retained=False
+  WorldDrainage key=drainage managed=16777568 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-024:0 managed=9946080 native=0 pins=1 retained=False
+  Matrix key=outputs managed=9946080 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-025:0 managed=9946080 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-036:0 managed=9383392 native=0 pins=1 retained=False
+  Matrix key=outputs managed=9383392 native=0 pins=1 retained=False
+PEAK t=124.994 peak=511370123 status=Building one 1025 x 1025 grid. This can take minutes. live:
+entries=67 pinned=358181863 eligible=83563888
+  WorldFields key=0ab74e72753f45b4b07366a568cd7b5b:2|g1|s4|p0|h13054520641540102871|r1024|e1E-05|fTrue|x-10000|y0|z-10000|sx20000|sy1800|sz20000|height1800|river:wf-terrain-024|h15442507159806805794 managed=59125039 native=0 pins=3 retained=False
+  ChannelGraphPublication key=wf-terrain-024:channels managed=29764267 native=0 pins=2 retained=False
+  WorldDrainage key=drainage managed=16777568 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-036:0 managed=9383392 native=0 pins=1 retained=False
+  Matrix key=outputs managed=9383392 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-025:0 managed=9383392 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-024:0 managed=9383392 native=0 pins=1 retained=False
+  Matrix key=wf-terrain-035:0 managed=9383392 native=0 pins=1 retained=False
+[UC World First] HEAP beforeSave managedNoCollect=1192333312 tileEvalS=65.0
+[UC World First] Done: 4 tiles. Graph 126.3 s (probe 60.9 s, tile 65.5 s), total 130.1 s. Saved in Assets/UniverseCreatorGenerated/WorldFirst/20261225_223540. Hide the old chunk terrains to compare.
+[UC World First] TIMING probeMs=60853.7 tileMs=65465.0 saveMs=3826.8 probeSkipped=False tileEvalMs=65041.8 heapAfterSave=1206165504
+[UC World First] HEAP afterRelease managedNoCollect=1206173696 managedForced=539459584 monoUsed=539459584 monoHeap=1727107072 unityAllocated=437730047 unityReserved=748503040
+BUILD done=True wallMs=131273.629 status=Done: 4 tiles. Graph 126.3 s (probe 60.9 s, tile 65.5 s), total 130.1 s. Saved in Assets/UniverseCreatorGenerated/WorldFirst/20261225_223540. Hide the old chunk terrains to compare.
+MEM after=managed=139353 native=0 resident=139353 pinned=139353 peak=511370123 limit=4294967296 evictions=0
+HEAP afterBuild managedForced=539451392 managedNoCollect=539451392 monoUsed=539451392 monoHeap=1727107072 unityAllocated=449938309 unityReserved=750600192
+PROCESS observedMax workingSet=0 privateBytes=0
+PROCESS after workingSet=0 privateBytes=0 peakWorkingSet=0 peakPaged=0 peakVirtual=0 managedHeap=539451392
+NATIVE after status=Active for opted-in Editor builds acceptedPasses=252 passesThisBuild=252
+NODES WF_2x2_513 run=0ab74e72753f45b4b07366a568cd7b5b:2 recorded=39 notPulledOrUnrecorded=0 graphNodes=39
+NODE WF_2x2_513 id=wf-terrain-028 name=Water Bank Seat type=WaterBankSeatNode computes=6 localHits=2 retainedHits=0 inclusiveMs=56390.948 exclusiveMs=2451.547
+NODE WF_2x2_513 id=wf-terrain-025 name=River Banks type=RiverBanksNode computes=14 localHits=6 retainedHits=0 inclusiveMs=52755.927 exclusiveMs=4597.598
+NODE WF_2x2_513 id=wf-terrain-024 name=River Network type=RiverNetworkNode computes=28 localHits=14 retainedHits=0 inclusiveMs=48158.328 exclusiveMs=7617.758
+NODE WF_2x2_513 id=wf-terrain-023 name=Lake Basin type=LakeBasinNode computes=14 localHits=14 retainedHits=0 inclusiveMs=40540.57 exclusiveMs=4997.875
+NODE WF_2x2_513 id=wf-terrain-027 name=Water Bank Seat type=WaterBankSeatNode computes=6 localHits=0 retainedHits=0 inclusiveMs=40369.919 exclusiveMs=3177.552
+NODE WF_2x2_513 id=wf-terrain-038 name=Biome Splat Output type=BiomeSplatOutputNode computes=1 localHits=0 retainedHits=0 inclusiveMs=32927.471 exclusiveMs=1567.325
+NODE WF_2x2_513 id=wf-terrain-030 name=Height Output type=HeightOutputNode computes=1 localHits=0 retainedHits=0 inclusiveMs=32028.203 exclusiveMs=1073.025
+NODE WF_2x2_513 id=wf-terrain-037 name=Biome Classifier type=BiomeClassifierNode computes=4 localHits=0 retainedHits=0 inclusiveMs=31360.146 exclusiveMs=459.872
+NODE WF_2x2_513 id=wf-terrain-029 name=World Edge Falloff type=WorldEdgeFalloffNode computes=1 localHits=55 retainedHits=0 inclusiveMs=26177.598 exclusiveMs=239.899
+NODE WF_2x2_513 id=wf-terrain-020 name=Coastal Shelf Shaper type=CoastalShelfShaperNode computes=1 localHits=0 retainedHits=0 inclusiveMs=25937.699 exclusiveMs=5.609
+NODE WF_2x2_513 id=wf-terrain-019 name=Blend type=BlendNode computes=1 localHits=0 retainedHits=0 inclusiveMs=25932.09 exclusiveMs=46.621
+NODE WF_2x2_513 id=wf-terrain-016 name=Thermal Erosion type=ThermalErosionNode computes=1 localHits=2 retainedHits=0 inclusiveMs=25403.234 exclusiveMs=2810.212
+NODE WF_2x2_513 id=wf-terrain-015 name=Droplet Erosion type=DropletErosionNode computes=1 localHits=0 retainedHits=0 inclusiveMs=22593.022 exclusiveMs=11092.077
+NODE WF_2x2_513 id=wf-terrain-026 name=River Fill type=RiverFillNode computes=14 localHits=0 retainedHits=0 inclusiveMs=17358.026 exclusiveMs=1794.466
+NODE WF_2x2_513 id=wf-terrain-014 name=Glacial Carve type=GlacialCarveNode computes=1 localHits=0 retainedHits=0 inclusiveMs=11500.945 exclusiveMs=4794.336
+NODE WF_2x2_513 id=wf-terrain-035 name=Blend type=BlendNode computes=2 localHits=2 retainedHits=0 inclusiveMs=11171.396 exclusiveMs=73.824
+NODE WF_2x2_513 id=wf-terrain-032 name=Temperature Map type=TemperatureMapNode computes=2 localHits=0 retainedHits=0 inclusiveMs=10873.703 exclusiveMs=482.05
+NODE WF_2x2_513 id=wf-terrain-036 name=Blend type=BlendNode computes=2 localHits=2 retainedHits=0 inclusiveMs=10723.041 exclusiveMs=73.472
+NODE WF_2x2_513 id=wf-terrain-033 name=Moisture Map type=MoistureMapNode computes=2 localHits=0 retainedHits=0 inclusiveMs=10476.268 exclusiveMs=549.086
+NODE WF_2x2_513 id=wf-terrain-022 name=Lake Fill type=LakeFillNode computes=28 localHits=14 retainedHits=0 inclusiveMs=9365.097 exclusiveMs=6000.109
+NODE WF_2x2_513 id=wf-terrain-034 name=Water Mask type=WaterMaskNode computes=2 localHits=3 retainedHits=0 inclusiveMs=9005.837 exclusiveMs=61.266
+NODE WF_2x2_513 id=wf-terrain-013 name=Blend type=BlendNode computes=1 localHits=0 retainedHits=0 inclusiveMs=6706.61 exclusiveMs=30.698
+NODE WF_2x2_513 id=wf-terrain-012 name=Blend type=BlendNode computes=1 localHits=0 retainedHits=0 inclusiveMs=6084.013 exclusiveMs=32.24
+NODE WF_2x2_513 id=wf-terrain-009 name=Blend type=BlendNode computes=1 localHits=0 retainedHits=0 inclusiveMs=5458.059 exclusiveMs=28.343
+NODE WF_2x2_513 id=wf-terrain-031 name=Ocean Level type=OceanLevelNode computes=2 localHits=0 retainedHits=0 inclusiveMs=5156.027 exclusiveMs=39.092
+NODE WF_2x2_513 id=wf-terrain-008 name=Blend type=BlendNode computes=1 localHits=0 retainedHits=0 inclusiveMs=3641.349 exclusiveMs=35.857
+NODE WF_2x2_513 id=wf-terrain-021 name=Hydrology Spawner type=HydrologyNode computes=14 localHits=14 retainedHits=0 inclusiveMs=3364.987 exclusiveMs=3364.987
+NODE WF_2x2_513 id=wf-terrain-007 name=Blend type=BlendNode computes=1 localHits=0 retainedHits=0 inclusiveMs=1825.565 exclusiveMs=27.643
+NODE WF_2x2_513 id=wf-terrain-005 name=Simplex Noise type=SimplexNoiseNode computes=1 localHits=0 retainedHits=0 inclusiveMs=1788.366 exclusiveMs=1788.366
+NODE WF_2x2_513 id=wf-terrain-004 name=Simplex Noise type=SimplexNoiseNode computes=1 localHits=0 retainedHits=0 inclusiveMs=1779.928 exclusiveMs=1779.928
+NODE WF_2x2_513 id=wf-terrain-003 name=Levels type=LevelsNode computes=1 localHits=0 retainedHits=0 inclusiveMs=1446.804 exclusiveMs=150.669
+NODE WF_2x2_513 id=wf-terrain-002 name=Tectonic Plate Seed type=TectonicPlateSeedNode computes=1 localHits=0 retainedHits=0 inclusiveMs=1296.135 exclusiveMs=1296.135
+NODE WF_2x2_513 id=wf-terrain-011 name=Clamp type=ClampNode computes=1 localHits=0 retainedHits=0 inclusiveMs=593.714 exclusiveMs=38.862
+NODE WF_2x2_513 id=wf-terrain-000 name=Continental Shape Mask type=ContinentalShapeMaskNode computes=1 localHits=0 retainedHits=0 inclusiveMs=591.899 exclusiveMs=591.899
+NODE WF_2x2_513 id=wf-terrain-010 name=Voronoi type=VoronoiNode computes=1 localHits=0 retainedHits=0 inclusiveMs=554.852 exclusiveMs=554.852
+NODE WF_2x2_513 id=wf-terrain-017 name=Slope type=SlopeSelectorNode computes=1 localHits=0 retainedHits=0 inclusiveMs=476.2 exclusiveMs=476.2
+NODE WF_2x2_513 id=wf-terrain-006 name=Climate Baseline Input type=ClimateBaselineInputNode computes=4 localHits=0 retainedHits=0 inclusiveMs=397.17 exclusiveMs=397.17
+NODE WF_2x2_513 id=wf-terrain-001 name=Ridged Multifractal type=RidgedMultifractalNode computes=1 localHits=0 retainedHits=0 inclusiveMs=351.118 exclusiveMs=351.118
+NODE WF_2x2_513 id=wf-terrain-018 name=Coastal Erosion type=CoastalErosionNode computes=1 localHits=0 retainedHits=0 inclusiveMs=6.035 exclusiveMs=6.035
+NODES WF_2x2_513 TOTAL computes=167 localHits=128 retainedHits=0 inclusiveMs=592568.3 exclusiveMs=64955.674
+RUNREPORT WF_2x2_513 run=0ab74e72753f45b4b07366a568cd7b5b:2 profile=graph=E2810AF49BA5EFE1;seed=55117;worldRes=513;origin=-10000,-10000;size=20000,20000;height=1800 workers=2 cancelled=0 failed=0 computes=167 localHits=128 retainedHits=0 drainageSolves=0 workerAllocBytes=0 observedResidentBytes=419214677 worldPeakBytes=511370123 elapsedMs=126304.774 genP50=60818.214 genMax=65026.086 queueP50=0.094
+FOLDER C:\Users\Admin\Desktop\Universe Builder\.work\UC_window_v2_test_20261225\Assets\UniverseCreatorGenerated\WorldFirst\20261225_223540
+TILE 0,0 res=513 size=2000,1800,2000 layers=8 alphamapRes=512 minM=909.779 maxM=1315.144 meanM=1132.634 hash=4D922261C0325D25
+TILE 1,0 res=513 size=2000,1800,2000 layers=8 alphamapRes=512 minM=1005.86 maxM=1531.588 meanM=1189.731 hash=464C52EFC56CB081
+TILE 0,1 res=513 size=2000,1800,2000 layers=8 alphamapRes=512 minM=981.084 maxM=1359.366 meanM=1165.918 hash=627913311D47B99D
+TILE 1,1 res=513 size=2000,1800,2000 layers=8 alphamapRes=512 minM=1011.463 maxM=1480.608 meanM=1215.39 hash=05AD94C514FEF059
+SEAM EW (0,0)|(1,0) maxDiffNorm=0 maxDiffM=0 nonzero=0 samples=513
+SEAM NS (0,0)|(0,1) maxDiffNorm=0 maxDiffM=0 nonzero=0 samples=513
+SEAM NS (1,0)|(1,1) maxDiffNorm=0 maxDiffM=0 nonzero=0 samples=513
+SEAM EW (0,1)|(1,1) maxDiffNorm=0 maxDiffM=0 nonzero=0 samples=513
+ROOT name=UC World First 2x2 children=4 pos=0,0,0
+ROOT child Tile 0,0 pos=-2000,0,-2000 size=2000,1800,2000 material=UC_DefaultTerrain(asset) groupingID=57981524 autoConnect=True neighbors L=False R=True B=False T=True
+ROOT child Tile 1,0 pos=0,0,-2000 size=2000,1800,2000 material=UC_DefaultTerrain(asset) groupingID=57981524 autoConnect=True neighbors L=True R=False B=False T=True
+ROOT child Tile 0,1 pos=-2000,0,0 size=2000,1800,2000 material=UC_DefaultTerrain(asset) groupingID=57981524 autoConnect=True neighbors L=False R=True B=True T=False
+ROOT child Tile 1,1 pos=0,0,0 size=2000,1800,2000 material=UC_DefaultTerrain(asset) groupingID=57981524 autoConnect=True neighbors L=True R=False B=True T=False
+ADJ EW (0,0)|(1,0) xGapM=0 zDeltaM=0
+ADJ NS (0,0)|(0,1) zGapM=0 xDeltaM=0
+ADJ NS (1,0)|(1,1) zGapM=0 xDeltaM=0
+ADJ EW (0,1)|(1,1) xGapM=0 zDeltaM=0
+SCENE saved=True path=Assets/UniverseCreatorGenerated/WorldFirst/WorldFirstScene.unity
+SHOTS gfx=Direct3D12 shader=UniverseCreator/TerrainLit terrains=4
+SHOTS cornerGroundY=1230.818
+SHOT top rendered=True file=C:\Users\Admin\Desktop\Universe Builder\.work\UC_window_v2_test_20261225\Logs\worldfirst_build_top.png pos=0,8030.818,0 lookAt=0,1230.818,0 fov=38
+SHOT tilt rendered=True file=C:\Users\Admin\Desktop\Universe Builder\.work\UC_window_v2_test_20261225\Logs\worldfirst_build_tilt.png pos=-2600,3530.818,-3400 lookAt=0,1530.818,0 fov=45
+SHOT corner rendered=True file=C:\Users\Admin\Desktop\Universe Builder\.work\UC_window_v2_test_20261225\Logs\worldfirst_build_corner.png pos=-420,1490.818,-420 lookAt=0,1230.818,0 fov=55
+SHOT edge rendered=True file=C:\Users\Admin\Desktop\Universe Builder\.work\UC_window_v2_test_20261225\Logs\worldfirst_build_edge.png pos=0,1410.818,-700 lookAt=0,1230.818,0 fov=55

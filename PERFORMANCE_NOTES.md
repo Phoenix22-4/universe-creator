@@ -57,3 +57,28 @@ afterBuild 549 MB; unityAllocated 545 MB / unityReserved 951 MB.
 Next: (1) cut the remaining probe reservation (River Network 136 B/cell reserved vs ~120 B/cell
 actual), (2) parallelise hydrology nodes with `WorldParallel.Rows`, (3) stable margin-cache key,
 (4) water surfaces, trees, grass in World First.
+
+## Measured 2026-12-25/26 — v11m–v11r (warm-build margin cache + drainage warm-up, 2 x 2 @ 513)
+
+| Item | v10_final | v11m cold | v11n warm (bug) | v11q warm (fixed) | v11r classic erosion |
+|---|---|---|---|---|---|
+| Graph s (probe / warm-up / tile) | 112.6 (53.9 / - / 58.8) | 126.3 (60.9 / - / 65.5) | 111.4 (skipped / - / 111.4) | 123.1 (0 / 56.5 / 66.7) | 124.9 (0 / 58.0 / 66.9) |
+| ProductMemory peak B | 579,682,829 | 511,370,123 | 605,736,967 | 511,370,123 | 511,377,727 |
+| computes / drainageSolves | 167 / 0 | 167 / 0 | 282 / 6 | 167 / 0 | 167 / 0 |
+| Process max WS B | 3,116,146,688 | 3,047,256,064 | 3,092,537,344 | 3,007,639,552 | 2,963,054,592 |
+| Process max private B | 3,484,348,416 | 3,451,740,160 | 3,550,359,552 | 3,412,377,600 | 3,363,971,072 |
+| CPU s | 254.4 | 280.3 | 258.3 | 270.6 | 275.2 |
+| Tile hashes | baseline | identical | identical | identical | all 4 changed |
+| Seams | 0 m | 0 m | 0 m | 0 m | 0 m |
+
+- Warm skip works: graph content hash `E2810AF49BA5EFE1` is stable across runs (Editor
+  `EditorJsonUtility` node hash + stable fixture node ids); 21 cached margins skip the probe.
+- Warm-skip bug (v11n/v11o): without the probe the six whole-world drainage solves ran inside the
+  big tile; their coarse windows entered the tile's window cache (+94 MB, tile 111-112 s,
+  drainageSolves=6). Fix v11q: 33 x 33 drainage warm-up with margins cleared fills the shared
+  drainage cache first (drainage 56.5 s, tile 66.7 s, drainageSolves=0, peak and hashes = cold).
+- Net gain of the warm path is small (123.1 vs 126.3 s) because the warm-up is a small-grid run of
+  the same graph; the value is that the probe is skipped while peak/CPU stay at the cold levels.
+- Remaining targets: probe-phase peak 302.7 MB vs ~150 MB (River Network 136 B/cell reservation,
+  142.6 MB, vs 59.1 MB `WorldFields` actual); CPU/wall ~2.1-2.7 cores vs >= 4 (hydrology nodes and
+  the warm-up are sequential).

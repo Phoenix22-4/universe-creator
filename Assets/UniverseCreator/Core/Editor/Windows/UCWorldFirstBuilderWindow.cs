@@ -106,9 +106,8 @@ namespace UniverseCreator.Editor.Windows
                 // UC-T03-10 (Phase 4.2): margins learned by a previous build for the same graph and
                 // spacing are saved in EditorPrefs and reused, so a repeat build skips the probe.
                 double probeSeconds = 0;
+                double warmupSeconds = 0;
                 bool probeSkipped = false;
-                bool probeRan = false;
-                bool marginsFromCache = false;
                 int spacingKey = Mathf.RoundToInt(WorldFirstContext.Spacing * 1000f);
                 string marginKey = MarginPrefsKey(graph, spacingKey);
                 var cachedMargins = new Dictionary<string, int>();
@@ -118,8 +117,46 @@ namespace UniverseCreator.Editor.Windows
                 {
                     TileWindows.ProductCache.SeedKnownMargins(run, spacingKey, cachedMargins);
                     probeSkipped = true;
-                    marginsFromCache = true;
                     Debug.Log("[UC World First] PROBE skipped: " + cachedMargins.Count + " cached margins for " + marginKey);
+                }
+                // UC-T03-10 (Phase 4.2): the whole-world drainage solves (Hydrology, Lake Fill, Lake Basin,
+                // River Network, River Fill, sea floor guard) are keyed by run and graph, not by the tile
+                // that asks for them, so they only have to run once per build. On a repeat build the probe
+                // is skipped, and without this pass the big tile would run those solves itself: their coarse
+                // whole-world windows (19.5 / 39.1 / 78.4 m) would then sit in the tile's own window cache
+                // beside the fine 3.9 m chain, raising the tile phase from ~65 s / 511 MB to ~111 s / 606 MB
+                // (v11n). A tiny 33 x 33 warm-up with margins cleared fills the shared drainage cache first,
+                // so the big tile finds every solve ready (drainageSolves = 0), exactly as after the cold probe.
+                if (probeSkipped)
+                {
+                    status = "Preparing water drainage...";
+                    Repaint();
+                    double warmupStart = clock.Elapsed.TotalSeconds;
+                    TileWindows.ProductCache.SeedKnownMargins(run, spacingKey, null);
+                    const int warmupSamples = 33;
+                    float warmupMetres = WorldFirstContext.Spacing * (warmupSamples - 1);
+                    var warmup = new TileData(new Coord(first, first),
+                        new CoordRect(new Coord(0, 0), new Coord(warmupSamples, warmupSamples)),
+                        origin, new Vector3(warmupMetres, size.y, warmupMetres), settings.maxHeightMeters);
+                    warmup.AttachMemory(world.ProductMemory);
+                    warmup.AssignRun(run);
+                    warmup.RetainGenerationInputs(snapshot);
+                    warmup.SetFullWorld(settings.worldPos, settings.worldSize);
+                    warmup.drainageCache = drainage;
+                    try
+                    {
+                        await world.GenerationScheduler.RunWorkerAsync(run, 1, stop,
+                            () => new GraphEvaluator(graph).Evaluate(warmup, stop));
+                    }
+                    finally
+                    {
+                        warmup.ReleaseGenerationInputs();
+                        warmup.ReleaseProductMemory();
+                    }
+                    if (stop.StopRequested) { status = "Cancelled."; return; }
+                    warmupSeconds = clock.Elapsed.TotalSeconds - warmupStart;
+                    TileWindows.ProductCache.SeedKnownMargins(run, spacingKey, cachedMargins);
+                    Debug.Log("[UC World First] DRAINAGE warm-up done in " + warmupSeconds.ToString("F1") + " s (probe skipped)");
                 }
                 if (!skipProbeEnv && !probeSkipped)
                 {
@@ -138,7 +175,6 @@ namespace UniverseCreator.Editor.Windows
                 // UC-T03-10 (Phase 4.1): per-node timings of the probe run, separate from the tile metrics.
                 var probeMetrics = new UCGenerationMetrics { Enabled = true, Scenario = "WorldFirst probe" };
                 probe.metrics = probeMetrics.Capture(run, graph, settings, probeSamples);
-                probeRan = true;
                 try
                 {
                     await world.GenerationScheduler.RunWorkerAsync(run, 1, stop,
@@ -152,6 +188,17 @@ namespace UniverseCreator.Editor.Windows
                 probeSeconds = clock.Elapsed.TotalSeconds;
                 if (stop.StopRequested) { status = "Cancelled."; return; }
                 LogProbeNodeMetrics(graph, run, probeMetrics, probeSeconds);
+                // UC-T03-10 (Phase 4.2): save the margins learned by the probe itself for the next build.
+                // The probe publishes exactly the margins the big tile used on the cold path; saving the
+                // tile's own margins instead would seed per-node halo widths that expand the root tile
+                // by different amounts and recompute the upstream chain several times.
+                if (!skipProbeEnv && skipProbeCache)
+                {
+                    var probeLearned = new Dictionary<string, int>();
+                    TileWindows.ProductCache.ExportKnownMargins(run, spacingKey, probeLearned);
+                    if (probeLearned.Count > 0) SaveMargins(marginKey, probeLearned);
+                    Debug.Log("[UC World First] MARGINS learned=" + probeLearned.Count + " key=" + marginKey + " source=probe probeS=" + probeSeconds.ToString("F1"));
+                }
                 }
                 // Phase 3.1: heap right after the probe/tile evaluation and before saving.
                 long heapAfterProbe = GC.GetTotalMemory(false);
@@ -171,16 +218,7 @@ namespace UniverseCreator.Editor.Windows
                     throw new InvalidOperationException("The graph produced no height map. See the Console.");
                 double tileEvalSeconds = clock.Elapsed.TotalSeconds - tileStartSeconds;
                 double evaluateSeconds = clock.Elapsed.TotalSeconds;
-                double tileSeconds = evaluateSeconds - probeSeconds;
-
-                // UC-T03-10 (Phase 4.2): save the margins learned by this run (the probe or the tile) for the next build.
-                if (!skipProbeEnv && skipProbeCache && !marginsFromCache)
-                {
-                    var learned = new Dictionary<string, int>();
-                    TileWindows.ProductCache.ExportKnownMargins(run, spacingKey, learned);
-                    if (learned.Count > 0) SaveMargins(marginKey, learned);
-                    Debug.Log("[UC World First] MARGINS learned=" + learned.Count + " key=" + marginKey + " probeRan=" + probeRan + " tileEvalS=" + tileEvalSeconds.ToString("F1"));
-                }
+                double tileSeconds = evaluateSeconds - probeSeconds - warmupSeconds;
 
                 // Phase 3.1: heap before SaveTiles (terrain assets are still held by the output bag).
                 long heapBeforeSave = GC.GetTotalMemory(false);
@@ -201,11 +239,14 @@ namespace UniverseCreator.Editor.Windows
 
                 // Phase 4.3: probe and tile seconds are reported separately.
                 status = "Done: " + n * n + " tiles. Graph " + evaluateSeconds.ToString("F1") + " s (probe " +
-                         probeSeconds.ToString("F1") + " s" + (probeSkipped ? " skipped" : "") + ", tile " + tileSeconds.ToString("F1") +
+                         probeSeconds.ToString("F1") + " s" + (probeSkipped ? " skipped" : "") +
+                         (warmupSeconds > 0 ? ", drainage " + warmupSeconds.ToString("F1") + " s" : "") +
+                         ", tile " + tileSeconds.ToString("F1") +
                          " s), total " + clock.Elapsed.TotalSeconds.ToString("F1") + " s. Saved in " + folder +
                          ". Hide the old chunk terrains to compare.";
                 Debug.Log("[UC World First] " + status);
-                Debug.Log("[UC World First] TIMING probeMs=" + (probeSeconds * 1000.0).ToString("F1") + " tileMs=" + (tileSeconds * 1000.0).ToString("F1") +
+                Debug.Log("[UC World First] TIMING probeMs=" + (probeSeconds * 1000.0).ToString("F1") + " warmUpMs=" + (warmupSeconds * 1000.0).ToString("F1") +
+                    " tileMs=" + (tileSeconds * 1000.0).ToString("F1") +
                     " saveMs=" + ((clock.Elapsed.TotalSeconds - evaluateSeconds) * 1000.0).ToString("F1") + " probeSkipped=" + probeSkipped +
                     " tileEvalMs=" + (tileEvalSeconds * 1000.0).ToString("F1") + " heapAfterSave=" + heapAfterSave);
             }

@@ -67,6 +67,30 @@ namespace UniverseCreator.Editor.Diagnostics
         //  Batch entry 1: build with the real window
         // ------------------------------------------------------------------
 
+        // Phase 4.2: gives an in-memory fixture graph stable node ids so its content hash (the margin
+        // cache key) is the same on every run. Saved Editor graphs already carry stable ids.
+        private static void StabilizeNodeIds(Graph graph, string prefix)
+        {
+            if (graph == null || graph.nodes == null) return;
+            var map = new Dictionary<string, string>(graph.nodes.Count);
+            for (int i = 0; i < graph.nodes.Count; i++)
+            {
+                Generator node = graph.nodes[i];
+                if (node == null) continue;
+                string stable = prefix + i.ToString("D3");
+                if (!string.IsNullOrEmpty(node.id)) map[node.id] = stable;
+                node.id = stable;
+            }
+            if (graph.connections != null)
+                for (int i = 0; i < graph.connections.Count; i++)
+                {
+                    Connection c = graph.connections[i];
+                    if (!string.IsNullOrEmpty(c.sourceNodeId) && map.TryGetValue(c.sourceNodeId, out string s)) c.sourceNodeId = s;
+                    if (!string.IsNullOrEmpty(c.targetNodeId) && map.TryGetValue(c.targetNodeId, out string t)) c.targetNodeId = t;
+                    graph.connections[i] = c;
+                }
+        }
+
         public static async void RunWorldFirstBatch()
         {
             if (!Application.isBatchMode) throw new InvalidOperationException("World First bench requires isolated batch mode.");
@@ -106,12 +130,18 @@ namespace UniverseCreator.Editor.Diagnostics
                 lighting.SetDomain(UCGraphDomain.LightingClimateWeather);
                 graphs.Add(lighting);
                 BuildLightingGraph(lighting, km);
+                // Phase 4.2: the lighting graph's Climate Baseline node uses its own node id as the climate band Id,
+                // which enters the climate prepared-input hash and so the terrain graph hash; keep it stable per fixture.
+                StabilizeNodeIds(lighting, "wf-light-");
 
                 var terrain = ScriptableObject.CreateInstance<Graph>();
                 terrain.name = "Bench_Terrain";
                 terrain.SetDomain(UCGraphDomain.TerrainWater);
                 graphs.Add(terrain);
                 BuildMainGraph(terrain, km);
+                // Phase 4.2: stable node ids per fixture graph so the margin cache key (graph content hash)
+                // is the same on a cold and a warm run. Saved Editor graphs already have stable ids.
+                StabilizeNodeIds(terrain, "wf-terrain-");
                 log("GRAPHS lightingNodes=" + lighting.nodes.Count + " terrainNodes=" + terrain.nodes.Count + " terrainWires=" + terrain.connections.Count +
                     " requiresTerrainClimate=" + UCWorldGraphBindings.RequiresTerrainClimate(terrain));
 

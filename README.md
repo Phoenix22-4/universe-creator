@@ -24,9 +24,12 @@ evaluates the whole terrain graph as one height grid and cuts it into saved Unit
 (`Assets/UniverseCreatorGenerated/WorldFirst/<stamp>/Terrain_x_z.asset` + `WorldFirstScene.unity`).
 Neighbouring tiles copy the same edge samples, so seams are 0 m. A tiny 65-sample probe tile
 runs first to learn each node's ghost margin; the margins are cached in EditorPrefs
-(`UC.WorldFirst.Margins.<graphHash>.<spacing>`) so a repeat build of the same graph and
-spacing skips the probe. `UC_WORLDFIRST_SKIP_PROBE=1` skips it for testing and
-`UC_WORLDFIRST_SKIP_MARGIN_CACHE=1` ignores the cache.
+(`UC.WorldFirst.Margins.<graphHash>.<spacing>`, stable graph hash via `EditorJsonUtility` in the
+Editor) so a repeat build of the same graph and spacing skips the probe. On the probe-skipped
+path a 33 x 33 drainage warm-up runs first so the shared whole-world drainage solves are cached
+before the big tile (`drainageSolves=0`, same peak and hashes as the cold path; v11q).
+`UC_WORLDFIRST_SKIP_PROBE=1` skips the probe for testing and `UC_WORLDFIRST_SKIP_MARGIN_CACHE=1`
+ignores the cache. `UC_CLASSIC_EROSION=1` switches the erosion branches for A/B comparison.
 
 Batch driver (isolated snapshot project only): `UCWorldBuildDriver.RunWorldFirstBatch`
 (`Core/Editor/Diagnostics/UCWorldBuildDriver.WorldFirstBench.cs`) builds the 20 km fixture,
@@ -62,22 +65,31 @@ builds in minutes instead of hours (see `PERFORMANCE_NOTES.md`).
 - **Probe cost (v11)**: probe has its own `UCGenerationMetrics` (per-node probe ms logged),
   margin cache in EditorPrefs, `TIMING probeMs/tileMs/saveMs` reported separately.
   Probe 66.9 s cold; margins learned = 21 nodes.
+- **Warm-build skip fixed (v11m–v11r)**: stable graph content hash (`EditorJsonUtility` in the
+  Editor) + stable fixture node ids, so a repeat build reuses 21 cached margins and skips the
+  probe. Warm-skip regression (tile 111.4 s / 605.7 MB, drainageSolves=6) traced to the six
+  whole-world drainage solves running inside the big tile; fixed with a 33 x 33 drainage warm-up
+  before the tile (v11q: drainage 56.5 s + tile 66.7 s, peak 511,370,123 B, computes 167,
+  drainageSolves=0, hashes identical to v10, seams 0 m). `UC_TRACE_WINDOWS=1` window trace kept.
+  Classic-erosion compare (v11r): hashes change, time/memory/seams unchanged.
 
 ## Known open items
 - Probe phase peak 302.7 MB (target ~150 MB): River Network reservation is still an upper bound
   (142.6 MB reserved vs 59.3 MB actual `WorldFields`).
 - Tile-phase peak 511.6 MB: `WorldFields` 59.3 MB, `ChannelGraphPublication` 29.9 MB,
   `WorldDrainage` 16.8 MB, 9.4 MB matrices.
-- CPU/wall 2.68 cores (target >= 4): hydrology nodes (River Network, Lake Basin, Lake Fill,
-  River Banks, Water Bank Seat, River Fill, Hydrology Spawner, Thermal, Glacial) still sequential.
-- Margin cache key uses the graph content hash; cold builds hash differs from warm builds in the
-  batch driver (node ids are regenerated per fixture), so the warm-skip test is pending a stable key.
-- Water surfaces (ocean/lake), trees and grass are not created by Build World First yet.
+- CPU/wall 2.1-2.68 cores (target >= 4): hydrology nodes (River Network, Lake Basin, Lake Fill,
+  River Banks, Water Bank Seat, River Fill, Hydrology Spawner, Thermal, Glacial, Droplet) still
+  sequential; the drainage warm-up (56.5 s) is sequential too.
+- Water surfaces (ocean/lake), trees and grass are not created by Build World First yet
+  (plan: `Reports/` and the World First fix plan).
 
 ## License
 © Phoenix22-4. All rights reserved. Published for review and development collaboration.
 
 ## Test logs and reports
-`Reports/` holds the World First batch results for review: `worldfirst_v11_report.txt` (summary)
+`Reports/` holds the World First batch results for review: `worldfirst_v11_report.txt` (v11 cold/warm
+summary), `worldfirst_v11m_v11r_report.txt` (warm-build fix, v11r screenshots, classic-erosion compare)
 and the raw `UC_WORLDFIRST_V11*_BUILD.log`, `UC_WORLDFIRST_V11*_DATA.txt` (per-node timings,
-ProductMemory live sets, heap before/after, tile and seam hashes) and the 1 Hz process-memory CSVs.
+ProductMemory live sets, heap before/after, tile and seam hashes), the 1 Hz process-memory CSVs and
+the four build screenshots `worldfirst_build_{top,tilt,corner,edge}.png` in `worldfirst_v11r_20261226/`.
