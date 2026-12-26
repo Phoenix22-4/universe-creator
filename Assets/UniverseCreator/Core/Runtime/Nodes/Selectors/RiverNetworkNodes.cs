@@ -1642,15 +1642,18 @@ namespace UniverseCreator.Nodes.Selectors
             if (outputIndex != 1) outM.trenchReference = src.trenchReference ?? src;
             int n = outM.arr.Length;
             float ease = Mathf.Max(0f, bankEase);
+            int limit = Mathf.Min(n, spread.arr.Length);
+            int resX = src.rect.size.x;
 
-            for (int i = 0; i < n && i < spread.arr.Length; i++)
+            // Every sample depends only on its own spread value and ground height, so rows
+            // can run side by side in a World First build with the same values.
+            System.Func<bool> cancelled = () => stop != null && stop.StopRequested;
+            System.Action<int> cell = i =>
             {
-                if (stop != null && (i & 8191) == 0 && stop.StopRequested) return null;
-
                 // Spread 1 -> at the channel, 0 -> at the far edge of the influence, so
                 // lateral metres from the centreline is the complement scaled by reach.
                 float s = Mathf.Clamp01(spread.arr[i]);
-                if (s <= 0f) continue;                        // beyond the river entirely
+                if (s <= 0f) return;                        // beyond the river entirely
 
                 float lateralM = (1f - s) * reachM;
 
@@ -1677,10 +1680,10 @@ namespace UniverseCreator.Nodes.Selectors
                         v *= Mathf.Clamp01(1f - (lateralM - half) / Mathf.Max(1e-3f, bankM + plainM));
 
                     outM.arr[i] = Mathf.Clamp01(v);
-                    continue;
+                    return;
                 }
 
-                if (ease <= 0f) continue;
+                if (ease <= 0f) return;
 
                 // Terrain: ease the BANK band down toward the channel so the trench lip is
                 // a slope instead of a wall. Strongest just outside the water, releasing
@@ -1695,7 +1698,26 @@ namespace UniverseCreator.Nodes.Selectors
                     float w = t * t * (3f - 2f * t);            // smoothstep, no crease
                     outM.arr[i] = outM.arr[i] - ease * w;
                 }
+            };
+
+            if (resX > 0 && limit == n && n % resX == 0)
+            {
+                int rows = n / resX;
+                WorldParallel.Rows(WorldFirstContext.Spacing > 0f, rows, cancelled, z =>
+                {
+                    int row = z * resX;
+                    for (int x = 0; x < resX; x++) cell(row + x);
+                });
             }
+            else
+            {
+                for (int i = 0; i < limit; i++)
+                {
+                    if (stop != null && (i & 8191) == 0 && stop.StopRequested) return null;
+                    cell(i);
+                }
+            }
+            if (stop != null && stop.StopRequested) return null;
 
             return outM;
         }

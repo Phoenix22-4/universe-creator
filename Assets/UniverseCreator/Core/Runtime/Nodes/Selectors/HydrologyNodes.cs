@@ -134,15 +134,18 @@ namespace UniverseCreator.Nodes.Selectors
             float originX = src.worldPos.x;
             float originZ = src.worldPos.z;
 
-            for (int z = 0; z < resZ; z++)
+            // Each row reads the shared fields and writes only its own samples of dst and
+            // its trench reference, so World First can run rows side by side; the result
+            // is bit-identical because every sample depends only on its own position.
+            WorldParallel.Rows(WorldFirstContext.Spacing > 0f, resZ,
+                () => stop != null && stop.StopRequested, z =>
             {
-                if (stop != null && (z & 31) == 0 && stop.StopRequested) return null;
-
                 int row = z * resX;
 
                 for (int x = 0; x < resX; x++)
                 {
                     int i = row + x;
+
                     float wet = Mathf.Clamp01(lake.arr[i]);
                     if (wet <= 0.001f) continue;
 
@@ -186,7 +189,8 @@ namespace UniverseCreator.Nodes.Selectors
                         dst.trenchReference.arr[i] = Mathf.Clamp01(Mathf.Min(dst.trenchReference.arr[i], referenceBed));
                     }
                 }
-            }
+            });
+            if (stop != null && stop.StopRequested) return null;
 
             return dst;
         }

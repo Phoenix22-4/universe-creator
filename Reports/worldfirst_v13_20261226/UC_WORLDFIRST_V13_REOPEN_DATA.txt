@@ -1,0 +1,26 @@
+START unity=6000.5.2f1 project=C:\Users\Admin\Desktop\Universe Builder\.work\UC_window_v2_test_20261225 batch=True gfx=Direct3D12 data=C:\Users\Admin\Desktop\Universe Builder\.work\UC_window_v2_test_20261225\Logs\UC_WORLDFIRST_REOPEN_20261226_073337_DATA.txt
+SCENE opened=Assets/UniverseCreatorGenerated/WorldFirst/WorldFirstScene.unity roots=1 dirty=False
+FOLDER latest=C:\Users\Admin\Desktop\Universe Builder\.work\UC_window_v2_test_20261225\Assets\UniverseCreatorGenerated\WorldFirst\20261226_072023
+TILE 0,0 res=513 size=2000,1800,2000 layers=8 alphamapRes=512 minM=909.779 maxM=1315.144 meanM=1132.634 hash=4D922261C0325D25
+TILE 1,0 res=513 size=2000,1800,2000 layers=8 alphamapRes=512 minM=1005.86 maxM=1531.588 meanM=1189.731 hash=464C52EFC56CB081
+TILE 0,1 res=513 size=2000,1800,2000 layers=8 alphamapRes=512 minM=981.084 maxM=1359.366 meanM=1165.918 hash=627913311D47B99D
+TILE 1,1 res=513 size=2000,1800,2000 layers=8 alphamapRes=512 minM=1011.463 maxM=1480.608 meanM=1215.39 hash=05AD94C514FEF059
+SEAM EW (0,0)|(1,0) maxDiffNorm=0 maxDiffM=0 nonzero=0 samples=513
+SEAM NS (0,0)|(0,1) maxDiffNorm=0 maxDiffM=0 nonzero=0 samples=513
+SEAM NS (1,0)|(1,1) maxDiffNorm=0 maxDiffM=0 nonzero=0 samples=513
+SEAM EW (0,1)|(1,1) maxDiffNorm=0 maxDiffM=0 nonzero=0 samples=513
+ROOT name=UC World First 2x2 children=4 pos=0,0,0
+ROOT child Tile 0,0 pos=-2000,0,-2000 size=2000,1800,2000 material=UC_DefaultTerrain(asset) groupingID=57981524 autoConnect=True neighbors L=False R=True B=False T=True
+ROOT child Tile 1,0 pos=0,0,-2000 size=2000,1800,2000 material=UC_DefaultTerrain(asset) groupingID=57981524 autoConnect=True neighbors L=True R=False B=False T=True
+ROOT child Tile 0,1 pos=-2000,0,0 size=2000,1800,2000 material=UC_DefaultTerrain(asset) groupingID=57981524 autoConnect=True neighbors L=False R=True B=True T=False
+ROOT child Tile 1,1 pos=0,0,0 size=2000,1800,2000 material=UC_DefaultTerrain(asset) groupingID=57981524 autoConnect=True neighbors L=True R=False B=True T=False
+ADJ EW (0,0)|(1,0) xGapM=0 zDeltaM=0
+ADJ NS (0,0)|(0,1) zGapM=0 xDeltaM=0
+ADJ NS (1,0)|(1,1) zGapM=0 xDeltaM=0
+ADJ EW (0,1)|(1,1) xGapM=0 zDeltaM=0
+SHOTS gfx=Direct3D12 shader=UniverseCreator/TerrainLit terrains=4
+SHOTS cornerGroundY=1230.818
+SHOT top rendered=True file=C:\Users\Admin\Desktop\Universe Builder\.work\UC_window_v2_test_20261225\Logs\worldfirst_reopen_top.png pos=0,8030.818,0 lookAt=0,1230.818,0 fov=38
+SHOT tilt rendered=True file=C:\Users\Admin\Desktop\Universe Builder\.work\UC_window_v2_test_20261225\Logs\worldfirst_reopen_tilt.png pos=-2600,3530.818,-3400 lookAt=0,1530.818,0 fov=45
+SHOT corner rendered=True file=C:\Users\Admin\Desktop\Universe Builder\.work\UC_window_v2_test_20261225\Logs\worldfirst_reopen_corner.png pos=-420,1490.818,-420 lookAt=0,1230.818,0 fov=55
+SHOT edge rendered=True file=C:\Users\Admin\Desktop\Universe Builder\.work\UC_window_v2_test_20261225\Logs\worldfirst_reopen_edge.png pos=0,1410.818,-700 lookAt=0,1230.818,0 fov=55

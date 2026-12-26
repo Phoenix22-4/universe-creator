@@ -82,3 +82,44 @@ actual), (2) parallelise hydrology nodes with `WorldParallel.Rows`, (3) stable m
 - Remaining targets: probe-phase peak 302.7 MB vs ~150 MB (River Network 136 B/cell reservation,
   142.6 MB, vs 59.1 MB `WorldFields` actual); CPU/wall ~2.1-2.7 cores vs >= 4 (hydrology nodes and
   the warm-up are sequential).
+
+## Measured 2026-12-26 — v12 row parallelism (warm path, 2 x 2 @ 513, output-identical)
+
+Five nodes run independent rows/columns on the CPU pool in World First only (`WorldFirstContext.Spacing > 0f`):
+`NoiseCreatorBase` rows, Glacial Carve sliding-window lines (per-worker queue), `WorldDrainage.ReadAtChunkCancellable`
++ `ReadLabelsAtChunk` rows, Lake Basin bed rows, River Banks band rows.
+
+| Item | v11q warm | v12 warm | Change |
+|---|---|---|---|
+| Graph s (warm-up / tile) | 123.1 (56.5 / 66.7) | 91.9 (46.4 / 45.4) | -25.3 % (-17.8 % / -31.9 %) |
+| Bench wall s | 128.5 | 96.8 | -24.7 % |
+| ProductMemory peak B | 511,370,123 | 511,370,123 | identical |
+| heapAfterSave B | 1,199,267,840 | 829,202,432 | -31 % |
+| Process max WS B | 3,007,639,552 | 3,116,589,056 | +3.6 % |
+| Process max private B | 3,412,377,600 | 3,541,913,600 | +3.8 % |
+| CPU s | 270.6 | 253.4 | -6.4 % |
+| Tile hashes | v10 set | same 4 | identical |
+| Seams | 0 m | 0 m | identical |
+
+Tile per-node exclusive, v11q -> v12 ms: Simplex 1,858/1,755 -> 199/196; River Network 7,746 -> 2,875;
+Lake Fill 6,219 -> 2,967; Hydrology Spawner 3,179 -> 1,614; Glacial Carve 4,727 -> 3,294;
+Lake Basin 5,163 -> 4,222; River Banks 4,795 -> 4,113; River Fill 2,141 -> 419;
+Droplet 11,141 -> 10,151 (already parallel); Thermal 2,852 -> 2,537; Water Bank Seat 2,932 + 2,545 -> 2,286 + 2,984.
+
+Memory: managed peak identical; per-worker sliding-window queue only (int[max(resX,resZ)], 8 KB at 2049).
+Process WS/private rose ~3.6-3.8 % while heapAfterSave fell 31 %: the faster run exits before the GC trims.
+Still sequential: Droplet rounds schedule, `SpreadLinear` chamfer, `WaterBankSeat.Apply` sweeps,
+`Hydrology.FillDepressions`/`FlowAccumulation`, Thermal native pass. Logs/DATA/CSV in `Reports/worldfirst_v12_20261226/`.
+
+## Measured 2026-12-26 — v13 hydrology attempt (reverted) + reopen persistence check
+
+- v13 (Math/Hydrology.cs FlowDirection rows + RiverFlowDirection two-phase row-parallel): compile EXIT 0 (0 errors / 0 warnings),
+  warm build EXIT 0, tile hashes identical (4D922261C0325D25 / 464C52EFC56CB081 / 627913311D47B99D / 05AD94C514FEF059),
+  seams 0 m, ProductMemory peak identical 511,370,123 B. Graph 93.3 s vs v12 91.9 s (warm-up 46.3 vs 46.4, tile 47.0 vs 45.4):
+  no gain, so Hydrology.cs was restored byte-identical to the v12 source.
+- Reopen step (-Step reopen): EXIT 0, 63.8 s, scene WorldFirstScene.unity opened oots=1 dirty=False; 4 tiles re-read
+  with the same hashes and min/max/mean, 4 seams 0 m, neighbour links / material / grouping / autoConnect restored, RESULT ok=True.
+- Evidence: Reports/worldfirst_v13_20261226/ and Reports/worldfirst_v13_report.txt.
+- Max parallelism = v12. Warm-up 46.4 s is dominated by Droplet (17.1 s probe, 2 x 2 bins so colour phases are single-block)
+  and River Network (10.2 s probe, priority flood + topological accumulation + lake pass).
+- Updated 20 x 20 km estimates: 100 tiles of 2 km @513 ~20 min; 400 tiles of 1 km @513 ~76 min (plus ~4-5 % save/setup).

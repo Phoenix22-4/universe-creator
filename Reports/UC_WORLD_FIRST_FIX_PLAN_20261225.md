@@ -451,3 +451,73 @@ runs after the `EditorJsonUtility` node hash fix and stable fixture node ids). C
   ESTIMATE: 4 x the samples of the 100-tile case → **~7,000 s ≈ 2 hours** sequential.
 - Scaling: time is linear in tiles/samples because the hydrology nodes are single-threaded
   (1.7–2.7 cores average); parallelising them is the main lever for cutting these numbers.
+
+## v12 / v13 parallelism and reopen persistence evidence (VERIFIED, 2026-12-26 06:09 - 07:33)
+
+### v12 - row parallelism KEPT (warm path, 2 x 2 @ 513, output-identical)
+
+Five runtime files changed in Universe Builder, synced to GWTS (backup in
+`GrandWorldTransit_AI/backups/2026-12-26_before-uc-parallel-tiles/`) and the public repo:
+`NoiseCreatorBase` rows, Glacial Carve sliding-window lines (per-worker queue), `WorldDrainage.ReadAtChunkCancellable`
++ `ReadLabelsAtChunk` rows, Lake Basin bed rows, River Banks band rows. All gated on
+`WorldFirstContext.Spacing > 0f` so normal chunk builds stay sequential. Pool = `ProcessorCount - 2` (10 on 12 cores).
+
+| Item | v11q warm | v12 warm | Change |
+|---|---|---|---|
+| Graph s (warm-up / tile) | 123.1 (56.5 / 66.7) | 91.9 (46.4 / 45.4) | -25.3 % |
+| Bench wall s | 128.5 | 96.8 | -24.7 % |
+| Cold probe s | 60.9 | 48.7 | -20.0 % |
+| ProductMemory peak B | 511,370,123 | 511,370,123 | identical |
+| heapAfterSave B | 1,199,267,840 | 829,202,432 | -31 % |
+| Process max WS B | 3,007,639,552 | 3,116,589,056 | +3.6 % |
+| Process max private B | 3,412,377,600 | 3,541,913,600 | +3.8 % |
+| CPU s | 270.6 | 253.4 | -6.4 % |
+| Tile hashes | v10 set | same 4 | identical |
+| Seams | 0 m | 0 m | identical |
+
+- Full v12 table, per-node before/after and PNGs: `reports/worldfirst_v12_20261226/` (public repo `Reports/worldfirst_v12_20261226/`).
+- Tile per-node exclusive v11q -> v12 ms: Simplex 1,858/1,755 -> 199/196; River Network 7,746 -> 2,875;
+  Lake Fill 6,219 -> 2,967; Hydrology Spawner 3,179 -> 1,614; Glacial Carve 4,727 -> 3,294;
+  Lake Basin 5,163 -> 4,222; River Banks 4,795 -> 4,113; River Fill 2,141 -> 419;
+  Droplet 11,141 -> 10,151; Thermal 2,852 -> 2,537; Water Bank Seat 2,932+2,545 -> 2,286+2,984.
+- Cold probe (SkipMarginCache, v12probe): probe 48.7 s, total 98.2 s; probe exclusive ms: Droplet Erosion 17,148,
+  River Network 10,212, Glacial Carve 3,930, Lake Fill 3,234, Thermal 2,755, Tectonic 2,360, Hydrology Spawner 2,051.
+
+### v13 - hydrology row parallelism TRIED, OUTPUT-IDENTICAL, REVERTED
+
+- Change: `Math/Hydrology.cs` `FlowDirection` rows parallel; `RiverFlowDirection` two-phase row-parallel
+  (`BestRiverDirection` helper). Compile EXIT 0, 0 errors / 0 warnings.
+- Warm build EXIT 0, all 4 tile hashes identical, seams 0 m, ProductMemory peak identical 511,370,123 B.
+- Timing: graph 93.3 s vs 91.9 s (warm-up 46.3 vs 46.4, tile 47.0 vs 45.4) -> no gain. Root cause: the coarse
+  1024 x 1024 River Network solve is dominated by `FillDepressions` (priority flood), `FlowAccumulation`
+  (topological queue) and the lake pass, which are dependency-ordered. Reverted `Hydrology.cs` to the pre-v13
+  source (SHA256 17281C6E...F8108C7) in UB and snapshot; v12 stays the delivered state.
+- Evidence: `reports/worldfirst_v13_20261226/` (report, compile/build/reopen logs, DATA, reopen CSV).
+
+### Reopen persistence test VERIFIED (reopen step, scene 20261226_072023)
+
+- `uc_wf_run.ps1 -Step reopen -Tag v13`: EXIT 0, 63.8 s, `SCENE opened=Assets/UniverseCreatorGenerated/WorldFirst/WorldFirstScene.unity roots=1 dirty=False`,
+  `RESULT ok=True`.
+- 4 tiles re-read from disk: hashes 4D922261C0325D25 / 464C52EFC56CB081 / 627913311D47B99D / 05AD94C514FEF059,
+  min/max/mean identical to build; 4 seams 0 m, nonzero 0; root "UC World First 2x2" children=4, positions -2000/0,
+  size 2000,1800,2000, material UC_DefaultTerrain(asset), groupingID 57981524, autoConnect=True, L/R/B/T neighbours restored.
+- Scope: terrain (heightmaps, layers, alphamaps, tile placement, neighbours, material) persists. Water bodies are
+  currently carved in the terrain heights; World First does not yet spawn water surface objects, trees or grass
+  (8.1 plan), so no such scene objects exist yet to be lost or changed on reopen.
+
+### Updated 20 x 20 km estimates (from v12 measured: tile phase 45.4 s / 4 tiles = 11.35 s/tile; warm-up 46.4 s once)
+
+- 10 x 10 chunks of 2 km (100 tiles @ 513, 3.9 m): ~46 + 100 x 11.35 = ~1,180 s ≈ **20 minutes** (warm; +~4-5 % save/setup).
+- 20 x 20 chunks of 1 km (400 tiles @ 513, 2 m): ~46 + 400 x 11.35 = ~4,600 s ≈ **76 minutes** (warm; +~4-5 %).
+- First-ever build on a fresh project adds the cold probe (~49 s once) instead of warm-up.
+- Previous sequential estimate was ~30 min (2 km) / ~2 h (1 km); v12 cut those by ~33 % / ~36 %.
+
+### Parallelism ceiling (honest list of what stays sequential and why)
+
+- Droplet erosion rounds: drops run per colour phase of non-adjacent bins; the 33 x 33 warm-up / 65 x 65 probe grids have
+  only 2 x 2 bins so each colour phase has a single block -> effectively sequential (17.1 s in probe, dominant warm-up cost).
+  Changing bins/rounds/colours would alter drop order and tile hashes.
+- Priority flood (`FillDepressions`), topological accumulation (`FlowAccumulation`), lake-spill solver, Thermal native pass,
+  `SpreadLinear` chamfer and WaterBankSeat sweep/blend loops: dependency-ordered or tiny; parallelising them would change
+  floating-point order or add wavefront sync overhead.
+- So v12 is the maximum parallelism that keeps every tile hash, seam and height statistic bit-identical.

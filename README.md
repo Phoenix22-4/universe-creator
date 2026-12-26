@@ -72,15 +72,32 @@ builds in minutes instead of hours (see `PERFORMANCE_NOTES.md`).
   before the tile (v11q: drainage 56.5 s + tile 66.7 s, peak 511,370,123 B, computes 167,
   drainageSolves=0, hashes identical to v10, seams 0 m). `UC_TRACE_WINDOWS=1` window trace kept.
   Classic-erosion compare (v11r): hashes change, time/memory/seams unchanged.
+- **Row parallelism (v12, output-identical)**: five nodes now run independent rows/columns on the
+  CPU pool during World First only (`WorldFirstContext.Spacing > 0f`; normal chunk builds stay
+  sequential): noise creators (`NoiseCreatorBase`), Glacial Carve (per-line sliding windows with a
+  per-worker queue), `WorldDrainage.ReadAtChunkCancellable`/`ReadLabelsAtChunk`, Lake Basin bed loop,
+  River Banks band loop. Warm 2x2 @513: graph 123.1 -> 91.9 s (warm-up 56.5 -> 46.4 s, tile
+  66.7 -> 45.4 s, bench wall 128.5 -> 96.8 s), managed peak unchanged 511,370,123 B, tile hashes
+  identical to v10, seams 0 m, compile 0 errors / 0 warnings. Detail:
+  `Reports/worldfirst_v12_report.txt`.
+- **Reopen persistence (verified)**: `-Step reopen` reopens `WorldFirstScene.unity` with `roots=1`,
+  `dirty=False`; all 4 tiles reload from disk with the same hashes, min/max/mean, 0 m seams and restored
+  neighbour links, material, grouping and `autoConnect`. A hydrology row-parallel attempt (v13) was
+  output-identical but gave no time gain (River Network is domino-limited by priority flood / topological
+  accumulation) and was reverted; detail in `Reports/worldfirst_v13_report.txt`.
 
 ## Known open items
 - Probe phase peak 302.7 MB (target ~150 MB): River Network reservation is still an upper bound
   (142.6 MB reserved vs 59.3 MB actual `WorldFields`).
 - Tile-phase peak 511.6 MB: `WorldFields` 59.3 MB, `ChannelGraphPublication` 29.9 MB,
   `WorldDrainage` 16.8 MB, 9.4 MB matrices.
-- CPU/wall 2.1-2.68 cores (target >= 4): hydrology nodes (River Network, Lake Basin, Lake Fill,
-  River Banks, Water Bank Seat, River Fill, Hydrology Spawner, Thermal, Glacial, Droplet) still
-  sequential; the drainage warm-up (56.5 s) is sequential too.
+- CPU/wall: row parallelism (v12) cut tile time 32 % and graph time 25 %; still sequential:
+  Droplet Erosion rounds (deterministic schedule; 2x2 bins on the warm-up/probe grids make the
+  colour phases single-block), `SpreadLinear` chamfer, `WaterBankSeat.Apply` sweeps,
+  `Hydrology.FillDepressions`/`FlowAccumulation`, Thermal Erosion native pass. v12 is the maximum
+  parallelism that keeps every tile hash and seam bit-identical.
+- Updated 20 x 20 km estimates from v12: 100 tiles of 2 km @513 ~20 min (was ~30 min);
+  400 tiles of 1 km @513 ~76 min (was ~2 h).
 - Water surfaces (ocean/lake), trees and grass are not created by Build World First yet
   (plan: `Reports/` and the World First fix plan).
 
@@ -89,7 +106,8 @@ builds in minutes instead of hours (see `PERFORMANCE_NOTES.md`).
 
 ## Test logs and reports
 `Reports/` holds the World First batch results for review: `worldfirst_v11_report.txt` (v11 cold/warm
-summary), `worldfirst_v11m_v11r_report.txt` (warm-build fix, v11r screenshots, classic-erosion compare)
-and the raw `UC_WORLDFIRST_V11*_BUILD.log`, `UC_WORLDFIRST_V11*_DATA.txt` (per-node timings,
+summary), `worldfirst_v11m_v11r_report.txt` (warm-build fix, v11r screenshots, classic-erosion compare),
+`worldfirst_v12_report.txt` (row parallelism: timings, per-node before/after, memory),
+`worldfirst_v13_report.txt` (hydrology attempt reverted + reopen persistence check) and the raw `UC_WORLDFIRST_V11*_BUILD.log`, `UC_WORLDFIRST_V11*_DATA.txt` (per-node timings,
 ProductMemory live sets, heap before/after, tile and seam hashes), the 1 Hz process-memory CSVs and
 the four build screenshots `worldfirst_build_{top,tilt,corner,edge}.png` in `worldfirst_v11r_20261226/`.

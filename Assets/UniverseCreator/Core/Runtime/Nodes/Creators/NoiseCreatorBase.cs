@@ -50,10 +50,11 @@ namespace UniverseCreator.Nodes.Creators
             float originX = m.worldPos.x + worldOffset.x;
             float originZ = m.worldPos.z + worldOffset.y;
 
-            for (int z = 0; z < resZ; z++)
+            // Rows are independent: Noise is immutable, so each row can be sampled on any
+            // thread and the result is bit-identical. Parallel only in a World First build.
+            WorldParallel.Rows(WorldFirstContext.Spacing > 0f, resZ,
+                () => stop != null && stop.StopRequested, z =>
             {
-                if (stop != null && stop.StopRequested) return;
-
                 float wz = originZ + z * mppZ;
                 int rowStart = z * resX;
 
@@ -67,7 +68,7 @@ namespace UniverseCreator.Nodes.Creators
                     float rawHeight = v * intensity + offset;
                     m.arr[rowStart + x] = Mathf.Clamp01(rawHeight);
                 }
-            }
+            });
         }
     }
 }

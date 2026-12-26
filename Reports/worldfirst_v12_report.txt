@@ -1,0 +1,63 @@
+World First v12 — output-identical row parallelism (2026-12-26)
+================================================================
+
+Snapshot project: C:\Users\Admin\Desktop\Universe Builder\.work\UC_window_v2_test_20261225
+Unity 6000.5.2f1, 12 cores, 2 x 2 tiles @ 513 (grid 1025 x 1025), warm path (probe skipped, 21 cached margins).
+
+Result: same terrain as v10/v11q (bit-identical), seams 0 m, same managed peak, 25-32 % less time.
+
+| Item | v11q warm (before) | v12 warm (after) | Change |
+|---|---|---|---|
+| Graph s | 123.1 | 91.9 | -25.3 % |
+| Drainage warm-up s | 56.5 | 46.4 | -17.8 % |
+| Tile s | 66.7 | 45.4 | -31.9 % |
+| Bench wall s | 128.5 | 96.8 | -24.7 % |
+| ProductMemory peak B | 511,370,123 | 511,370,123 | identical |
+| heapAfterSave B | 1,199,267,840 | 829,202,432 | -31 % |
+| Process max WS B (sampler) | 3,007,639,552 | 3,116,589,056 | +3.6 % |
+| Process max private B (sampler) | 3,412,377,600 | 3,541,913,600 | +3.8 % |
+| CPU s (sampler) | 270.6 | 253.4 | -6.4 % |
+| Tile hashes | 4D922261C0325D25 / 464C52EFC56CB081 / 627913311D47B99D / 05AD94C514FEF059 | same four | identical |
+| Seams (4 edges) | 0 m, nonzero=0 | 0 m, nonzero=0 | identical |
+
+Compile: EXIT 0, 0 errors, 0 warnings (UC_WORLDFIRST_V12_COMPILE.log).
+
+What changed (all in Universe Builder, then synced to GWTS)
+-----------------------------------------------------------
+Every edit is gated on WorldFirstContext.Spacing > 0f: normal chunk builds stay sequential.
+
+1. NoiseCreatorBase.cs — noise rows sampled with WorldParallel.Rows (Noise is immutable).
+   Simplex Noise tile exclusive: 1,858 / 1,755 ms -> 199 / 196 ms (-89 %).
+2. GeologyModifierNodes.cs (GlacialCarveNode) — horizontal sliding-window rows, vertical
+   sliding-window columns, soften rows/columns and the carve loop run with WorldParallel.Rows;
+   each task keeps its own sliding-window queue (ThreadLocal), lines are disjoint.
+   Glacial Carve tile exclusive: 4,727 ms -> 3,294 ms (-30 %).
+3. WorldDrainage.cs — ReadAtChunkCancellable samples rows side by side (stop flag set with
+   Interlocked and thrown on the calling thread, same OperationCanceledException); ReadLabelsAtChunk
+   rows side by side. Feeds River Network, Lake Fill, Hydrology Spawner, Groundwater, Underwater.
+   River Network 7,746 -> 2,875 ms; Lake Fill 6,219 -> 2,967 ms; Hydrology Spawner 3,179 -> 1,614 ms.
+4. HydrologyNodes.cs (LakeBasinNode) — final bed row loop (ruggedness noise per wet cell) rows.
+   Lake Basin 5,163 -> 4,222 ms.
+5. RiverNetworkNodes.cs (RiverBanksNode) — final band/ease loop rows.
+   River Banks 4,795 -> 4,113 ms.
+
+Other tile exclusive ms (v11q -> v12): Droplet 11,141 -> 10,151 (already WorldParallel.Drops);
+Water Bank Seat 2,932 + 2,545 -> 2,286 + 2,984; Thermal 2,852 -> 2,537; River Fill 2,141 -> 419;
+Biome Splat 1,591 -> 1,422; Tectonic 1,295 -> 1,206.
+
+Memory notes
+------------
+- Managed peak (tile.ProductMemory peak) is identical: 511,370,123 B.
+- Extra per-thread scratch: one int[max(resX, resZ)] sliding-window queue per worker in Glacial Carve
+  (8 KB at 2049 per worker, ~80 KB total) and Parallel.For bookkeeping. No full-grid copies added.
+- The process max WS / private from the sampler rose ~3.6-3.8 % (to 3.12 / 3.54 GB) while the managed
+  heap after save fell 31 % (829 MB vs 1,199 MB): the faster process exits before the GC trims its
+  reserved heaps. Nothing in the build's own memory reservation changed.
+
+Not changed (still sequential)
+------------------------------
+- Droplet Erosion (WorldParallel.Drops rounds/colours schedule is part of determinism).
+- MatrixOperations.SpreadLinear chamfer passes (Lake Basin / River Banks distance field).
+- WaterBankSeat.Apply level-carrying sweeps.
+- Hydrology.FillDepressions priority flood and Hydrology.FlowAccumulation topological queue.
+- Thermal Erosion native delta pass.

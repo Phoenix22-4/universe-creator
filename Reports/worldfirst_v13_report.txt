@@ -1,0 +1,57 @@
+World First v13 + reopen persistence check - 2026-12-26
+Universe Creator 6000.5.2f1, snapshot project .work/UC_window_v2_test_20261225, 2 x 2 tiles @ 513 samples (2000 m tiles), seed 55117
+
+1) v13 COMPILE (UC_WORLDFIRST_V13_COMPILE.log)
+   EXIT 0, 62.2 s, 0 errors, 0 warnings (error CS / warning CS count = 0).
+
+2) v13 WARM BUILD (UC_WORLDFIRST_V13_BUILD.log, UC_WORLDFIRST_V13_BUILD_DATA.txt)
+   EXIT 0. Change under test: row parallelism in Math/Hydrology.cs
+   (FlowDirection rows; RiverFlowDirection two-phase row-parallel with BestRiverDirection helper).
+   Result: OUTPUT IDENTICAL, NO TIME GAIN -> REVERTED to the v12 source after the run.
+
+   Item                         v12 (kept)      v13 (reverted)   Delta
+   Graph s (warm)               91.9            93.3             +1.4 s
+   warm-up s                    46.4            46.3             -0.1 s
+   tile s                       45.4            47.0             +1.6 s
+   bench wall s                 96.8            98.5             +1.7 s
+   ProductMemory peak B         511,370,123     511,370,123      identical
+   heapAfterSave B              829,202,432     1,278,963,712    GC timing (not product memory)
+   Tile 0,0 hash                4D922261C0325D25  same           identical
+   Tile 1,0 hash                464C52EFC56CB081  same           identical
+   Tile 0,1 hash                627913311D47B99D  same           identical
+   Tile 1,1 hash                05AD94C514FEF059  same           identical
+   Seams (4 edges)              0 m, nonzero 0   0 m, nonzero 0  identical
+   Tile min/max/mean m          0,0 909.779/1315.144/1132.634   same
+                                1,0 1005.86/1531.588/1189.731   same
+                                0,1 981.084/1359.366/1165.918   same
+                                1,1 1011.463/1480.608/1215.39   same
+
+   Why no gain: FlowDirection / RiverFlowDirection are a small share of River Network; the
+   coarse 1024x1024 solve is dominated by FillDepressions (priority flood), FlowAccumulation
+   (topological queue) and the lake pass, which are dependency-ordered and cannot be row-split
+   without changing the result. Since the change bought nothing measurable and added an int[]
+   allocation + code, Hydrology.cs was restored byte-identical to the pre-v13 (v12) source
+   (SHA256 17281C6E34A1F48B696EB0D3A4C2A657A91CC48CC42E58797071DF654F8108C7) in UB and snapshot.
+   v12 remains the delivered parallelism state and is what is synced to GWTS and the public repo.
+   Note: the build sampler CSV for v13 was overwritten by the reopen step's sampler; build peak
+   is verified from the log line UC_WORLDFIRST_BENCH MEM after=... peak=511370123.
+
+3) REOPEN PERSISTENCE CHECK (UC_WORLDFIRST_V13_REOPEN.log, UC_WORLDFIRST_V13_REOPEN_DATA.txt,
+   worldfirst_v13_reopen_process_memory.csv)
+   Step: uc_wf_run.ps1 -Step reopen -Tag v13 -> EXIT 0, 63.8 s, HITS 0.
+   Scene: Assets/UniverseCreatorGenerated/WorldFirst/WorldFirstScene.unity, opened, roots=1, dirty=False.
+   Folder: Assets/UniverseCreatorGenerated/WorldFirst/20261226_072023 (the scene saved by the last build).
+   4 tiles re-read from disk with hashes 4D922261C0325D25 / 464C52EFC56CB081 / 627913311D47B99D /
+   05AD94C514FEF059 and min/max/mean identical to the build (see table above).
+   4 seams 0 m, nonzero 0, samples 513.
+   Root "UC World First 2x2" children=4 with positions -2000/0, size 2000,1800,2000,
+   material UC_DefaultTerrain(asset), groupingID 57981524, autoConnect=True, neighbours
+   L/R/B/T restored on all 4 tiles. RESULT ok=True.
+   Reopen process: max working set ~1.98 GB, max private ~2.36 GB, 62 s.
+
+   Scope note (honest): what persists on reopen is the terrain itself - heightmaps, layers,
+   alphamaps, tile placement, neighbour links and material. Water bodies (rivers/lakes) are
+   currently carved into the terrain heights; World First does not yet spawn water surface
+   objects, trees or grass (that is the 8.1 water/trees/grass plan). So there are no water
+   body scene objects yet that could be lost or change on reopen - the carved ground, lakes
+   and river valleys reopen with identical hashes.

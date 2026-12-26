@@ -1,0 +1,444 @@
+[Licensing::Module] Trying to connect to existing licensing client channel...
+Built from '6000.5/staging' branch; Version is '6000.5.2f1 (eb73d3b415a1) revision 15430611'; Using compiler version '194234433'; Build Type 'Release'
+OS: 'Windows 11  (10.0.26300) Professional' Language: 'en' Physical Memory: 15681 MB
+[Licensing::IpcConnector] Channel LicenseClient-Admin doesn't exist
+BatchMode: 1, IsHumanControllingUs: 0, StartBugReporterOnCrash: 0, Is64bit: 1
+System  architecture: x64
+Process architecture: x64
+Date: 2026-12-26T04:32:44Z
+[Licensing::Module] Successfully launched the LicensingClient (PId: 15900)
+
+COMMAND LINE ARGUMENTS:
+C:\Program Files\Unity\Hub\Editor\6000.5.2f1\Editor\Unity.exe
+-batchmode
+-projectPath
+C:/Users/Admin/Desktop/Universe Builder/.work/UC_window_v2_test_20261225
+-logFile
+C:\Users\Admin\Desktop\Universe Builder\Logs\UC_WORLDFIRST_V13_REOPEN.log
+-executeMethod
+UniverseCreator.Editor.Diagnostics.UCWorldBuildDriver.RunWorldFirstReopenBatch
+Successfully changed project path to: C:/Users/Admin/Desktop/Universe Builder/.work/UC_window_v2_test_20261225
+C:/Users/Admin/Desktop/Universe Builder/.work/UC_window_v2_test_20261225
+[UnityMemory] Configuration Parameters - Can be set up in boot.config
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-nav-mesh-worker=65536"
+    "memorysetup-temp-allocator-size-audio-worker=65536"
+    "memorysetup-temp-allocator-size-cloud-worker=32768"
+    "memorysetup-temp-allocator-size-gfx=262144"
+    "memorysetup-temp-allocator-size-preload-manager=33554432"
+    "memorysetup-allocator-temp-initial-block-size-main=262144"
+    "memorysetup-allocator-temp-initial-block-size-worker=262144"
+    "memorysetup-temp-allocator-size-job-worker=262144"
+    "memorysetup-temp-allocator-size-background-worker=32768"
+    "memorysetup-bucket-allocator-granularity=16"
+    "memorysetup-bucket-allocator-bucket-count=8"
+    "memorysetup-bucket-allocator-block-size=33554432"
+    "memorysetup-bucket-allocator-block-count=8"
+    "memorysetup-main-allocator-block-size=16777216"
+    "memorysetup-thread-allocator-block-size=16777216"
+    "memorysetup-main-allocator-mimalloc-enabled=0"
+    "memorysetup-gfx-main-allocator-block-size=16777216"
+    "memorysetup-gfx-thread-allocator-block-size=16777216"
+    "memorysetup-cache-allocator-block-size=4194304"
+    "memorysetup-typetree-allocator-block-size=2097152"
+    "memorysetup-profiler-bucket-allocator-granularity=16"
+    "memorysetup-profiler-bucket-allocator-bucket-count=8"
+    "memorysetup-profiler-bucket-allocator-block-size=33554432"
+    "memorysetup-profiler-bucket-allocator-block-count=8"
+    "memorysetup-profiler-allocator-block-size=16777216"
+    "memorysetup-profiler-editor-allocator-block-size=1048576"
+    "memorysetup-temp-allocator-size-main=16777216"
+    "memorysetup-job-temp-allocator-block-size=2097152"
+    "memorysetup-job-temp-allocator-block-size-background=1048576"
+    "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
+Logging is directed to a specific file, skipping project log.Player connection [17604]  Target information:
+
+Player connection [17604]  * "[IP] 172.17.88.227 [Port] 55504 [Flags] 2 [Guid] 462331372 [EditorId] 462331372 [Version] 1048832 [Id] WindowsEditor(7,DESKTOP-NOM4C40) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [17604] Host joined multi-casting on [225.0.0.222:54997]...
+Player connection [17604] Host joined alternative multi-casting on [225.0.0.222:34997]...
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-Admin" at "2026-12-26T04:32:44.9863097Z"
+[Licensing::Client] Code 10 while verifying Licensing Client signature (process Id: 15900, path: "C:/Program Files/Unity/Hub/Editor/6000.5.2f1/Editor/Data/Resources/Licensing/Client/Unity.Licensing.Client.exe")
+[Licensing::Module] LicensingClient has failed validation; ignoring
+[Package Manager] Connected to IPC stream "Upm-11184" after 0.7 seconds.
+[Licensing::Module] Licensing is not yet initialized.
+[Licensing::Client] Handshaking with LicensingClient:
+  Version:                 1.18.1+9fbee8e
+  Session Id:              4718de1b6a1d4be4bea096a95b385e8b
+  Correlation Id:          40ce9ffc5734a09f13dad30d9fb8422e
+  External correlation Id: 5834845512427589882
+  Machine Id:              MUZrc/eha/CfKy7ThpdbecOn/fE=
+[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-Admin" (connect: 0.85s, validation: 0.40s, handshake: 0.11s)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-Admin-notifications" at "2026-12-26T04:32:45.5017771Z"
+[Licensing::Module] Connected to LicensingClient (PId: 15900, launch time: 0.01, total connection time: 1.37s)
+[Licensing::Module] Error: Access token is unavailable; failed to update
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] License group:
+  Id: 11270680703397-UnityPersXXXX
+  Product: Unity Personal
+  Type: Assigned
+  Expiration: Unlimited
+[Licensing::Client] Successfully updated license, isAsync: True, time: 0.02
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] Licensing Background thread has ended after 1.49s
+[Licensing::Module] Licensing is initialized (took 0.43s).
+[Licensing::Client] Successfully resolved entitlement details
+Library Redirect Path: Library/
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+Artifact Garbage Collection - Removed 2 unused hashed content files
+Initialize engine version: 6000.5.2f1 (eb73d3b415a1)
+[Subsystems] Discovering subsystems at path C:/Program Files/Unity/Hub/Editor/6000.5.2f1/Editor/Data/Resources/UnitySubsystems
+[Subsystems] Discovering subsystems at path C:/Users/Admin/Desktop/Universe Builder/.work/UC_window_v2_test_20261225/Assets
+GfxDevice: creating device client; kGfxThreadingModeNonThreaded
+d3d12: failed to query info queue interface (0x80004002).
+Direct3D:
+    Version:         Direct3D 12 [level 12.1]
+    Renderer:        AMD Radeon(TM) Graphics (ID=0x1638)
+    Vendor:          ATI
+    VRAM:            7840 MB
+    App VRAM Budget: 7663 MB
+    Driver:          31.0.21925.1001
+    Unified Memory Architecture
+Initialize mono
+Mono path[0] = 'C:/Program Files/Unity/Hub/Editor/6000.5.2f1/Editor/Data/Managed'
+Mono path[1] = 'C:/Program Files/Unity/Hub/Editor/6000.5.2f1/Editor/Data/BCLExtensions/runtime/netstandard2.1'
+Mono path[2] = 'C:/Program Files/Unity/Hub/Editor/6000.5.2f1/Editor/Data/MonoBleedingEdge/lib/mono/unityjit-win32'
+Mono config path = 'C:/Program Files/Unity/Hub/Editor/6000.5.2f1/Editor/Data/MonoBleedingEdge/etc'
+Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56184
+CodeReloadManager initialized
+ImportWorker Server TCP listen port: 0
+AcceleratorClientConnectionCallback - disconnected - :0
+Begin MonoManager ReloadAssembly
+Registering precompiled unity dll's ...
+Register platform support module: C:/Program Files/Unity/Hub/Editor/6000.5.2f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll
+[Licensing::Client] Successfully resolved entitlement details
+Register platform support module: C:/Program Files/Unity/Hub/Editor/6000.5.2f1/Editor/Data/PlaybackEngines/MetroSupport/UnityEditor.UWP.Extensions.dll
+[Licensing::Client] Successfully resolved entitlement details
+Register platform support module: C:/Program Files/Unity/Hub/Editor/6000.5.2f1/Editor/Data/PlaybackEngines/AndroidPlayer/UnityEditor.Android.Extensions.dll
+[Licensing::Client] Successfully resolved entitlement details
+Register platform support module: C:/Program Files/Unity/Hub/Editor/6000.5.2f1/Editor/Data/PlaybackEngines/iOSSupport/UnityEditor.iOS.Extensions.dll
+Registered in 0.022427 seconds.
+Native extension for iOS target not found
+Native extension for Android target not found
+Native extension for UWP target not found
+Native extension for WindowsStandalone target not found
+Package Manager log level set to [2]
+ScheduleIndexationOnStartup MainProcess:False IndexOnStartup:True
+Mono: successfully reloaded assembly
+- Finished resetting the current domain, in  0.918 seconds
+Domain Reload Profiling: 2257ms
+	BeginReloadAssembly (309ms)
+		CreateAndSetChildDomain (15ms)
+	RebuildCommonClasses (10ms)
+	RebuildNativeTypeToScriptingClass (35ms)
+	initialDomainReloadingComplete (184ms)
+	LoadAllAssembliesAndSetupDomain (799ms)
+		LoadAssemblies (287ms)
+		AnalyzeDomain (550ms)
+			TypeCache.Refresh (546ms)
+				TypeCache.ScanAssembly (515ms)
+	FinalizeReload (921ms)
+		SetupLoadedEditorAssemblies (0ms)
+			InitializePlatformSupportModulesInManaged (33ms)
+			BeforeProcessingInitializeOnLoad (216ms)
+			ProcessInitializeOnLoadAttributes (228ms)
+			ProcessInitializeOnLoadMethodAttributes (262ms)
+[Licensing::Client] Successfully resolved entitlement details
+Application.AssetDatabase Initial Refresh Start
+[Package Manager] Restoring resolved packages state from cache
+[Licensing::Client] Successfully resolved entitlement details
+[Package Manager] Registered 22 packages:
+  Packages from [https://packages.unity.com]:
+    com.unity.searcher@4.9.4 (location: C:\Users\Admin\Desktop\Universe Builder\.work\UC_window_v2_test_20261225\Library\PackageCache\com.unity.searcher@d45a78918735)
+    com.unity.burst@1.8.29 (location: C:\Users\Admin\Desktop\Universe Builder\.work\UC_window_v2_test_20261225\Library\PackageCache\com.unity.burst@6bb9aca3ef38)
+    com.unity.nuget.mono-cecil@1.11.6 (location: C:\Users\Admin\Desktop\Universe Builder\.work\UC_window_v2_test_20261225\Library\PackageCache\com.unity.nuget.mono-cecil@ecb9724e46ff)
+    com.unity.test-framework.performance@3.5.0 (location: C:\Users\Admin\Desktop\Universe Builder\.work\UC_window_v2_test_20261225\Library\PackageCache\com.unity.test-framework.performance@8b56083ec0f0)
+  Built-in packages:
+    com.unity.render-pipelines.universal@17.5.0 (location: C:\Users\Admin\Desktop\Universe Builder\.work\UC_window_v2_test_20261225\Library\PackageCache\com.unity.render-pipelines.universal@748d7458cc62)
+    com.unity.modules.audio@1.0.0 (location: C:\Users\Admin\Desktop\Universe Builder\.work\UC_window_v2_test_20261225\Library\PackageCache\com.unity.modules.audio)
+    com.unity.modules.imageconversion@1.0.0 (location: C:\Users\Admin\Desktop\Universe Builder\.work\UC_window_v2_test_20261225\Library\PackageCache\com.unity.modules.imageconversion)
+    com.unity.modules.imgui@1.0.0 (location: C:\Users\Admin\Desktop\Universe Builder\.work\UC_window_v2_test_20261225\Library\PackageCache\com.unity.modules.imgui)
+    com.unity.modules.jsonserialize@1.0.0 (location: C:\Users\Admin\Desktop\Universe Builder\.work\UC_window_v2_test_20261225\Library\PackageCache\com.unity.modules.jsonserialize)
+    com.unity.modules.particlesystem@1.0.0 (location: C:\Users\Admin\Desktop\Universe Builder\.work\UC_window_v2_test_20261225\Library\PackageCache\com.unity.modules.particlesystem)
+    com.unity.modules.physics@1.0.0 (location: C:\Users\Admin\Desktop\Universe Builder\.work\UC_window_v2_test_20261225\Library\PackageCache\com.unity.modules.physics)
+    com.unity.modules.terrain@1.0.0 (location: C:\Users\Admin\Desktop\Universe Builder\.work\UC_window_v2_test_20261225\Library\PackageCache\com.unity.modules.terrain)
+    com.unity.modules.terrainphysics@1.0.0 (location: C:\Users\Admin\Desktop\Universe Builder\.work\UC_window_v2_test_20261225\Library\PackageCache\com.unity.modules.terrainphysics)
+    com.unity.modules.ui@1.0.0 (location: C:\Users\Admin\Desktop\Universe Builder\.work\UC_window_v2_test_20261225\Library\PackageCache\com.unity.modules.ui)
+    com.unity.modules.wind@1.0.0 (location: C:\Users\Admin\Desktop\Universe Builder\.work\UC_window_v2_test_20261225\Library\PackageCache\com.unity.modules.wind)
+    com.unity.render-pipelines.core@17.5.0 (location: C:\Users\Admin\Desktop\Universe Builder\.work\UC_window_v2_test_20261225\Library\PackageCache\com.unity.render-pipelines.core@9fe9377312a8)
+    com.unity.shadergraph@17.5.0 (location: C:\Users\Admin\Desktop\Universe Builder\.work\UC_window_v2_test_20261225\Library\PackageCache\com.unity.shadergraph@2df19e8719bc)
+    com.unity.render-pipelines.universal-config@17.5.0 (location: C:\Users\Admin\Desktop\Universe Builder\.work\UC_window_v2_test_20261225\Library\PackageCache\com.unity.render-pipelines.universal-config@fdda01c80fe3)
+    com.unity.collections@6.5.0 (location: C:\Users\Admin\Desktop\Universe Builder\.work\UC_window_v2_test_20261225\Library\PackageCache\com.unity.collections@a43cabe808ca)
+    com.unity.test-framework@1.7.0 (location: C:\Users\Admin\Desktop\Universe Builder\.work\UC_window_v2_test_20261225\Library\PackageCache\com.unity.test-framework@1405238725ab)
+    com.unity.mathematics@1.4.0 (location: C:\Users\Admin\Desktop\Universe Builder\.work\UC_window_v2_test_20261225\Library\PackageCache\com.unity.mathematics@981956d94fb6)
+    com.unity.ext.nunit@2.1.0 (location: C:\Users\Admin\Desktop\Universe Builder\.work\UC_window_v2_test_20261225\Library\PackageCache\com.unity.ext.nunit@44f7d31723bd)
+[Subsystems] No new subsystems found in resolved package list.
+[Package Manager] Done registering packages in 0.02 seconds
+[ScriptCompilation] Requested script compilation because: AssetDatabase observed changes in script compilation related files
+Starting: C:\Program Files\Unity\Hub\Editor\6000.5.2f1\Editor\Data\Tools\BuildPipeline\bee_backend.exe --ipc --defer-dag-verification --dagfile="Library/Bee/1900b0aE.dag" --continue-on-failure --profile="Library/Bee/backend1.traceevents" ScriptAssemblies
+WorkingDir: C:/Users/Admin/Desktop/Universe Builder/.work/UC_window_v2_test_20261225
+DisplayProgressbar: Compiling Scripts
+ExitCode: 0 Duration: 31s
+[497/617    0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
+[BUSY       6s] Csc Library/Bee/artifacts/1900b0aE.dag/UniverseCreator.dll (+2 others)
+[609/617   11s] Csc Library/Bee/artifacts/1900b0aE.dag/UniverseCreator.dll (+2 others)
+[610/617    0s] ILPostProcess Library/Bee/artifacts/1900b0aE.dag/post-processed/UniverseCreator.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aE.dag/UniverseCreator.dll, with 143 defines and 267 references
+
+processors: Unity.Jobs.CodeGen.JobsILPostProcessor, zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+running Unity.Jobs.CodeGen.JobsILPostProcessor
+
+running zzzUnity.Burst.CodeGen.BurstILPostProcessor
+[611/617    0s] CopyFiles Library/ScriptAssemblies/UniverseCreator.pdb
+[612/617    0s] CopyFiles Library/ScriptAssemblies/UniverseCreator.dll
+[BUSY       6s] Csc Library/Bee/artifacts/1900b0aE.dag/UniverseCreator.Editor.dll (+2 others)
+[BUSY      16s] Csc Library/Bee/artifacts/1900b0aE.dag/UniverseCreator.Editor.dll (+2 others)
+[613/617   17s] Csc Library/Bee/artifacts/1900b0aE.dag/UniverseCreator.Editor.dll (+2 others)
+[614/617    0s] ILPostProcess Library/Bee/artifacts/1900b0aE.dag/post-processed/UniverseCreator.Editor.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aE.dag/UniverseCreator.Editor.dll, with 141 defines and 305 references
+
+processors: Unity.Jobs.CodeGen.JobsILPostProcessor, zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+running Unity.Jobs.CodeGen.JobsILPostProcessor
+
+running zzzUnity.Burst.CodeGen.BurstILPostProcessor
+[615/617    0s] CopyFiles Library/ScriptAssemblies/UniverseCreator.Editor.pdb
+[616/617    0s] CopyFiles Library/ScriptAssemblies/UniverseCreator.Editor.dll
+*** Tundra build success (31.39 seconds), 9 items updated, 617 evaluated
+Total cache size 9693356
+Total cache size after purge 9693356, took 00:00:00.2673459
+AssetDatabase: script compilation time: 33.779570s
+Begin MonoManager ReloadAssembly
+Native extension for iOS target not found
+Native extension for Android target not found
+Native extension for UWP target not found
+Native extension for WindowsStandalone target not found
+ScheduleIndexationOnStartup MainProcess:True IndexOnStartup:True
+Mono: successfully reloaded assembly
+- Finished resetting the current domain, in  6.184 seconds
+Domain Reload Profiling: 7897ms
+	BeginReloadAssembly (547ms)
+		DisableScriptedObjects (80ms)
+		CreateAndSetChildDomain (94ms)
+	RebuildCommonClasses (19ms)
+	RebuildNativeTypeToScriptingClass (34ms)
+	initialDomainReloadingComplete (135ms)
+	LoadAllAssembliesAndSetupDomain (973ms)
+		LoadAssemblies (679ms)
+		AnalyzeDomain (298ms)
+			TypeCache.Refresh (215ms)
+				TypeCache.ScanAssembly (196ms)
+			BuildScriptInfoCaches (65ms)
+			ResolveRequiredComponents (15ms)
+	FinalizeReload (6189ms)
+		SetupLoadedEditorAssemblies (0ms)
+			InitializePlatformSupportModulesInManaged (37ms)
+			BeforeProcessingInitializeOnLoad (309ms)
+			ProcessInitializeOnLoadAttributes (4493ms)
+			ProcessInitializeOnLoadMethodAttributes (729ms)
+			AfterProcessingInitializeOnLoad (23ms)
+		AwakeInstancesAfterBackupRestoration (73ms)
+Starting new worker id: 0 with log in C:/Users/Admin/Desktop/Universe Builder/.work/UC_window_v2_test_20261225/Logs/AssetImportWorkerHW0.log
+
+Asset Pipeline Refresh (id=4ec21976d2d32cf47b9b1bb278eed303): Total: 43.275 seconds - Initiated by InitialRefreshV2(ForceSynchronousImport)
+	(Values over 0.05ms)
+	Summary:
+		Imports: total=0 (actual=0, local cache=0, cache server=0)
+		Asset DB Process Time: managed=0 ms, native=7123 ms
+		Asset DB Callback time: managed=390 ms, native=35 ms
+		Scripting: domain reloads=1, domain reload time=1832 ms, compile time=33783 ms, other=110 ms
+		Project Asset Count: scripts=872, non-scripts=3908
+		Asset File Changes: new=0, changed=1, moved=0, deleted=0
+		Scan Filter Count: 0
+	InvokePackagesCallback: 29.661ms
+	ApplyChangesToAssetFolders: 1.039ms
+	Scan: 146.800ms
+	Collect global state as custom dependencies: 15.149ms
+	OnSourceAssetsModified: 1.528ms
+	CategorizeScriptCompilationAssets: 49.065ms
+	ProcessAssetsWithTransientArtifactChanges: 98.646ms
+	CategorizeAssets: 117.130ms
+	CompileScripts: 33782.699ms
+	ImportOutOfDateAssets: 6395.764ms (6216.172ms without children)
+		ReloadNativeAssets: 0.086ms
+		UnloadImportedAssets: 2.804ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 1.989ms
+		ImportSchedulerStart: 174.702ms
+	PostProcessAllAssets: 394.146ms
+		VCAutoAddAssetPostprocess 3.246ms
+		XRBuildSystem.XRAssetImported 0.305ms
+		PostProcessCallbackCreateDeferredMaterials 0.118ms
+		MonoPostProcessAllAssets: 388.962ms
+			AssetPostprocessor.OnPostprocessAllAssets 232.562ms
+			StyleCatalogPostProcessor.OnPostprocessAllAssets 37.373ms
+			UniversalRenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 30.648ms
+			BuilderAssetPostprocessor.OnPostprocessAllAssets 19.919ms
+			WindowAssetPostprocessingWatcher.OnPostprocessAllAssets 7.745ms
+			ShaderGraphAssetPostProcessor.OnPostprocessAllAssets 5.030ms
+			SpeedTree9Postprocessor.OnPostprocessAllAssets 4.336ms
+			SyncVS.PostprocessSyncProject 4.126ms
+			AssetChangedListener.OnPostprocessAllAssets 3.922ms
+			RetainedModeAssetPostprocessor.OnPostprocessAllAssets 3.091ms
+			RenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 2.304ms
+			MaterialPostprocessor.OnPostprocessAllAssets 1.594ms
+			ArtifactBrowserPostProcessor.OnPostprocessAllAssets 1.355ms
+			SampleDependencyImporterPostProcessor.OnPostprocessAllAssets 1.212ms
+			ReferencedClipsPostProcessor.OnPostprocessAllAssets 1.047ms
+			TextAssetPostProcessor.OnPostprocessAllAssets 0.819ms
+			ShaderReflectionAssetPostProcessor.OnPostprocessAllAssets 0.723ms
+			AudioMixerPostprocessor.OnPostprocessAllAssets 0.709ms
+			AssetEvents.OnPostprocessAllAssets 0.616ms
+			TerrainToolbarOverlayPostProcessor.OnPostprocessAllAssets 0.518ms
+			ConfigAssetsTracker.OnPostprocessAllAssets 0.516ms
+			PostProcessor.OnPostprocessAllAssets 0.505ms
+			AssetDatabaseCallbacks.OnPostprocessAllAssets 0.494ms
+			SpeedTreePostProcessor.OnPostprocessAllAssets 0.379ms
+			ScenarioDriftAssetsTracker.OnPostprocessAllAssets 0.378ms
+			AudioContainerPostProcessor.OnPostprocessAllAssets 0.187ms
+	PostAssetChangesProfiler: 6.094ms
+	UnloadStreamsBegin: 2.400ms
+	PersistCurrentRevisions: 0.268ms
+	GenerateScriptTypeHashes: 4.113ms
+	GenerateScriptTypeSerializationHashes: 7.191ms
+	Untracked: 2197.741ms
+
+Application.AssetDatabase Initial Refresh End
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.04 seconds
+Scanning for USB devices : 6.959ms
+Initializing Unity extensions:
+[MODES] ModeService[none].Initialize
+[MODES] ModeService[none].LoadModes
+[MODES] Loading mode Default (0) for mode-current-id-Universe Builder
+Unloading 99 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 4323 unused Assets / (19.6 MB). Loaded Objects now: 5068.
+Memory consumption went from 376.9 MB to 357.3 MB.
+Total: 30.556000 ms (FindLiveObjects: 0.785200 ms CreateObjectMapping: 2.678900 ms MarkObjects: 12.674400 ms  DeleteObjects: 14.406800 ms)
+
+UC_WORLDFIRST_REOPEN START unity=6000.5.2f1 project=C:\Users\Admin\Desktop\Universe Builder\.work\UC_window_v2_test_20261225 batch=True gfx=Direct3D12 data=C:\Users\Admin\Desktop\Universe Builder\.work\UC_window_v2_test_20261225\Logs\UC_WORLDFIRST_REOPEN_20261226_073337_DATA.txt
+Opening scene 'Assets/UniverseCreatorGenerated/WorldFirst/WorldFirstScene.unity'
+Unloading 1 Unused Serialized files (Serialized files now loaded: 0)
+Loaded scene 'Assets/UniverseCreatorGenerated/WorldFirst/WorldFirstScene.unity'
+	Deserialize:            4.917 ms
+	Integration:            785.587 ms
+	Integration of assets:  0.005 ms
+	Thread Wait Time:       0.024 ms
+	Total Operation Time:   790.532 ms
+Worker ready: AssetImportWorkerHW0 0
+Unloading 1 unused Assets / (1.0 KB). Loaded Objects now: 5145.
+Memory consumption went from 384.9 MB to 384.9 MB.
+Total: 13.496400 ms (FindLiveObjects: 0.405000 ms CreateObjectMapping: 1.186200 ms MarkObjects: 11.866000 ms  DeleteObjects: 0.036900 ms)
+
+[UC restore] worlds=0 openedScene=True
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UniverseCreator.Editor.Utilities.EditModeChunkDriver:RestoreWorlds (UnityEngine.SceneManagement.Scene) (at Assets/UniverseCreator/Core/Editor/Utilities/EditModeChunkDriver.cs:112)
+UniverseCreator.Editor.Utilities.EditModeChunkDriver:OnSceneOpened (UnityEngine.SceneManagement.Scene,UnityEditor.SceneManagement.OpenSceneMode) (at Assets/UniverseCreator/Core/Editor/Utilities/EditModeChunkDriver.cs:99)
+UnityEditor.SceneManagement.EditorSceneManager:Internal_SceneOpened (UnityEngine.SceneManagement.Scene,UnityEditor.SceneManagement.OpenSceneMode)
+UnityEditor.SceneManagement.EditorSceneManager:OpenScene (string,UnityEditor.SceneManagement.OpenSceneMode)
+UniverseCreator.Editor.Diagnostics.UCWorldBuildDriver/<RunWorldFirstReopenBatch>d__172:MoveNext () (at Assets/UniverseCreator/Core/Editor/Diagnostics/UCWorldBuildDriver.WorldFirstBench.cs:374)
+System.Runtime.CompilerServices.AsyncVoidMethodBuilder:Start<UniverseCreator.Editor.Diagnostics.UCWorldBuildDriver/<RunWorldFirstReopenBatch>d__172> (UniverseCreator.Editor.Diagnostics.UCWorldBuildDriver/<RunWorldFirstReopenBatch>d__172&)
+UniverseCreator.Editor.Diagnostics.UCWorldBuildDriver:RunWorldFirstReopenBatch ()
+
+(Filename: Assets/UniverseCreator/Core/Editor/Utilities/EditModeChunkDriver.cs Line: 112)
+
+UC_WORLDFIRST_REOPEN SCENE opened=Assets/UniverseCreatorGenerated/WorldFirst/WorldFirstScene.unity roots=1 dirty=False
+UC_WORLDFIRST_REOPEN FOLDER latest=C:\Users\Admin\Desktop\Universe Builder\.work\UC_window_v2_test_20261225\Assets\UniverseCreatorGenerated\WorldFirst\20261226_072023
+UC_WORLDFIRST_REOPEN TILE 0,0 res=513 size=2000,1800,2000 layers=8 alphamapRes=512 minM=909.779 maxM=1315.144 meanM=1132.634 hash=4D922261C0325D25
+UC_WORLDFIRST_REOPEN TILE 1,0 res=513 size=2000,1800,2000 layers=8 alphamapRes=512 minM=1005.86 maxM=1531.588 meanM=1189.731 hash=464C52EFC56CB081
+UC_WORLDFIRST_REOPEN TILE 0,1 res=513 size=2000,1800,2000 layers=8 alphamapRes=512 minM=981.084 maxM=1359.366 meanM=1165.918 hash=627913311D47B99D
+UC_WORLDFIRST_REOPEN TILE 1,1 res=513 size=2000,1800,2000 layers=8 alphamapRes=512 minM=1011.463 maxM=1480.608 meanM=1215.39 hash=05AD94C514FEF059
+UC_WORLDFIRST_REOPEN SEAM EW (0,0)|(1,0) maxDiffNorm=0 maxDiffM=0 nonzero=0 samples=513
+UC_WORLDFIRST_REOPEN SEAM NS (0,0)|(0,1) maxDiffNorm=0 maxDiffM=0 nonzero=0 samples=513
+UC_WORLDFIRST_REOPEN SEAM NS (1,0)|(1,1) maxDiffNorm=0 maxDiffM=0 nonzero=0 samples=513
+UC_WORLDFIRST_REOPEN SEAM EW (0,1)|(1,1) maxDiffNorm=0 maxDiffM=0 nonzero=0 samples=513
+UC_WORLDFIRST_REOPEN ROOT name=UC World First 2x2 children=4 pos=0,0,0
+UC_WORLDFIRST_REOPEN ROOT child Tile 0,0 pos=-2000,0,-2000 size=2000,1800,2000 material=UC_DefaultTerrain(asset) groupingID=57981524 autoConnect=True neighbors L=False R=True B=False T=True
+UC_WORLDFIRST_REOPEN ROOT child Tile 1,0 pos=0,0,-2000 size=2000,1800,2000 material=UC_DefaultTerrain(asset) groupingID=57981524 autoConnect=True neighbors L=True R=False B=False T=True
+UC_WORLDFIRST_REOPEN ROOT child Tile 0,1 pos=-2000,0,0 size=2000,1800,2000 material=UC_DefaultTerrain(asset) groupingID=57981524 autoConnect=True neighbors L=False R=True B=True T=False
+UC_WORLDFIRST_REOPEN ROOT child Tile 1,1 pos=0,0,0 size=2000,1800,2000 material=UC_DefaultTerrain(asset) groupingID=57981524 autoConnect=True neighbors L=True R=False B=True T=False
+UC_WORLDFIRST_REOPEN ADJ EW (0,0)|(1,0) xGapM=0 zDeltaM=0
+UC_WORLDFIRST_REOPEN ADJ NS (0,0)|(0,1) zGapM=0 xDeltaM=0
+UC_WORLDFIRST_REOPEN ADJ NS (1,0)|(1,1) zGapM=0 xDeltaM=0
+UC_WORLDFIRST_REOPEN ADJ EW (0,1)|(1,1) xGapM=0 zDeltaM=0
+[Project] Loading completed in 54.102 seconds
+	Project init time: 				49.815 seconds
+		Template init time: 		0.000 seconds
+		Package Manager init time: 		1.138 seconds
+		Asset Database init time: 		1.544 seconds
+		Global illumination init time: 	0.004 seconds
+		Assemblies load time: 			2.366 seconds
+		Unity extensions init time: 	0.040 seconds
+		Asset Database refresh time: 	43.275 seconds
+	Scene opening time: 			4.006 seconds
+##utp:{"type":"ProjectInfo","version":2,"phase":"Immediate","time":1798259618199,"processId":11184,"projectLoad":54.1022008,"projectInit":49.8151067,"templateInit":0.0,"packageManagerInit":1.138261,"assetDatabaseInit":1.5436434,"globalIlluminationInit":0.0040854,"assembliesLoad":2.3657897,"unityExtensionsInit":0.0395183,"assetDatabaseRefresh":43.2754653,"sceneOpening":4.0055319}
+##utp:{"type":"EditorInfo","version":2,"phase":"Immediate","time":1798259618199,"processId":11184,"editorVersion":"6000.5.2f1 (eb73d3b415a1)","branch":"6000.5/staging","buildType":"Release","platform":"Windows"}
+[Licensing::Client] Successfully resolved entitlement details
+[UC restore] worlds=0 openedScene=False
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UniverseCreator.Editor.Utilities.EditModeChunkDriver:RestoreWorlds (UnityEngine.SceneManagement.Scene) (at Assets/UniverseCreator/Core/Editor/Utilities/EditModeChunkDriver.cs:112)
+UniverseCreator.Editor.Utilities.EditModeChunkDriver:OnEditorUpdate () (at Assets/UniverseCreator/Core/Editor/Utilities/EditModeChunkDriver.cs:191)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: Assets/UniverseCreator/Core/Editor/Utilities/EditModeChunkDriver.cs Line: 112)
+
+[UC restore] worlds=0 openedScene=False
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UniverseCreator.Editor.Utilities.EditModeChunkDriver:RestoreWorlds (UnityEngine.SceneManagement.Scene) (at Assets/UniverseCreator/Core/Editor/Utilities/EditModeChunkDriver.cs:112)
+UniverseCreator.Editor.Utilities.EditModeChunkDriver:RestoreAll () (at Assets/UniverseCreator/Core/Editor/Utilities/EditModeChunkDriver.cs:104)
+UnityEditor.EditorApplication:Internal_CallDelayFunctions ()
+
+(Filename: Assets/UniverseCreator/Core/Editor/Utilities/EditModeChunkDriver.cs Line: 112)
+
+Start Indexing on Editor startup
+[Indexing] Starting Initial Indexing for Assets
+UC_WORLDFIRST_REOPEN SHOTS gfx=Direct3D12 shader=UniverseCreator/TerrainLit terrains=4
+UC_WORLDFIRST_REOPEN SHOTS cornerGroundY=1230.818
+UC_WORLDFIRST_REOPEN SHOT top rendered=True file=C:\Users\Admin\Desktop\Universe Builder\.work\UC_window_v2_test_20261225\Logs\worldfirst_reopen_top.png pos=0,8030.818,0 lookAt=0,1230.818,0 fov=38
+UC_WORLDFIRST_REOPEN SHOT tilt rendered=True file=C:\Users\Admin\Desktop\Universe Builder\.work\UC_window_v2_test_20261225\Logs\worldfirst_reopen_tilt.png pos=-2600,3530.818,-3400 lookAt=0,1530.818,0 fov=45
+UC_WORLDFIRST_REOPEN SHOT corner rendered=True file=C:\Users\Admin\Desktop\Universe Builder\.work\UC_window_v2_test_20261225\Logs\worldfirst_reopen_corner.png pos=-420,1490.818,-420 lookAt=0,1230.818,0 fov=55
+UC_WORLDFIRST_REOPEN SHOT edge rendered=True file=C:\Users\Admin\Desktop\Universe Builder\.work\UC_window_v2_test_20261225\Logs\worldfirst_reopen_edge.png pos=0,1410.818,-700 lookAt=0,1230.818,0 fov=55
+UC_WORLDFIRST_REOPEN RESULT ok=True
+MonoPathRemapper: Attempts to remap: 26525; Successful remaps: 8632
+Serialized file version minimum: 23, current 23
+Killing ADB server in 2.1355281 seconds.
+[Physics::Module] Cleanup current backend.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input Polling Thread exited.
+Input System module state changed to: Shutdown.
+[Licensing::IpcConnector] LicenseClient-Admin-notifications channel disconnected successfully.
+[Licensing::IpcConnector] LicenseClient-Admin channel disconnected successfully.
+AcceleratorClientConnectionCallback - disconnected - :0
+Cleanup mono
+CodeReloadManager destroyed
+Checking for leaked weakptr:
+  Found no leaked weakptrs.
+[Package Manager] Server process was shutdown
+##utp:{"type":"MemoryLeaks","version":2,"phase":"Immediate","time":1798259627191,"processId":11184,"allocatedMemory":17742522,"memoryLabels":[{"Default":215514},{"Permanent":15516},{"NewDelete":66763},{"Thread":4205216},{"Manager":819813},{"VertexData":8},{"Geometry":816},{"Texture":24},{"Shader":839875},{"Material":24},{"GfxDevice":57776},{"Animation":952},{"Audio":1544},{"FreeType":8},{"FontEngine":736},{"Physics":2146},{"Physics2D":16},{"Serialization":824},{"Input":42840},{"JobScheduler":256},{"TextLib":280},{"Mono":48},{"MonoCode":64},{"ScriptingNativeRuntime":1601068},{"BaseObject":1622088},{"Resource":1208},{"Renderer":3080},{"Transform":4685},{"File":4009},{"WebCam":616},{"Culling":32},{"Terrain":11442},{"Wind":24},{"STL":40},{"String":25092},{"StaticString":3808},{"Utility":2673238},{"Curl":2676},{"PoolAlloc":2360},{"AI":80},{"TypeTree":25117},{"CodeReload":448},{"RuntimeInitializeOnLoadManager":64},{"Sprites":102},{"SpriteAtlas":120},{"GI":7816},{"Director":8296},{"CloudService":9112},{"WebRequest":12287},{"VR":47114},{"SceneManager":608},{"Video":208},{"LazyScriptCache":32},{"Camera":17},{"Secure":2377},{"SerializationCache":1576},{"APIUpdating":10320},{"Subsystems":336},{"VirtualTexturing":57888},{"StaticSafetyDebugInfo":278528},{"Analytics":552},{"Hierarchy":1176},{"UIElements":72},{"CoreStats":13688},{"Identifiers":6768},{"Gui":128},{"EditorUtility":114993},{"VersionControl":8},{"Undo":931},{"AssetDatabase":4858750},{"AssetImporter":40},{"EditorGi":328},{"UnityConnect":38976},{"Upm":1912},{"UpmDiagnostics":8},{"AssetCompliance":64},{"DrivenProperties":72},{"LocalIPC":211},{"ProfilerEditor":9746},{"CoreBusinessMetrics":3480},{"Windowing":456},{"Licensing":1232},{"AssetReference":32},{"IPCStream":32}]}

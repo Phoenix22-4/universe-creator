@@ -397,38 +397,49 @@ namespace UniverseCreator.Nodes.Modifiers
 
                 float[] src = (float[])m.arr.Clone();
 
-                // Horizontal pass: row extremes over [x-width, x+width] clamped to the array.
-                // Same minimum and maximum as scanning every window, at a fraction of the cost.
-                var queue = new int[Mathf.Max(resX, resZ)];
-                for (int z = 0; z < resZ; z++)
-                {
-                    SlidingWindow.Extreme(src, rowMin, z * resX, 1, resX, width, false, queue);
-                    SlidingWindow.Extreme(src, rowMax, z * resX, 1, resX, width, true, queue);
-                }
-                for (int x = 0; x < resX; x++)
-                {
-                    if (stop != null && (x & 31) == 0 && stop.StopRequested) return;
-                    SlidingWindow.Extreme(rowMin, winMin, x, resX, resZ, width, false, queue);
-                    SlidingWindow.Extreme(rowMax, winMax, x, resX, resZ, width, true, queue);
-                }
+                // Every line of a sliding window pass is independent: it reads the whole pass
+                // input and writes only its own row or column. Each task keeps its own queue,
+                // so the values are bit-identical to the sequential loop. Parallel only in a
+                // World First build; normal chunk builds stay sequential.
+                bool parallel = WorldFirstContext.Spacing > 0f;
+                System.Func<bool> cancelled = () => stop != null && stop.StopRequested;
 
-                // A square window leaves straight-edged, stepped valley floors. Average them out.
-                if (!ClassicErosion.Enabled)
+                using (var queues = new System.Threading.ThreadLocal<int[]>(
+                           () => new int[Mathf.Max(resX, resZ)]))
                 {
-                    int soften = Mathf.Max(1, width / 2);
-                    foreach (float[] field in new[] { winMin, winMax })
+                    // Horizontal pass: row extremes over [x-width, x+width] clamped to the array.
+                    // Same minimum and maximum as scanning every window, at a fraction of the cost.
+                    WorldParallel.Rows(parallel, resZ, cancelled, z =>
                     {
-                        for (int z = 0; z < resZ; z++)
-                            SlidingWindow.Mean(field, rowMin, z * resX, 1, resX, soften);
-                        for (int x = 0; x < resX; x++)
-                            SlidingWindow.Mean(rowMin, field, x, resX, resZ, soften);
+                        int[] queue = queues.Value;
+                        SlidingWindow.Extreme(src, rowMin, z * resX, 1, resX, width, false, queue);
+                        SlidingWindow.Extreme(src, rowMax, z * resX, 1, resX, width, true, queue);
+                    });
+                    WorldParallel.Rows(parallel, resX, cancelled, x =>
+                    {
+                        int[] queue = queues.Value;
+                        SlidingWindow.Extreme(rowMin, winMin, x, resX, resZ, width, false, queue);
+                        SlidingWindow.Extreme(rowMax, winMax, x, resX, resZ, width, true, queue);
+                    });
+
+                    // A square window leaves straight-edged, stepped valley floors. Average them out.
+                    if (!ClassicErosion.Enabled)
+                    {
+                        int soften = Mathf.Max(1, width / 2);
+                        foreach (float[] field in new[] { winMin, winMax })
+                        {
+                            WorldParallel.Rows(parallel, resZ, cancelled, z =>
+                                SlidingWindow.Mean(field, rowMin, z * resX, 1, resX, soften));
+                            WorldParallel.Rows(parallel, resX, cancelled, x =>
+                                SlidingWindow.Mean(rowMin, field, x, resX, resZ, soften));
+                        }
                     }
                 }
 
-                for (int z = 0; z < resZ; z++)
+                // Carve: each row writes only its own samples and reads the pass input plus the
+                // finished window fields, so rows run side by side without touching each other.
+                WorldParallel.Rows(parallel, resZ, cancelled, z =>
                 {
-                    if (stop != null && (z & 31) == 0 && stop.StopRequested) return;
-
                     int row = z * resX;
 
                     for (int x = 0; x < resX; x++)
@@ -459,7 +470,7 @@ namespace UniverseCreator.Nodes.Modifiers
 
                         m.arr[i] = Mathf.Clamp01(Mathf.Min(src[i], carved));
                     }
-                }
+                });
             }
         }
 

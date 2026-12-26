@@ -404,15 +404,25 @@ namespace UniverseCreator.Nodes
             float baseX = target.worldPos.x;
             float baseZ = target.worldPos.z;
 
-            for (int z = 0; z < outZ; z++)
+            // Rows sample the field independently. World First runs them side by side and
+            // throws on the calling thread if a stop was seen, so the result is identical
+            // to the sequential loop and cancellation still surfaces as the same exception.
+            int stopped = 0;
+            System.Func<bool> rowStopped = cancelled == null
+                ? (System.Func<bool>)(() => false)
+                : () => stopped != 0 || (cancelled() && System.Threading.Interlocked.Exchange(ref stopped, 1) == 0);
+
+            WorldParallel.Rows(WorldFirstContext.Spacing > 0f, outZ, rowStopped, z =>
             {
-                if (cancelled != null && cancelled()) throw new System.OperationCanceledException("World field sampling cancelled.");
                 int row = z * outX;
                 float worldZ = baseZ + z * stepZ;
 
                 for (int x = 0; x < outX; x++)
                     result[row + x] = Sample(field, baseX + x * stepX, worldZ, mode);
-            }
+            });
+
+            if (stopped != 0 || (cancelled != null && cancelled()))
+                throw new System.OperationCanceledException("World field sampling cancelled.");
 
             return result;
         }
@@ -434,7 +444,8 @@ namespace UniverseCreator.Nodes
             float baseX = target.worldPos.x;
             float baseZ = target.worldPos.z;
 
-            for (int z = 0; z < outZ; z++)
+            // Rows are independent nearest-cell lookups; World First runs them side by side.
+            WorldParallel.Rows(WorldFirstContext.Spacing > 0f, outZ, () => false, z =>
             {
                 int row = z * outX;
                 float worldZ = baseZ + z * stepZ;
@@ -444,7 +455,7 @@ namespace UniverseCreator.Nodes
                     int cell = NearestCell(baseX + x * stepX, worldZ);
                     result[row + x] = field[cell];
                 }
-            }
+            });
 
             return result;
         }
